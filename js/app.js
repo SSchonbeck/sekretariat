@@ -1,0 +1,223 @@
+{
+const IMG={pad:"img/pad.webp",stop:"img/stop.jpg",pen:"img/pen.jpg",straff:"img/straff.jpg",fri:"img/fri.jpg",avv:"img/avv.jpg",goal:"img/goal.jpg",ibis1:"img/ibis1.jpg",ibis2:"img/ibis2.jpg",ibis3:"img/ibis3.jpg"};
+const IBIS_URL="https://mittibis.innebandy.se/Account/Login?ReturnUrl=%2F";
+document.getElementById('ibisLink').href=IBIS_URL;
+
+/* Knapparnas mittpunkt i fotot (px av 1892×995) och storlek */
+const KEY={0:[310,350,'s'],1:[392,333,'s'],2:[462,336,'s'],3:[534,336,'s'],4:[603,337,'s'],5:[684,338,'s'],6:[755,337,'s'],7:[825,336,'s'],8:[893,328,'s'],9:[959,316,'s'],
+10:[190,568],12:[305,583],13:[364,460],14:[420,590],16:[538,597],17:[596,474],18:[645,600],20:[750,597],22:[865,590],23:[923,463],24:[980,580],26:[1098,568],28:[1040,186],27:[248,185],15:[478,472],on:[167,72,'s']};
+const KEYINFO=[['on','Grön knapp – Starta panelen'],[27,'PROG – Välj sport (före match)'],[15,'RESET – Med 16: Ny match med samma program'],[18,'Starta / stoppa tiden'],[28,'Hoppa över nedräkning · redo för ny period'],[10,'Mål hemmalag (blå 1, vänster)'],[26,'Mål bortalag (blå 1, höger)'],[16,'C – Håll in för att backa / häva · −1 sek vid tidsjustering'],[20,'+1 sek vid tidsjustering'],[17,'Time out (T) → Sedan 10 eller 26'],[13,'Utvisning hemma – 1:a'],[12,'Utvisning hemma – 2:a samtidigt'],[14,'Utvisning hemma – 3:e samtidigt'],[23,'Utvisning borta – 1:a'],[24,'Utvisning borta – 2:a samtidigt'],[22,'Utvisning borta – 3:e samtidigt'],[0,'Små knappar 0–9: spelarnummer']];
+const PEN={h:[13,12,14],a:[23,24,22]};
+const teamName=t=>t==='h'?'hemmalaget':'bortalaget';
+
+const S={len:'22',team:'h',slot:0,nr:'',role:'clock',focus:-1};
+try{S.role=localStorage.getItem('lfbc-role')||'clock';if(S.role!=='ibis')S.role='clock'}catch(e){}
+
+/* Situationer. clock/ibis = funktioner som returnerar steg {t, sub, k:[knappar], kind:'alt'|'auto', img} */
+const SC=[
+  {id:'fore',ibisLead:'Öppna matchen i IBIS i god tid före matchstart.',title:'Före match',seq:['27','12','18 / 28'],lead:'Starta panelen, kontrollera matchprogrammet och välj sedan om klockan ska räkna ned till matchstart.',
+  clock:()=>[{h:'Starta panelen'},
+             {t:'Tryck på den gröna knappen uppe till vänster',sub:'Panelen startar och displayen visar ”Inställningar”.',k:['on']},
+             {t:'Tryck 27 (PROG) – Välj sport',k:[27]},
+             {t:'Tryck 12 – Välj INNEBANDY',sub:'Displayen visar ”Inställningar/Spela”.',k:[12]},
+             {h:'Kontrollera matchprogrammet'},
+             {t:'Fel matchtid? Tryck 0, sedan 1',sub:'Bekräftar att du vill välja nytt program. Är tiden rätt hoppar du till steg 7.',k:[0,1],kind:'alt'},
+             {t:`Bläddra med 9 till ${F().prog}`,sub:`Programmet för vald matchform: ${F().label}.`,k:[9],kind:'alt'},
+             {t:'Tryck 23 – Verkställ',k:[23],kind:'alt'},
+             {t:'Tryck 9 – Till startsidan för match',sub:'Klockan står nu på 10 min nedräkning.',k:[9]},
+             {h:'Inför matchstart'},
+             {t:'Tryck 18 – Starta nedräkning',sub:'Starta klockan 10 min innan matchstart. Klockan ljuder när nedräkningen är klar och blir per automatik redo för matchstart därefter.',k:[18]},
+             {t:'Tryck 28 – Hoppa över nedräkningen',sub:'Klockan går direkt till läget för matchstart.',k:[28],kind:'alt',tag:'Alternativ'}],
+  ibis:()=>[{t:'Öppna matchen i Mitt IBIS',sub:'Saknar du inloggning? Be tränarna om länken till just den här matchen.'},
+            {t:'Välj Liverapportera matchen',img:'ibis1'}]},
+ {id:'start',ibisLead:'Starta perioden i IBIS när domaren blåser igång.',title:'Match-/\u200Bperiodstart',seq:['18'],lead:'Starta när domaren blåser igång.',
+  clock:()=>[{t:'Tryck 18 vid domarens signal – Tiden startar',k:[18]}],
+  ibis:()=>[{t:'Välj Starta period 1',sub:'Inför period 2 och 3: Starta period 2 / Starta period 3.',img:'ibis2'}]},
+ {id:'mal',note:'Blev det fel?',noteLink:['angra','Se Backa ett mål'],ibisLead:'Registrera målet när domarna har gett dig målskytt och assist.',title:'Mål',seq:['10 / 26'],big:1,team:1,ref:'goal',refText:'Domaren visar mål – Tiden stoppas.',lead:'Målet registreras först när spelet är igång igen efter tekningen.',
+  clock:()=>[{pre:1},
+             {t:'Tryck 18 vid domarens signal – Tiden startar',sub:'Vid tekningen.',k:[18]},
+             {t:`Tryck ${S.team==='h'?10:26} – Mål för ${teamName(S.team)}`,sub:'Registrera först när spelet är igång igen.',k:[S.team==='h'?10:26]}],
+  ibis:()=>[{t:'Välj Lägg till matchhändelse',img:'ibis3'},
+            {t:'Mål: lag, tidpunkt, målskytt och assist',sub:'Nummer får du av domarna. Tidpunkten står på den stoppade klockan.'}]},
+ {id:'utvisning',ibisTitle:'Utvisning',ibisLead:'Registrera utvisningen när domarna har gett dig spelare och orsak.',title:'Utvisning (2 min)',seq:['Nr','13 / 23'],big:1,team:1,nr:1,ref:'pen',refText:'Domaren visar utvisning – Tiden stoppas.',lead:'Knappa in spelarens nummer och tryck lagets utvisningsknapp.',
+  clock:()=>penSteps(false),
+  links:[['Blev det mål i powerplay?','powerplay','Se Mål i powerplay'],['Blev det fel?','backautv','Se Backa en utvisning']],
+  ibis:()=>penIbis()},
+ {id:'langutv',title:'Längre utvisning',seq:['Nr','13 / 23'],team:1,nr:1,ref:'pen',refText:'Domaren visar utvisning – Tiden stoppas.',lead:'Gäller 2 + 2 min och 2 + 10 min. Matchklockan hanterar bara de första 2 minuterna – Resten håller du koll på manuellt.',
+  clock:()=>penSteps(true),
+  links:[['Blev det mål i powerplay?','powerplay','Se Mål i powerplay'],['Blev det fel?','backautv','Se Backa en utvisning']],
+  ibis:()=>penIbis()},
+ {id:'timeout',ibisLead:'Registrera vilket lag som tog time out och när.',title:'Time out',seq:['17','10 / 26'],team:1,ref:'stop',refText:'Domaren visar time out – Tiden stoppas.',lead:'Varje lag har en time out per match. 30 sekunder räknas ned automatiskt.',
+  clock:()=>[{pre:1},{t:'Tryck 17 (T)',k:[17]},
+             {t:`Tryck ${S.team==='h'?10:26} – Time out för ${teamName(S.team)}`,k:[S.team==='h'?10:26]},
+             {t:'30 sek nedräkning startar av sig själv',kind:'auto'},
+             {t:'Tryck 18 vid domarens signal – Tiden startar',k:[18]}],
+  ibis:()=>[{t:'Välj Lägg till matchhändelse',img:'ibis3'},{t:'Time out: lag och tidpunkt'}]},
+ {id:'period',ibisLead:'Avsluta perioden i IBIS när slutsignalen har gått.',title:'Periodslut & paus',seq:['auto','18','28'],lead:'Vid periodslut sköter klockan sig själv.',
+  clock:()=>[{t:`Tiden stoppas, klockan ljuder och ${F().pause} min paus startar`,sub:'Du behöver inte göra något.',kind:'auto'},
+             {t:'Ska nästa period börja före pausen är slut? Tryck 18',sub:'Stoppar pausklockan.',k:[18],kind:'alt'},
+             {t:'…och sedan 28 – Redo för ny period',sub:'Starta sedan perioden – Se Match-/periodstart.',k:[28],kind:'alt'}],
+  ibis:()=>[{t:'Välj Avsluta period',sub:'Nästa period startas under Match-/periodstart.'}]},
+ {id:'powerplay',ibisLead:'Målet registreras som vanligt. Hävningen av utvisningen sköts på klockan.',title:'Mål i powerplay',seq:['16','+','2 × 13 / 23'],team:1,teamLabel:'Vilket lag har utvisningen?',lead:'Gör laget som spelar powerplay mål hävs utvisningen. Häv utvisningen och registrera därefter målet som vanligt.',
+  clock:()=>{const key=PEN[S.team][S.slot];return[
+   {t:`Håll in 16 (C) och dubbelklicka samtidigt på ${key}`,sub:`Häver ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.`,k:[16,key],ctl:'slot'},
+   {t:'Registrera målet som vanligt',sub:'Se Mål: Registrera målet när spelet är igång igen.'},
+   {t:'Hade spelaren 2 + 2 min? Knappa in de resterande 2 min som en ny utvisning',sub:'Se Utvisning (2 min). Ett personligt 10-minutersstraff håller du koll på manuellt.',kind:'alt'}]},
+  clockNote:1,note:'Sitter flera spelare utvisade hävs bara en utvisning – Den med kortast kvarvarande tid. Utvisningen hävs dock inte om målet görs på straff eller om lagen är lika många spelare på plan. Ett personligt 10-minutersstraff kan aldrig hävas!',
+  ibis:()=>[{t:'Registrera målet som vanligt',sub:'Lägg till matchhändelse → mål.'}]},
+ {id:'angra',ibisLead:'Om ett mål blev fel i IBIS.',title:'Backa ett mål',seq:['16','+','10 / 26'],team:1,lead:'Om målet blev fel på tavlan.',
+  clock:()=>[{t:`Håll in 16 (C) och tryck samtidigt på ${S.team==='h'?10:26}`,sub:`Tar bort ett mål för ${teamName(S.team)}.`,k:[16,S.team==='h'?10:26]}],
+  ibis:()=>[{t:'Rätta händelsen i IBIS',sub:'Går så länge matchprotokollet inte är godkänt.'}]},
+ {id:'justera',title:'Justera matchtid',seq:['16','+','18','± tid'],lead:'När klockan visar fel tid och behöver rättas.',
+  clock:()=>[{t:'Tryck 18 – Stoppa matchtiden',k:[18]},
+             {t:'Håll in 16 (C) och tryck samtidigt på 18 – Tiden börjar blinka',k:[16,18]},
+             {t:'Tryck 20 – +1 sekund',sub:'Tryck en gång per sekund.',k:[20],kind:'alt'},
+             {t:'Tryck 16 – −1 sekund',sub:'Tryck en gång per sekund.',k:[16],kind:'alt'},
+             {t:'Tryck 18 – Bekräfta justeringen',k:[18]}],
+  ibis:()=>[{t:'Inget att göra i IBIS',kind:'auto'}]},
+ {id:'straff',ibisLead:'Registrera straffen som straffmål eller straffmiss.',title:'Straff',note:'Ett mål på straff häver ingen utvisning.',clockNote:1,seq:['18'],ref:'straff',refText:'Domaren visar straff – Tiden stoppas.',lead:'Tiden ska vara stoppad under hela straffen och startas först när straffen är slagen och spelet sätts igång igen.',
+  clock:()=>[{pre:1},
+             {t:'Tryck 18 vid domarens signal – Tiden startar',sub:'Blev det mål: vid tekningen. Blev det miss: när spelet sätts igång igen.',k:[18]},
+             {t:'Blev det mål? Registrera målet som vanligt'}],
+  ibis:()=>[{t:'Välj Lägg till matchhändelse',img:'ibis3'},{t:'Blev det mål: Välj Straffmål',sub:'Fyll i tidpunkt och spelare.'},{t:'Blev det miss: Välj Straffmiss',sub:'Fyll i tidpunkt och spelare.'}]},
+ {id:'backautv',ibisLead:'Om en utvisning blev fel i IBIS.',title:'Backa en utvisning',seq:['16','+','2 × 13 / 23'],team:1,lead:'Om utvisningen blev fel – fel spelare, fel lag eller fel knapp. Görs på samma sätt som när en utvisning hävs efter mål.',
+  clock:()=>{const key=PEN[S.team][S.slot];return[
+   {t:`Håll in 16 (C) och dubbelklicka samtidigt på ${key}`,sub:`Tar bort ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.`,k:[16,key],ctl:'slot'},
+   {t:'Knappa in utvisningen på nytt om det behövs',sub:'Se Utvisning (2 min).'}]},
+  ibis:()=>[{t:'Rätta händelsen i IBIS',sub:'Går så länge matchprotokollet inte är godkänt.'}]},
+ {id:'slut',ibisLead:'Kontrollera alla händelser och godkänn matchprotokollet.',title:'Matchslut',seq:['16','+','15'],lead:'Återställ klockan inför nästa match och godkänn matchprotokollet i IBIS.',
+  clock:()=>[{t:'Håll in 16 (C) och tryck samtidigt på 15 (RESET)',sub:'Klockan återställs till samma program inför nästa match.',k:[16,15]}],
+  ibis:()=>[{t:'Välj Avsluta match'},{t:'Dubbelkolla att alla händelser stämmer',sub:'Mål, assist, utvisningar, straff och time out.'},
+            {t:'Välj Godkänn matchprotokoll',sub:'Längst ner på sidan. Därefter godkänner domarna i sin egen app.'}],
+  ibisNote:'När matchprotokollet är godkänt går det inte längre att rätta något!'},
+];
+
+const FORMS={r15:{label:'3 × 15 min (rullande tid)',min:15,pause:5,eff:'last3',prog:'Junior (röd nivå) 3 × 15 min',who:'Röd nivå, B–E-klasser',desc:'Rullande tid. Effektiv tid de sista 3 minuterna av period 3. 5 min paus.'},
+ e15:{label:'3 × 15 min (effektiv tid)',min:15,pause:5,eff:'all',prog:'Junior (röd nivå) 3 × 15 min',who:'Röd nivå, A-klasser',desc:'Effektiv tid hela matchen. 5 min paus.'},
+ e20:{label:'3 × 20 min',min:20,pause:10,eff:'all',prog:'Senior 3 × 20 min',who:'J18 och seniorserier',desc:'Effektiv tid hela matchen. 10 min paus.'}};
+let FORM=null;try{FORM=localStorage.getItem('lfbc-form')}catch(e){}
+if(!FORMS[FORM])FORM=null;
+const F=()=>FORMS[FORM||'r15'];
+function setForm(f){FORM=f;try{localStorage.setItem('lfbc-form',f)}catch(e){}updChip()}
+function updChip(){const c=document.getElementById('fchip');if(c)c.textContent=(FORM?F().label:'Välj matchform')+' ▾'}
+function formView(){
+  app.innerHTML=`${FORM?'<button class="back" data-go="">← Alla situationer</button>':''}
+  <div class="sc-head"><div><h1 tabindex="-1">Vilken match ska spelas?</h1><p>Valet styr speltid, pauser och när tiden ska stoppas. Du kan byta när som helst via knappen i headern.</p></div></div>
+  <div class="forms">${Object.entries(FORMS).map(([k,f])=>`<button class="tile form" data-form="${k}" aria-pressed="${FORM===k}"><h2 class="fl">${f.label}</h2><span class="who">${f.who}</span><span class="fd">${f.desc}</span></button>`).join('')}</div>`;
+}
+const FLOW=['fore','start','period','slut'];
+const PLAY=['mal','utvisning','langutv','powerplay','timeout','straff'];
+const FIX=['angra','backautv','justera'];
+const CLOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9.5v4l2.6 2M9.5 2.5h5M12 2.5v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function penSteps(long){const key=PEN[S.team][S.slot];const digs=S.nr?[...S.nr].map(Number):[];
+  const st=[{pre:1},
+    {t:S.nr?`Knappa in ${[...S.nr].join(', ')} och tryck direkt på ${key}`:`Knappa in spelarens nummer och tryck direkt på ${key}`,tag:'Snabbt i följd',
+     sub:`Tryck numret och utvisningsknappen utan paus emellan – Annars registreras inte utvisningen. ${key} = ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.${S.nr?'':' Skriv numret i rutan ovan så lyser rätt siffror.'}`,
+     k:[...new Set(digs),key],ctl:'slot'},
+    {t:'Tryck 18 vid domarens signal – Tiden startar',k:[18]}];
+  if(long)st.push({t:S.len==='22'?`Anteckna ${S.nr?'nr '+S.nr:'spelarens nummer'} – Resterande 2 min håller du koll på manuellt`:'Resterande 10 min håller du koll på manuellt',ctl:'len',
+      sub:S.len==='22'?'Matchklockan hanterar bara de första två minuterna. De resterande 2 minuterna börjar räknas först när de första 2 minuterna är slut, eller om motståndarlaget gör mål innan 2 minuter har gått. Gör motståndarlaget mål kan de resterande 2 minuterna knappas in på matchklockan som en ny utvisning.'
+        :'Matchklockan hanterar bara de första två minuterna. De 10 personliga minuterna börjar räknas först när de första 2 minuterna är slut, eller om motståndarlaget gör mål innan 2 minuter har gått. De 10 personliga minuterna påverkar inte antal spelare på plan och kan aldrig hävas. När de 10 minuterna är slut får spelaren inte gå in på planen förrän domaren säger till, eftersom laget redan har max antal utespelare på plan.'});
+  return st}
+function penIbis(){return[{t:'Välj Lägg till matchhändelse',img:'ibis3'},
+  {t:'Utvisning: lag, tidpunkt, spelare och orsak',sub:'Välj orsak så visas rätt utvisningstid automatiskt, även 2 + 2 och 2 + 10 min. Uppgifterna får du av domarna.'}]}
+function inlCtl(c){
+  if(c==='slot')return `<div class="inl pre"><span>Är det lagets 1:a, 2:a eller 3:e utvisning just nu?</span><div class="seg">${['1:a','2:a','3:e'].map((l,i)=>`<button class="${S.team}" data-slot="${i}" aria-pressed="${S.slot===i}">${l}</button>`).join('')}</div></div>`;
+  if(c==='len')return `<div class="inl pre"><span>Vilken typ av utvisning?</span><div class="seg">${[['22','2 + 2 min'],['210','2 + 10 min']].map(([v,l])=>`<button class="${S.team}" data-len="${v}" aria-pressed="${S.len===v}">${l}</button>`).join('')}</div></div>`;
+  return ''}
+function nos(steps){let n=0;return steps.map(s=>(s.h||s.pre||s.kind==='auto')?null:++n)}
+function pad(steps,focus,nob){
+  const rings=[],N=nos(steps),fn=focus>=0?N[focus]:-1;
+  steps.forEach((s,i)=>(s.k||[]).forEach(k=>{const r=rings.find(x=>x.k===k);if(r)r.n.push(N[i]);else rings.push({k,n:[N[i]]})}));
+  const nm=k=>k==='on'?'grön startknapp':k;
+  return `<div class="pad${rings.length?' has':''}${focus>=0?' focus':''}${nob?' nob':''}"><img src="${IMG.pad}" alt="Matchklockans panel${rings.length?', markerade knappar: '+(focus>=0?rings.filter(r=>r.n.includes(fn)):rings).map(r=>nm(r.k)).join(', '):''}">${rings.map(r=>{const[x,y,s]=KEY[r.k];const w=s?6.8:10.2;
+    const on=focus>=0&&r.n.includes(fn);return `<span class="ring${on?' on':''}" style="left:${x/12.89}%;top:${y/6.74}%;width:${w}%"><i>${on?fn:r.n.join('+')}</i></span>`}).join('')}</div>`;
+}
+function stepList(steps,focus,clickable){
+  const N=nos(steps);
+  return `<ol class="steps">${steps.map((s,i)=>{if(s.h)return `<li class="grp"><h3>${esc(s.h)}</h3></li>`;if(s.pre)return `<li class="pre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Tiden ska redan vara stoppad</b> – Annars tryck 18.</span></li>`;const c=clickable&&s.k&&s.k.length;return `<li>${clickable&&s.ctl?inlCtl(s.ctl):''}<div class="row ${s.kind||''}${i===focus?' on':''}" ${c?`data-i="${i}" role="button" tabindex="0" aria-pressed="${i===focus}"`:''}><span class="n">${s.kind==='auto'?'–':N[i]}</span><div class="tx">${s.kind==='alt'||s.tag?`<span class="tag${s.kind==='alt'?'':' warn'}">${esc(s.tag||'Vid behov')}</span><br>`:''}${esc(s.t)}${s.sub?`<small>${esc(s.sub)}</small>`:''}${s.img?`<img src="${IMG[s.img]}" alt="Skärmbild från IBIS">`:''}</div>${c?`<span class="go" aria-hidden="true">${i===focus?'Visas':'Visa ›'}</span>`:''}</div></li>`}).join('')}</ol>`;
+}
+
+function seqChips(seq){const chip=x=>x==='auto'?'auto':`<span class="k">${x}</span>`;let out='',sep='';
+  for(const x of seq){if(x==='+'){sep='<span>+</span>';continue}out+=sep+chip(x);sep='<span>→</span>'}return out}
+
+function tiles(ids){return ids.filter(id=>!(S.role==='ibis'&&['langutv','justera'].includes(id))).map(id=>SC.find(s=>s.id===id)).map(s=>`<button class="tile${s.big?' big':''}" data-go="${s.id}"><h3>${S.role==='ibis'&&s.ibisTitle||s.title}</h3>${S.role==='ibis'?'':`<div class="seq">${seqChips(s.seq)}</div>`}</button>`).join('')}
+function home(){
+  app.innerHTML=`<h1 class="sr" tabindex="-1">Sekretariatet – Lomma FBC</h1><button class="know" data-go="info"><span class="ico">${CLOCK}</span><span class="kt"><h2>Bra att veta innan matchstart!</h2>
+   <span class="more">${S.role==='ibis'?'Speltid, tidsregler och domartecken':'Speltid, tidsregler, domartecken och knappkarta'}&nbsp;›</span></span></button>
+  <div class="intro"><div><h2>Under spel</h2><p>Tryck på situationen för detaljerad guidning</p></div></div>
+  <div class="grid sp">${tiles(PLAY)}</div>
+  <div class="intro"><div><h2>Start, paus och slut</h2><p>Tryck på tillfället för detaljerad guidning</p></div></div>
+  <div class="grid g4">${tiles(FLOW)}</div>
+  <div class="intro"><div><h2>Blev det fel?</h2><p>Tryck på det som ska korrigeras för detaljerad guidning</p></div></div>
+  <div class="grid">${tiles(FIX)}</div>
+  <footer>Senast uppdaterad 14 december 2026</footer>`;
+}
+
+function teamSeg(label){return `<div class="opt"><span>${label||'Vilket lag?'}</span><div class="seg"><button class="h" data-team="h" aria-pressed="${S.team==='h'}">Hemma</button><button class="a" data-team="a" aria-pressed="${S.team==='a'}">Borta</button></div></div>`}
+function slotSeg(){return `<div class="opt"><span>Vilken utvisning i laget just nu?</span><div class="seg">${['1:a','2:a','3:e'].map((l,i)=>`<button class="${S.team}" data-slot="${i}" aria-pressed="${S.slot===i}">${l}</button>`).join('')}</div></div>`}
+
+function scenario(id){
+  const s=SC.find(x=>x.id===id);if(!s)return home();
+  const cs=s.clock(),is=s.ibis();
+  const showC=S.role!=='ibis',showI=S.role!=='clock';
+  app.innerHTML=`<button class="back" data-go="">← Alla situationer</button>
+  <div class="sc-head"><div style="flex:1 1 300px"><h1 tabindex="-1">${S.role==='ibis'&&s.ibisTitle||s.title}</h1><p>${esc(S.role==='ibis'&&s.ibisLead||s.lead)}</p></div></div>
+  ${showC&&(s.team||s.slot||s.nr)?`<div class="opts${s.slot?'':' tight'}">${s.team?teamSeg(s.teamLabel):''}${s.slot?slotSeg():''}${s.nr?`<div class="opt"><label for="nr">Spelarens nummer</label><input id="nr" class="num ${S.team}" inputmode="numeric" maxlength="2" value="${esc(S.nr)}" placeholder="–" autocomplete="off"></div>`:''}</div>`:''}
+  <div class="cols${showC&&showI?'':' one'}">
+   ${showC?`<section class="card" id="clockCard"><h2>Klockan <small>Tryck på ett steg nedan för att se knappen</small></h2>${pad(cs,S.focus)}${stepList(cs,S.focus,1)}</section>`:''}
+   ${showI?`<section class="card"><h2>IBIS <small>Onlinerapportering</small></h2>${stepList(is,-1,0)}${s.ibisNote?`<div class="note red">${esc(s.ibisNote)}</div>`:''}</section>`:''}
+  </div>${(s.links||[]).map(([q,id,l])=>`<div class="note">${esc(q)} <a href="#${id}">${esc(l)}&nbsp;›</a></div>`).join('')}${s.tip?`<div class="note">${esc(s.tip)}</div>`:''}${s.note&&!(s.clockNote&&!showC)?`<div class="note${s.red?' red':''}">${esc(s.note)}${s.noteLink?` <a href="#${s.noteLink[0]}">${esc(s.noteLink[1])}&nbsp;›</a>`:''}</div>`:''}${s.extra?`<section class="card extra"><h2>${esc(s.extra.h)}</h2><ul>${s.extra.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`:''}
+  <p style="margin-top:22px"><button class="back" data-go="">← Alla situationer</button></p>`;
+}
+
+function info(){
+  app.innerHTML=`<button class="back" data-go="">← Alla situationer</button>
+  <div class="sc-head"><div><h1 tabindex="-1">Bra att veta innan matchstart</h1><p>Gäller vald matchform: <b>${F().label}</b>. <a href="#matchform">Byt matchform&nbsp;›</a></p></div><h2 class="refh">Domarens tecken</h2><div class="refs"><div class="ref"><img src="${IMG.goal}" alt="Domarens tecken för mål"><span>Mål<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.pen}" alt="Domarens tecken för utvisning"><span>Utvisning<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.avv}" alt="Domarens tecken för avvaktande utvisning"><span>Avvaktande utvisning<small>Vänta och stoppa tiden först vid avblåsning.</small></span></div><div class="ref"><img src="${IMG.straff}" alt="Domarens tecken för straff"><span>Straff<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.stop}" alt="Domarens tecken för stopp av tid"><span>Stopp av tid / time out<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.fri}" alt="Domarens tecken för frislag"><span>Frislag<small>${F().eff==='all'?'Stoppa tiden direkt.':'Stoppa tiden direkt endast vid effektiv speltid (sista 3 min).'}</small></span></div></div></div>
+  <div class="facts">
+   <div class="fact"><b>3 × ${F().min} min</b>Speltid. ${F().pause} min paus startar automatiskt efter varje period.</div>
+   ${F().eff==='all'?`<div class="fact"><b>Effektiv tid</b>Stoppa tiden vid varje avblåsning/spelavbrott, starta när spelet sätts igång på nytt.</div>`:`<div class="fact"><b>Tiden stoppas</b>bara vid mål, utvisning, time out, straff eller när domaren visar tecken för stopp.</div>
+   <div class="fact"><b>Sista 3 min</b>av period 3 = Effektiv tid! Stoppa tiden vid varje avblåsning/spelavbrott, starta när spelet sätts igång på nytt.</div>`}
+   <div class="fact"><b>Opartiska</b>I sekretariatet är vi opartiska.</div>
+   
+  </div>
+  ${S.role==='ibis'?'':`<section class="card"><h2>Knappkarta <small>Tryck på en funktion nedan för att se knappen</small></h2>${pad([{k:[S.focus>=0?KEYINFO[S.focus][0]:18]}],0,1)}
+   <div class="keylist">${KEYINFO.map(([k,t],i)=>`<button data-key="${i}" class="${(S.focus<0?KEYINFO.findIndex(x=>x[0]===18):S.focus)===i?'on':''}"><span class="k">${k===0?'0–9':k==='on'?'<svg viewBox="0 0 24 24" width="15" height="15" role="img" aria-label="Startknapp"><path d="M12 3v8M7.1 6.3a7.5 7.5 0 1 0 9.8 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>':k}</span>${t}</button>`).join('')}</div></section>`}`;
+  if(S.role!=='ibis'&&S.focus>=0&&KEYINFO[S.focus][0]===0){/* visa alla siffror */
+    const p=app.querySelector('.pad');p.outerHTML=pad([{k:[0,1,2,3,4,5,6,7,8,9]}],0,1)}
+}
+
+function nav(id){try{history.pushState(null,'',id?'#'+id:location.pathname+location.search)}catch(e){}route(id)}
+let CUR='';let booted=false;
+function route(force){const id=typeof force==='string'?force:location.hash.slice(1);CUR=id;S.focus=-1;S.team='h';S.slot=0;S.nr='';S.len='22';if(!id)home();else if(id==='info')info();else if(id==='matchform')formView();else scenario(id);window.scrollTo(0,0);
+  if(booted)app.querySelector('h1')?.focus({preventScroll:true});booted=true}
+function rerender(){const id=CUR;const y=window.scrollY;id==='info'?info():id==='matchform'?formView():scenario(id);window.scrollTo(0,y)}
+function setRole(r){S.role=r;try{localStorage.setItem('lfbc-role',r)}catch(e){}document.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));document.querySelector('.dock .clk').hidden=r==='ibis'}
+
+document.addEventListener('click',e=>{
+  const fm=e.target.closest('[data-form]');if(fm){setForm(fm.dataset.form);nav('');return}
+  const g=e.target.closest('[data-go]');if(g){e.preventDefault();nav(g.dataset.go);return}
+  const r=e.target.closest('[data-role]');if(r){setRole(r.dataset.role);if(!CUR)home();else rerender();return}
+  const t=e.target.closest('[data-team]');if(t){S.team=t.dataset.team;rerender();return}
+  const ln=e.target.closest('[data-len]');if(ln){S.len=ln.dataset.len;rerender();return}
+  const sl=e.target.closest('[data-slot]');if(sl){S.slot=+sl.dataset.slot;rerender();return}
+  const k=e.target.closest('[data-key]');if(k){S.focus=+k.dataset.key;rerender();return}
+  const li=e.target.closest('.row[data-i]');if(li){const i=+li.dataset.i;const kb=document.activeElement===li;S.focus=S.focus===i?-1:i;rerender();if(kb)document.querySelector(`.row[data-i="${i}"]`)?.focus({preventScroll:true})}
+});
+document.addEventListener('keydown',e=>{const li=e.target.closest&&e.target.closest('.row[data-i]');if(li&&(e.key==='Enter'||e.key===' ')){e.preventDefault();li.click()}});
+document.addEventListener('input',e=>{if(e.target.id==='nr'){S.nr=e.target.value.replace(/\D/g,'').slice(0,2);rerender();const n=document.getElementById('nr');n.focus();n.setSelectionRange(9,9)}});
+window.addEventListener('hashchange',route);
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>';
+const modeBtn=document.getElementById('mode');
+function setMode(m){document.documentElement.classList.toggle('light',m==='light');try{localStorage.setItem('lfbc-mode',m)}catch(e){}
+  modeBtn.innerHTML=m==='light'?MOON+'<b>Mörkt läge</b>':SUN+'<b>Ljust läge</b>';modeBtn.setAttribute('aria-label',m==='light'?'Byt till mörkt läge':'Byt till ljust läge')}
+let mode='dark';try{mode=localStorage.getItem('lfbc-mode')||'dark'}catch(e){}
+modeBtn.addEventListener('click',()=>setMode(document.documentElement.classList.contains('light')?'dark':'light'));
+function setHH(){const hd=document.querySelector('header');const st=getComputedStyle(hd).position==='sticky';document.documentElement.style.setProperty('--hh',(st?hd.offsetHeight+8:8)+'px')}
+window.addEventListener('resize',setHH);window.addEventListener('hashchange',setHH);
+setMode(mode);setRole(S.role);updChip();if(!FORM&&location.hash.length<=1)nav('matchform');else route();setHH();
+}
