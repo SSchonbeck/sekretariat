@@ -204,6 +204,8 @@ function setRole(r){S.role=r;try{localStorage.setItem('lfbc-role',r)}catch(e){}d
 document.addEventListener('click',e=>{
   const w=e.target.closest('.wake');if(w){setWake(w.getAttribute('aria-checked')!=='true');return}
   const fm=e.target.closest('[data-form]');if(fm){setForm(fm.dataset.form);nav('');return}
+  /* Speltidsknappen fungerar som en rullista: ett andra klick när valet redan är öppet stänger det (till startsidan) */
+  if(e.target.closest('#fchip')&&CUR==='matchform'&&FORM){nav('');return}
   const g=e.target.closest('[data-go]');if(g){if(g.tagName==='A'&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;/* låt webbläsaren öppna länken i ny flik */e.preventDefault();nav(g.dataset.go);return}
   const r=e.target.closest('[data-role]');if(r){setRole(r.dataset.role);if(!CUR)home();else rerender();return}
   const t=e.target.closest('[data-team]');if(t){S.team=t.dataset.team;rerender();return}
