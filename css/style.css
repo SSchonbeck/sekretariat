@@ -156,3 +156,6 @@ html.light .pad{box-shadow:none}
 .seg button,.hd .seg button,.inl .seg button,.fchip{min-height:44px}
 .dock a.ib{display:inline-flex;align-items:center;min-height:44px}
 .note a,.sc-head p a{display:inline-flex;align-items:center;min-height:44px;vertical-align:middle}
+/* Startsidans rutor och tillbaka-knappen är länkar (går att öppna i ny flik och dela) */
+.tile,.back{color:var(--ink)}
+.tile,.know,.back{text-decoration:none}

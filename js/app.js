@@ -102,7 +102,7 @@ const F=()=>FORMS[FORM||'r15'];
 function setForm(f){FORM=f;try{localStorage.setItem('lfbc-form',f)}catch(e){}updChip()}
 function updChip(){const c=document.getElementById('fchip');if(c)c.innerHTML=`<span class="sr">Matchform: </span>${FORM?F().label:'Välj matchform'}<span aria-hidden="true"> ▾</span>`}
 function formView(){
-  app.innerHTML=`${FORM?'<button type="button" class="back" data-go=""><span aria-hidden="true">←</span> Alla situationer</button>':''}
+  app.innerHTML=`${FORM?'<a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a>':''}
   <div class="sc-head"><div><h1 tabindex="-1">Vilken match ska spelas?</h1><p>Valet styr speltid, pauser och när tiden ska stoppas. Du kan byta när som helst via knappen i headern.</p></div></div>
   <div class="forms">${Object.entries(FORMS).map(([k,f])=>`<button type="button" class="tile form" data-form="${k}" aria-pressed="${FORM===k}"><h2 class="fl">${f.label}</h2><span class="who">${f.who}</span><span class="fd">${f.desc}</span></button>`).join('')}</div>`;
 }
@@ -145,10 +145,10 @@ function stepList(steps,focus,clickable){
 function seqChips(seq){const chip=x=>x==='auto'?'auto':`<span class="k">${x}</span>`;let out='',sep='';
   for(const x of seq){if(x==='+'){sep='<span>+</span>';continue}out+=sep+chip(x);sep='<span>→</span>'}return out}
 
-function tiles(ids,seq){return ids.filter(id=>!(S.role==='ibis'&&['justera'].includes(id))).map(id=>SC.find(s=>s.id===id)).map(s=>`<button type="button" class="tile${s.big?' big':''}" data-go="${s.id}"><h3>${S.role==='ibis'&&s.ibisTitle||s.tileTitle||s.title}</h3>${seq&&s.hint&&S.role!=='ibis'?`<div class="seq hint">${s.hint}</div>`:''}</button>`).join('')}
+function tiles(ids,seq){return ids.filter(id=>!(S.role==='ibis'&&['justera'].includes(id))).map(id=>SC.find(s=>s.id===id)).map(s=>`<a class="tile${s.big?' big':''}" href="#${s.id}" data-go="${s.id}"><h3>${S.role==='ibis'&&s.ibisTitle||s.tileTitle||s.title}</h3>${seq&&s.hint&&S.role!=='ibis'?`<div class="seq hint">${s.hint}</div>`:''}</a>`).join('')}
 function home(){
-  app.innerHTML=`<h1 class="sr" tabindex="-1">Sekretariatet – Lomma FBC</h1><button type="button" class="know" data-go="info"><span class="ico">${CLOCK}</span><span class="kt"><h2>Bra att veta innan matchstart!</h2>
-   <span class="more">${S.role==='ibis'?'Speltid, tidsregler och domartecken':'Speltid, tidsregler, domartecken och knappkarta'}<span aria-hidden="true">&nbsp;›</span></span></span></button>
+  app.innerHTML=`<h1 class="sr" tabindex="-1">Sekretariatet – Lomma FBC</h1><a class="know" href="#info" data-go="info"><span class="ico">${CLOCK}</span><span class="kt"><h2>Bra att veta innan matchstart!</h2>
+   <span class="more">${S.role==='ibis'?'Speltid, tidsregler och domartecken':'Speltid, tidsregler, domartecken och knappkarta'}<span aria-hidden="true">&nbsp;›</span></span></span></a>
   <div class="intro"><div><h2>Under spel</h2></div></div>
   <div class="grid sp">${tiles(PLAY,1)}</div>
   <div class="intro"><div><h2>Start, paus och slut</h2></div></div>
@@ -165,18 +165,18 @@ function scenario(id){
   const s=SC.find(x=>x.id===id);if(!s)return home();
   const cs=s.clock(),is=s.ibis();
   const showC=S.role!=='ibis',showI=S.role!=='clock';
-  app.innerHTML=`<button type="button" class="back" data-go=""><span aria-hidden="true">←</span> Alla situationer</button>
+  app.innerHTML=`<a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a>
   <div class="sc-head"><div style="flex:1 1 300px"><h1 tabindex="-1">${S.role==='ibis'&&s.ibisTitle||s.title}</h1><p>${esc(S.role==='ibis'&&s.ibisLead||s.lead)}</p></div></div>
   ${showC&&(s.team||s.slot||s.nr)?`<div class="opts${s.slot?'':' tight'}">${s.team?teamSeg(s.teamLabel):''}${s.slot?slotSeg():''}${s.nr?`<div class="opt"><label for="nr">Spelarens nummer</label><input id="nr" class="num ${S.team}" inputmode="numeric" maxlength="2" value="${esc(S.nr)}" placeholder="–" autocomplete="off"></div>`:''}</div>`:''}
   <div class="cols${showC&&showI?'':' one'}">
    ${showC?`<section class="card" id="clockCard"><h2>Klockan <small>Tryck på ett steg nedan för att se knappen</small></h2>${pad(cs,S.focus)}${stepList(cs,S.focus,1)}</section>`:''}
    ${showI?`<section class="card"><h2>IBIS <small>Onlinerapportering</small></h2>${stepList(is,-1,0)}${s.ibisNote?`<div class="note red">${esc(s.ibisNote)}</div>`:''}</section>`:''}
   </div>${(s.links||[]).map(([q,id,l])=>`<div class="note">${esc(q)} <a href="#${id}">${esc(l)}<span aria-hidden="true">&nbsp;›</span></a></div>`).join('')}${s.tip?`<div class="note">${esc(s.tip)}</div>`:''}${s.note&&!(s.clockNote&&!showC)?`<div class="note${s.red?' red':''}">${esc(s.note)}${s.noteLink?` <a href="#${s.noteLink[0]}">${esc(s.noteLink[1])}<span aria-hidden="true">&nbsp;›</span></a>`:''}</div>`:''}${s.extra?`<section class="card extra"><h2>${esc(s.extra.h)}</h2><ul>${s.extra.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`:''}
-  <p style="margin-top:22px"><button type="button" class="back" data-go=""><span aria-hidden="true">←</span> Alla situationer</button></p>`;
+  <p style="margin-top:22px"><a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a></p>`;
 }
 
 function info(){
-  app.innerHTML=`<button type="button" class="back" data-go=""><span aria-hidden="true">←</span> Alla situationer</button>
+  app.innerHTML=`<a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a>
   <div class="sc-head"><div><h1 tabindex="-1">Bra att veta innan matchstart</h1><p>Gäller vald matchform: <b>${F().label}</b>. <a href="#matchform">Byt matchform<span aria-hidden="true">&nbsp;›</span></a></p></div><h2 class="refh">Domarens tecken</h2><div class="refs"><div class="ref"><img src="${IMG.goal}" width="192" height="240" loading="lazy" decoding="async" alt="Domarens tecken för mål"><span>Mål<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.pen}" width="192" height="240" loading="lazy" decoding="async" alt="Domarens tecken för utvisning"><span>Utvisning<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.avv}" width="192" height="240" loading="lazy" decoding="async" alt="Domarens tecken för avvaktande utvisning"><span>Avvaktande utvisning<small>Vänta och stoppa tiden först vid avblåsning.</small></span></div><div class="ref"><img src="${IMG.straff}" width="192" height="240" loading="lazy" decoding="async" alt="Domarens tecken för straff"><span>Straff<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.stop}" width="192" height="240" loading="lazy" decoding="async" alt="Domarens tecken för stopp av tid"><span>Stopp av tid / time out<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.fri}" width="192" height="240" loading="lazy" decoding="async" alt="Domarens tecken för frislag"><span>Frislag<small>${F().eff==='all'?'Stoppa tiden direkt.':'Stoppa tiden direkt endast vid effektiv speltid (sista 3 min).'}</small></span></div></div></div>
   <div class="facts">
    <div class="fact"><b>3 × ${F().min} min</b>Speltid. ${F().pause} min paus startar automatiskt efter varje period.</div>
@@ -203,7 +203,7 @@ function setRole(r){S.role=r;try{localStorage.setItem('lfbc-role',r)}catch(e){}d
 
 document.addEventListener('click',e=>{
   const fm=e.target.closest('[data-form]');if(fm){setForm(fm.dataset.form);nav('');return}
-  const g=e.target.closest('[data-go]');if(g){e.preventDefault();nav(g.dataset.go);return}
+  const g=e.target.closest('[data-go]');if(g){if(g.tagName==='A'&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;/* låt webbläsaren öppna länken i ny flik */e.preventDefault();nav(g.dataset.go);return}
   const r=e.target.closest('[data-role]');if(r){setRole(r.dataset.role);if(!CUR)home();else rerender();return}
   const t=e.target.closest('[data-team]');if(t){S.team=t.dataset.team;rerender();return}
   const ln=e.target.closest('[data-len]');if(ln){S.len=ln.dataset.len;rerender();return}
