@@ -145,7 +145,7 @@ function stepList(steps,focus,clickable){
 function tiles(ids,seq){return ids.filter(id=>!(S.role==='ibis'&&['justera'].includes(id))).map(id=>SC.find(s=>s.id===id)).map(s=>`<a class="tile${s.big?' big':''}" href="#${s.id}" data-go="${s.id}"><h3>${S.role==='ibis'&&s.ibisTitle||s.tileTitle||s.title}</h3>${seq&&s.hint&&S.role!=='ibis'?`<div class="seq hint">${s.hint}</div>`:''}</a>`).join('')}
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function installTip(){if(standalone())return '';
-  return `<div class="tip"><b>Spara på hemskärmen</b> så öppnas guiden som en app och fungerar även utan nät i hallen (efter första besöket).<br><span class="sub">iPhone: Dela <span aria-hidden="true">→</span> Lägg till på hemskärmen. Android: menyn <span aria-hidden="true">⋮</span> <span aria-hidden="true">→</span> Lägg till på startskärmen.</span></div>`}
+  return `<div class="tip"><b>Tips!</b> Spara på hemskärmen så öppnas guiden som en app och fungerar även utan nät i hallen (efter första besöket).<span class="sub">iPhone: Dela <span aria-hidden="true">→</span> Lägg till på hemskärmen</span><span class="sub">Android: Menyn <span aria-hidden="true">⋮ →</span> Lägg till på startskärmen</span></div>`}
 function home(){
   app.innerHTML=`<h1 class="sr" tabindex="-1">Sekretariatet – Lomma FBC</h1><a class="know" href="#info" data-go="info"><span class="ico">${CLOCK}</span><span class="kt"><h2>Bra att veta innan matchstart!</h2>
    <span class="more">${S.role==='ibis'?'Speltid, tidsregler och domartecken':'Speltid, tidsregler, domartecken och knappkarta'}<span aria-hidden="true">&nbsp;›</span></span></span></a>
