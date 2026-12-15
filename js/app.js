@@ -220,5 +220,6 @@ let mode='dark';try{mode=localStorage.getItem('lfbc-mode')||'dark'}catch(e){}
 modeBtn.addEventListener('click',()=>setMode(document.documentElement.classList.contains('light')?'dark':'light'));
 function setHH(){const hd=document.querySelector('header');const st=getComputedStyle(hd).position==='sticky';document.documentElement.style.setProperty('--hh',(st?hd.offsetHeight+8:8)+'px')}
 window.addEventListener('resize',setHH);window.addEventListener('hashchange',setHH);
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 setMode(mode);setRole(S.role);updChip();if(!FORM&&location.hash.length<=1)nav('matchform');else route();setHH();
 }
