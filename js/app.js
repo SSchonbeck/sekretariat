@@ -194,8 +194,10 @@ function info(){
 function nav(id){try{history.pushState(null,'',id?'#'+id:location.pathname+location.search)}catch(e){}route(id)}
 let CUR='';let booted=false;
 function route(force){const id=typeof force==='string'?force:location.hash.slice(1);CUR=id;S.focus=-1;S.team='h';S.slot=0;S.nr='';S.len='22';if(!id)home();else if(id==='info')info();else if(id==='matchform')formView();else scenario(id);window.scrollTo(0,0);
-  if(booted)app.querySelector('h1')?.focus({preventScroll:true});booted=true}
-function rerender(){const id=CUR;const y=window.scrollY;id==='info'?info():id==='matchform'?formView():scenario(id);window.scrollTo(0,y)}
+  setTitle();if(booted)app.querySelector('h1')?.focus({preventScroll:true});booted=true}
+const SITE='Sekretariatet – Lomma FBC';
+function setTitle(){const h=CUR&&app.querySelector('h1')?.textContent.trim();document.title=h?h+' – Sekretariatet':SITE}
+function rerender(){const id=CUR;const y=window.scrollY;id==='info'?info():id==='matchform'?formView():scenario(id);window.scrollTo(0,y);setTitle()}
 function setRole(r){S.role=r;try{localStorage.setItem('lfbc-role',r)}catch(e){}document.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));document.querySelector('.dock .clk').hidden=r==='ibis'}
 
 document.addEventListener('click',e=>{
