@@ -168,3 +168,7 @@ html.light .pad{box-shadow:none}
 .wake[aria-checked=true] .sw{background:var(--pri)}
 .wake[aria-checked=true] .sw::after{transform:translateX(22px);background:var(--priInk)}
 @media(prefers-reduced-motion:reduce){.wake .sw,.wake .sw::after{transition:none}}
+/* Sidfot: hemskärmstips och datum */
+footer .tip{padding:12px 14px;border:1px dashed var(--line);border-radius:12px;margin-bottom:12px;color:var(--mute);font-size:15px;line-height:1.45}
+footer .tip b{color:var(--ink);font-weight:600}footer .tip .sub{display:block;margin-top:4px;font-size:14px}
+footer p{margin:0}
