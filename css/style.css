@@ -3,6 +3,13 @@
    PICTURE: det riktiga fotot av Stramatel-panelen där rätt knappar lyser upp i ordning
    COLOUR and TYPE: klubbens svart + neongrön, varm orange som varning; Barlow Condensed + Barlow
    LAYOUT: start = stora situationsknappar; varje situation = panel med numrerade steg, Klockan och IBIS sida vid sida */
+/* Typsnitt serveras lokalt (latin-delmängd, täcker å ä ö) – SIL OFL, se fonts/OFL.txt */
+@font-face{font-family:Barlow;font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/barlow-400.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/barlow-500.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/barlow-600.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/barlow-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/barlow-condensed-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/barlow-condensed-700.woff2) format("woff2")}
 :root{color-scheme:dark;--bg:#151B17;--panel:#202922;--line:#3B4A3F;--ink:#F1F4ED;--mute:#B6C2B5;--sig:#9be65a;--pri:#B6C9AA;--priInk:#19271D;--markInk:#E7F0E2;--home:#4aa3ff;--away:#ff6b6b;--hdr:rgba(21,27,23,.95);--step:#263029;--stepOn:#2D4032;--field:#151B17;--soft:#1b231d;--big1:#2D4032;--bigline:#4a5e4f;--altn:#3B4A3F;--effA:#2D4032;--effB:#202922;--effLine:#4a5e4f;--effInk:#E7F0E2;--noteBg:#242B26;--noteLine:#3E4A42;--noteInk:#DCE3D9;--redBg:#3B2523;--redLine:#6A3F39;--redInk:#F2D3CD;--acc:#BECEA9;--accLine:#BECEA9}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 html.light{color-scheme:light;--bg:#F5F6F1;--panel:#FFFFFF;--line:#D3DBD0;--ink:#202B23;--mute:#546258;--pri:#294935;--priInk:#FFFFFF;--markInk:#263D2D;--home:#1f74d6;--away:#d93b3b;--hdr:rgba(245,246,241,.95);--step:#F3F5EF;--stepOn:#E5EDE1;--field:#FFFFFF;--soft:#F8F9F5;--big1:#E5EDE1;--bigline:#B9CBB2;--altn:#DCE3D8;--effA:#E5EDE1;--effB:#F5F6F1;--effLine:#B9CBB2;--effInk:#263D2D;--noteBg:#EEF2EB;--noteLine:#CBD5C6;--noteInk:#33403A;--redBg:#F7E7E3;--redLine:#E2BDB5;--redInk:#7A2E25;--acc:#315D42;--accLine:#315D42}

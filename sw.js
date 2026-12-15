@@ -1,6 +1,6 @@
 /* Service worker: gör sidan användbar offline i hallen.
    Höj VERSION när filer ändras så att gamla cachen rensas. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'sekretariat-' + VERSION;
 const FILES = [
   './',
@@ -12,9 +12,10 @@ const FILES = [
   'img/logo.png',
   'img/pad.webp',
   'img/avv.jpg', 'img/fri.jpg', 'img/goal.jpg', 'img/pen.jpg', 'img/stop.jpg', 'img/straff.jpg',
-  'img/ibis1.jpg', 'img/ibis2.jpg', 'img/ibis3.jpg'
+  'img/ibis1.jpg', 'img/ibis2.jpg', 'img/ibis3.jpg',
+  'fonts/barlow-400.woff2', 'fonts/barlow-500.woff2', 'fonts/barlow-600.woff2', 'fonts/barlow-700.woff2',
+  'fonts/barlow-condensed-600.woff2', 'fonts/barlow-condensed-700.woff2'
 ];
-const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -56,7 +57,6 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (FONT_HOSTS.includes(url.hostname)) return e.respondWith(cacheFirst(req));
   if (url.origin !== location.origin) return;
   if (req.destination === 'image' || req.destination === 'font') return e.respondWith(cacheFirst(req));
   e.respondWith(networkFirst(req));
