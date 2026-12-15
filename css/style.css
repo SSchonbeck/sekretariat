@@ -155,7 +155,7 @@ h1[tabindex]:focus{outline:none}
 .mode.wake[aria-checked=true]{background:var(--pri);color:var(--priInk);border-color:var(--pri)}
 /* Sidfot: hemskärmstips och datum */
 footer .tip{padding:14px 16px;border:2px dashed var(--accLine);border-radius:12px;margin-bottom:12px;background:var(--stepOn);color:var(--ink);font-size:16px;line-height:1.45}
-footer .tip b{color:var(--acc);font-weight:700}footer .tip .sub{display:block;margin-top:6px;font-size:15px;color:var(--markInk)}
+footer .tip b{color:var(--acc);font-weight:700}footer .tip .sub{display:block;margin-top:6px;color:var(--markInk)}
 
 /* Smal mobil: låt "Starta / stoppa tiden" bryta på två rader så dockans knappar får plats */
 @media(max-width:600px){.dock .clk{white-space:normal;line-height:1.15}.dock .clk>div{max-width:9.5em}}
