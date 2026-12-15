@@ -159,3 +159,5 @@ footer .tip b{color:var(--ink);font-weight:600}footer .tip .sub{display:block;ma
 
 /* Smal mobil: låt "Starta / stoppa tiden" bryta på två rader så dockans knappar får plats */
 @media(max-width:600px){.dock .clk{white-space:normal;line-height:1.15}.dock .clk>div{max-width:9.5em}}
+/* Undertext och matchformsknappen centrerade under rubriken */
+.hd .t{align-items:center;text-align:center;flex:0 1 auto}.hd .role{margin-left:auto}
