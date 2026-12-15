@@ -155,7 +155,7 @@ function home(){
   <div class="grid g4">${tiles(FLOW)}</div>
   <div class="intro"><div><h2>Blev det fel?</h2></div></div>
   <div class="grid">${tiles(FIX)}</div>
-  <footer>${'wakeLock' in navigator?`<button type="button" class="wake" role="switch" aria-checked="${WAKE.on}"><span><b>Håll skärmen tänd</b><small>Skärmen släcks inte medan sidan är öppen</small></span><span class="sw" aria-hidden="true"></span></button>`:''}${installTip()}</footer>`;
+  <footer>${installTip()}</footer>`;
 }
 
 function teamSeg(label){return `<div class="opt"><span>${label||'Vilket lag?'}</span><div class="seg"><button type="button" class="h" data-team="h" aria-pressed="${S.team==='h'}">Hemma</button><button type="button" class="a" data-team="a" aria-pressed="${S.team==='a'}">Borta</button></div></div>`}
@@ -238,6 +238,7 @@ async function wakeReq(){if(!WAKE.on||WAKE.lock||!('wakeLock' in navigator)||doc
 function setWake(on){WAKE.on=on;try{localStorage.setItem('lfbc-wake',on?'1':'0')}catch(e){}
   document.querySelectorAll('.wake').forEach(b=>b.setAttribute('aria-checked',on));if(on)wakeReq();else{WAKE.lock?.release();WAKE.lock=null}}
 document.addEventListener('visibilitychange',wakeReq);wakeReq();
+document.querySelectorAll('.wake').forEach(b=>{b.hidden=!('wakeLock' in navigator);b.setAttribute('aria-checked',WAKE.on)});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 setMode(mode,!saved);setRole(S.role);updChip();if(!FORM&&location.hash.length<=1)nav('matchform');else route();setHH();
 }
