@@ -26,7 +26,7 @@ header{position:sticky;top:0;z-index:10;background:var(--hdr);backdrop-filter:bl
 .hd{padding-block:14px}.hd img{width:54px;height:62px}
 .hd .t{flex:1 1 160px;line-height:1.15}
 .hd .t b{font-family:"Barlow Condensed";font-size:34px;display:block;line-height:1}
-.hd .t span{color:var(--mute);font-size:16px}.hd .t em{font-style:normal}
+.hd .t>span{color:var(--mute);font-size:16px}.hd .t em{font-style:normal}
 .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
 .seg button{border:0;background:none;padding:9px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px}
 .seg button[aria-pressed=true]{background:var(--pri);color:var(--priInk)}
@@ -132,7 +132,7 @@ footer{color:var(--mute);font-size:14px;margin-top:30px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 h1[tabindex]:focus{outline:none}
 @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){header{position:relative}.hd{flex-wrap:nowrap;gap:8px}.hd img{width:42px;height:48px}.hd .t b{font-size:23px}.hd .seg button{padding:7px 9px!important;font-size:13.5px!important;min-height:38px}.dock .clk{font-size:14px;white-space:nowrap;gap:8px}.dock .clk .k{font-size:19px}.dock .wrap{gap:6px}.hd .seg button{padding:8px 10px;font-size:14px}.hd .t span{font-size:13px}.hd .t .x,.dock .clk small{display:none}.eff{font-size:14px}.eff .ico{width:26px;height:26px;padding:4px}.dock .wrap{flex-wrap:nowrap}.dock .rt{display:flex;gap:8px;align-items:center}
+@media(max-width:600px){header{position:relative}.hd{flex-wrap:nowrap;gap:8px}.hd img{width:42px;height:48px}.hd .t b{font-size:23px}.hd .seg button{padding:7px 9px!important;font-size:13.5px!important;min-height:38px}.dock .clk{font-size:14px;white-space:nowrap;gap:8px}.dock .clk .k{font-size:19px}.dock .wrap{gap:6px}.hd .seg button{padding:8px 10px;font-size:14px}.hd .t>span{font-size:13px}.hd .t .x,.dock .clk small{display:none}.eff{font-size:14px}.eff .ico{width:26px;height:26px;padding:4px}.dock .wrap{flex-wrap:nowrap}.dock .rt{display:flex;gap:8px;align-items:center}
 .mode{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:600;font-size:15px;min-height:44px}.mode svg{width:18px;height:18px}
 .role{display:flex;flex-direction:column;align-items:flex-end;gap:3px}.role>span{font-size:12px;color:var(--mute);font-weight:600;padding-right:10px}
 html.light .pad{box-shadow:none}

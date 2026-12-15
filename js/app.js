@@ -99,9 +99,9 @@ let FORM=null;try{FORM=localStorage.getItem('lfbc-form')}catch(e){}
 if(!FORMS[FORM])FORM=null;
 const F=()=>FORMS[FORM||'r15'];
 function setForm(f){FORM=f;try{localStorage.setItem('lfbc-form',f)}catch(e){}updChip()}
-function updChip(){const c=document.getElementById('fchip');if(c)c.textContent=(FORM?F().label:'Välj matchform')+' ▾'}
+function updChip(){const c=document.getElementById('fchip');if(c)c.innerHTML=`<span class="sr">Matchform: </span>${FORM?F().label:'Välj matchform'}<span aria-hidden="true"> ▾</span>`}
 function formView(){
-  app.innerHTML=`${FORM?'<button type="button" class="back" data-go="">← Alla situationer</button>':''}
+  app.innerHTML=`${FORM?'<button type="button" class="back" data-go=""><span aria-hidden="true">←</span> Alla situationer</button>':''}
   <div class="sc-head"><div><h1 tabindex="-1">Vilken match ska spelas?</h1><p>Valet styr speltid, pauser och när tiden ska stoppas. Du kan byta när som helst via knappen i headern.</p></div></div>
   <div class="forms">${Object.entries(FORMS).map(([k,f])=>`<button type="button" class="tile form" data-form="${k}" aria-pressed="${FORM===k}"><h2 class="fl">${f.label}</h2><span class="who">${f.who}</span><span class="fd">${f.desc}</span></button>`).join('')}</div>`;
 }
@@ -147,7 +147,7 @@ function seqChips(seq){const chip=x=>x==='auto'?'auto':`<span class="k">${x}</sp
 function tiles(ids,seq){return ids.filter(id=>!(S.role==='ibis'&&['justera'].includes(id))).map(id=>SC.find(s=>s.id===id)).map(s=>`<button type="button" class="tile${s.big?' big':''}" data-go="${s.id}"><h3>${S.role==='ibis'&&s.ibisTitle||s.tileTitle||s.title}</h3>${seq&&s.hint&&S.role!=='ibis'?`<div class="seq hint">${s.hint}</div>`:''}</button>`).join('')}
 function home(){
   app.innerHTML=`<h1 class="sr" tabindex="-1">Sekretariatet – Lomma FBC</h1><button type="button" class="know" data-go="info"><span class="ico">${CLOCK}</span><span class="kt"><h2>Bra att veta innan matchstart!</h2>
-   <span class="more">${S.role==='ibis'?'Speltid, tidsregler och domartecken':'Speltid, tidsregler, domartecken och knappkarta'}&nbsp;›</span></span></button>
+   <span class="more">${S.role==='ibis'?'Speltid, tidsregler och domartecken':'Speltid, tidsregler, domartecken och knappkarta'}<span aria-hidden="true">&nbsp;›</span></span></span></button>
   <div class="intro"><div><h2>Under spel</h2></div></div>
   <div class="grid sp">${tiles(PLAY,1)}</div>
   <div class="intro"><div><h2>Start, paus och slut</h2></div></div>
@@ -164,19 +164,19 @@ function scenario(id){
   const s=SC.find(x=>x.id===id);if(!s)return home();
   const cs=s.clock(),is=s.ibis();
   const showC=S.role!=='ibis',showI=S.role!=='clock';
-  app.innerHTML=`<button type="button" class="back" data-go="">← Alla situationer</button>
+  app.innerHTML=`<button type="button" class="back" data-go=""><span aria-hidden="true">←</span> Alla situationer</button>
   <div class="sc-head"><div style="flex:1 1 300px"><h1 tabindex="-1">${S.role==='ibis'&&s.ibisTitle||s.title}</h1><p>${esc(S.role==='ibis'&&s.ibisLead||s.lead)}</p></div></div>
   ${showC&&(s.team||s.slot||s.nr)?`<div class="opts${s.slot?'':' tight'}">${s.team?teamSeg(s.teamLabel):''}${s.slot?slotSeg():''}${s.nr?`<div class="opt"><label for="nr">Spelarens nummer</label><input id="nr" class="num ${S.team}" inputmode="numeric" maxlength="2" value="${esc(S.nr)}" placeholder="–" autocomplete="off"></div>`:''}</div>`:''}
   <div class="cols${showC&&showI?'':' one'}">
    ${showC?`<section class="card" id="clockCard"><h2>Klockan <small>Tryck på ett steg nedan för att se knappen</small></h2>${pad(cs,S.focus)}${stepList(cs,S.focus,1)}</section>`:''}
    ${showI?`<section class="card"><h2>IBIS <small>Onlinerapportering</small></h2>${stepList(is,-1,0)}${s.ibisNote?`<div class="note red">${esc(s.ibisNote)}</div>`:''}</section>`:''}
-  </div>${(s.links||[]).map(([q,id,l])=>`<div class="note">${esc(q)} <a href="#${id}">${esc(l)}&nbsp;›</a></div>`).join('')}${s.tip?`<div class="note">${esc(s.tip)}</div>`:''}${s.note&&!(s.clockNote&&!showC)?`<div class="note${s.red?' red':''}">${esc(s.note)}${s.noteLink?` <a href="#${s.noteLink[0]}">${esc(s.noteLink[1])}&nbsp;›</a>`:''}</div>`:''}${s.extra?`<section class="card extra"><h2>${esc(s.extra.h)}</h2><ul>${s.extra.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`:''}
-  <p style="margin-top:22px"><button type="button" class="back" data-go="">← Alla situationer</button></p>`;
+  </div>${(s.links||[]).map(([q,id,l])=>`<div class="note">${esc(q)} <a href="#${id}">${esc(l)}<span aria-hidden="true">&nbsp;›</span></a></div>`).join('')}${s.tip?`<div class="note">${esc(s.tip)}</div>`:''}${s.note&&!(s.clockNote&&!showC)?`<div class="note${s.red?' red':''}">${esc(s.note)}${s.noteLink?` <a href="#${s.noteLink[0]}">${esc(s.noteLink[1])}<span aria-hidden="true">&nbsp;›</span></a>`:''}</div>`:''}${s.extra?`<section class="card extra"><h2>${esc(s.extra.h)}</h2><ul>${s.extra.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`:''}
+  <p style="margin-top:22px"><button type="button" class="back" data-go=""><span aria-hidden="true">←</span> Alla situationer</button></p>`;
 }
 
 function info(){
-  app.innerHTML=`<button type="button" class="back" data-go="">← Alla situationer</button>
-  <div class="sc-head"><div><h1 tabindex="-1">Bra att veta innan matchstart</h1><p>Gäller vald matchform: <b>${F().label}</b>. <a href="#matchform">Byt matchform&nbsp;›</a></p></div><h2 class="refh">Domarens tecken</h2><div class="refs"><div class="ref"><img src="${IMG.goal}" alt="Domarens tecken för mål"><span>Mål<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.pen}" alt="Domarens tecken för utvisning"><span>Utvisning<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.avv}" alt="Domarens tecken för avvaktande utvisning"><span>Avvaktande utvisning<small>Vänta och stoppa tiden först vid avblåsning.</small></span></div><div class="ref"><img src="${IMG.straff}" alt="Domarens tecken för straff"><span>Straff<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.stop}" alt="Domarens tecken för stopp av tid"><span>Stopp av tid / time out<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.fri}" alt="Domarens tecken för frislag"><span>Frislag<small>${F().eff==='all'?'Stoppa tiden direkt.':'Stoppa tiden direkt endast vid effektiv speltid (sista 3 min).'}</small></span></div></div></div>
+  app.innerHTML=`<button type="button" class="back" data-go=""><span aria-hidden="true">←</span> Alla situationer</button>
+  <div class="sc-head"><div><h1 tabindex="-1">Bra att veta innan matchstart</h1><p>Gäller vald matchform: <b>${F().label}</b>. <a href="#matchform">Byt matchform<span aria-hidden="true">&nbsp;›</span></a></p></div><h2 class="refh">Domarens tecken</h2><div class="refs"><div class="ref"><img src="${IMG.goal}" alt="Domarens tecken för mål"><span>Mål<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.pen}" alt="Domarens tecken för utvisning"><span>Utvisning<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.avv}" alt="Domarens tecken för avvaktande utvisning"><span>Avvaktande utvisning<small>Vänta och stoppa tiden först vid avblåsning.</small></span></div><div class="ref"><img src="${IMG.straff}" alt="Domarens tecken för straff"><span>Straff<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.stop}" alt="Domarens tecken för stopp av tid"><span>Stopp av tid / time out<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.fri}" alt="Domarens tecken för frislag"><span>Frislag<small>${F().eff==='all'?'Stoppa tiden direkt.':'Stoppa tiden direkt endast vid effektiv speltid (sista 3 min).'}</small></span></div></div></div>
   <div class="facts">
    <div class="fact"><b>3 × ${F().min} min</b>Speltid. ${F().pause} min paus startar automatiskt efter varje period.</div>
    ${F().eff==='all'?`<div class="fact"><b>Effektiv tid</b>Stoppa tiden vid varje avblåsning/spelavbrott, starta när spelet sätts igång på nytt.</div>`:`<div class="fact"><b>Tiden stoppas</b>bara vid mål, utvisning, time out, straff eller när domaren visar tecken för stopp.</div>
