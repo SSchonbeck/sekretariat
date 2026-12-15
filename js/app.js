@@ -211,7 +211,10 @@ document.addEventListener('click',e=>{
   const li=e.target.closest('.row[data-i]');if(li){const i=+li.dataset.i;const kb=document.activeElement===li;S.focus=S.focus===i?-1:i;rerender();if(kb)document.querySelector(`.row[data-i="${i}"]`)?.focus({preventScroll:true})}
 });
 document.addEventListener('keydown',e=>{const li=e.target.closest&&e.target.closest('.row[data-i]');if(li&&(e.key==='Enter'||e.key===' ')){e.preventDefault();li.click()}});
-document.addEventListener('input',e=>{if(e.target.id==='nr'){S.nr=e.target.value.replace(/\D/g,'').slice(0,2);rerender();const n=document.getElementById('nr');n.focus();n.setSelectionRange(9,9)}});
+/* Spelarnumret: uppdatera bara panelbilden och stegen, så fältet och skärmläsarens position lämnas i fred */
+function updClock(){const s=SC.find(x=>x.id===CUR),c=document.getElementById('clockCard');if(!s||!c)return rerender();const cs=s.clock();
+  c.querySelector('.pad').outerHTML=pad(cs,S.focus);c.querySelector('.steps').outerHTML=stepList(cs,S.focus,1)}
+document.addEventListener('input',e=>{if(e.target.id==='nr'){const v=e.target.value.replace(/\D/g,'').slice(0,2);if(v!==e.target.value)e.target.value=v;if(v===S.nr)return;S.nr=v;updClock()}});
 window.addEventListener('hashchange',route);
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
 const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>';
