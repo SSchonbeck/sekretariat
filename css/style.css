@@ -152,3 +152,7 @@ html.light .pad{box-shadow:none}
 @media(max-width:699px){.grid .tile h3{font-size:20px}}
 /* Smalare header i mobilen */
 @media(max-width:600px){.hd{padding-block:8px}.hd img{width:36px;height:41px}.hd .t b{font-size:21px}.role>span,.hd .t>span{display:none}.hd .fchip{margin-top:3px}}
+/* Tryckytor: alla knappar och länkar minst 44 px höga (WCAG 2.5.5) */
+.seg button,.hd .seg button,.inl .seg button,.fchip{min-height:44px}
+.dock a.ib{display:inline-flex;align-items:center;min-height:44px}
+.note a,.sc-head p a{display:inline-flex;align-items:center;min-height:44px;vertical-align:middle}

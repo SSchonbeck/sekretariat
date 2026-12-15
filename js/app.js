@@ -101,9 +101,9 @@ const F=()=>FORMS[FORM||'r15'];
 function setForm(f){FORM=f;try{localStorage.setItem('lfbc-form',f)}catch(e){}updChip()}
 function updChip(){const c=document.getElementById('fchip');if(c)c.textContent=(FORM?F().label:'Välj matchform')+' ▾'}
 function formView(){
-  app.innerHTML=`${FORM?'<button class="back" data-go="">← Alla situationer</button>':''}
+  app.innerHTML=`${FORM?'<button type="button" class="back" data-go="">← Alla situationer</button>':''}
   <div class="sc-head"><div><h1 tabindex="-1">Vilken match ska spelas?</h1><p>Valet styr speltid, pauser och när tiden ska stoppas. Du kan byta när som helst via knappen i headern.</p></div></div>
-  <div class="forms">${Object.entries(FORMS).map(([k,f])=>`<button class="tile form" data-form="${k}" aria-pressed="${FORM===k}"><h2 class="fl">${f.label}</h2><span class="who">${f.who}</span><span class="fd">${f.desc}</span></button>`).join('')}</div>`;
+  <div class="forms">${Object.entries(FORMS).map(([k,f])=>`<button type="button" class="tile form" data-form="${k}" aria-pressed="${FORM===k}"><h2 class="fl">${f.label}</h2><span class="who">${f.who}</span><span class="fd">${f.desc}</span></button>`).join('')}</div>`;
 }
 const FLOW=['fore','start','period','slut'];
 const PLAY=['mal','utvisning','langutv','powerplay','timeout','straff'];
@@ -125,8 +125,8 @@ function penSteps(long){const key=PEN[S.team][S.slot];const digs=S.nr?[...S.nr].
 function penIbis(){return[{t:'Välj Lägg till matchhändelse',img:'ibis3'},
   {t:'Utvisning: lag, tidpunkt, spelare och orsak',sub:'Välj orsak så visas rätt utvisningstid automatiskt. Uppgifterna får du av domarna.'}]}
 function inlCtl(c){
-  if(c==='slot')return `<div class="inl pre"><span>Är det lagets 1:a, 2:a eller 3:e utvisning just nu?</span><div class="seg">${['1:a','2:a','3:e'].map((l,i)=>`<button class="${S.team}" data-slot="${i}" aria-pressed="${S.slot===i}">${l}</button>`).join('')}</div></div>`;
-  if(c==='len')return `<div class="inl pre"><span>Vilken typ av utvisning?</span><div class="seg">${[['22','2 + 2 min'],['210','2 + 10 min']].map(([v,l])=>`<button class="${S.team}" data-len="${v}" aria-pressed="${S.len===v}">${l}</button>`).join('')}</div></div>`;
+  if(c==='slot')return `<div class="inl pre"><span>Är det lagets 1:a, 2:a eller 3:e utvisning just nu?</span><div class="seg">${['1:a','2:a','3:e'].map((l,i)=>`<button type="button" class="${S.team}" data-slot="${i}" aria-pressed="${S.slot===i}">${l}</button>`).join('')}</div></div>`;
+  if(c==='len')return `<div class="inl pre"><span>Vilken typ av utvisning?</span><div class="seg">${[['22','2 + 2 min'],['210','2 + 10 min']].map(([v,l])=>`<button type="button" class="${S.team}" data-len="${v}" aria-pressed="${S.len===v}">${l}</button>`).join('')}</div></div>`;
   return ''}
 function nos(steps){let n=0;return steps.map(s=>(s.h||s.pre||s.kind==='auto')?null:++n)}
 function pad(steps,focus,nob){
@@ -144,9 +144,9 @@ function stepList(steps,focus,clickable){
 function seqChips(seq){const chip=x=>x==='auto'?'auto':`<span class="k">${x}</span>`;let out='',sep='';
   for(const x of seq){if(x==='+'){sep='<span>+</span>';continue}out+=sep+chip(x);sep='<span>→</span>'}return out}
 
-function tiles(ids,seq){return ids.filter(id=>!(S.role==='ibis'&&['justera'].includes(id))).map(id=>SC.find(s=>s.id===id)).map(s=>`<button class="tile${s.big?' big':''}" data-go="${s.id}"><h3>${S.role==='ibis'&&s.ibisTitle||s.tileTitle||s.title}</h3>${seq&&s.hint&&S.role!=='ibis'?`<div class="seq hint">${s.hint}</div>`:''}</button>`).join('')}
+function tiles(ids,seq){return ids.filter(id=>!(S.role==='ibis'&&['justera'].includes(id))).map(id=>SC.find(s=>s.id===id)).map(s=>`<button type="button" class="tile${s.big?' big':''}" data-go="${s.id}"><h3>${S.role==='ibis'&&s.ibisTitle||s.tileTitle||s.title}</h3>${seq&&s.hint&&S.role!=='ibis'?`<div class="seq hint">${s.hint}</div>`:''}</button>`).join('')}
 function home(){
-  app.innerHTML=`<h1 class="sr" tabindex="-1">Sekretariatet – Lomma FBC</h1><button class="know" data-go="info"><span class="ico">${CLOCK}</span><span class="kt"><h2>Bra att veta innan matchstart!</h2>
+  app.innerHTML=`<h1 class="sr" tabindex="-1">Sekretariatet – Lomma FBC</h1><button type="button" class="know" data-go="info"><span class="ico">${CLOCK}</span><span class="kt"><h2>Bra att veta innan matchstart!</h2>
    <span class="more">${S.role==='ibis'?'Speltid, tidsregler och domartecken':'Speltid, tidsregler, domartecken och knappkarta'}&nbsp;›</span></span></button>
   <div class="intro"><div><h2>Under spel</h2></div></div>
   <div class="grid sp">${tiles(PLAY,1)}</div>
@@ -157,25 +157,25 @@ function home(){
   <footer>Senast uppdaterad 14 december 2026</footer>`;
 }
 
-function teamSeg(label){return `<div class="opt"><span>${label||'Vilket lag?'}</span><div class="seg"><button class="h" data-team="h" aria-pressed="${S.team==='h'}">Hemma</button><button class="a" data-team="a" aria-pressed="${S.team==='a'}">Borta</button></div></div>`}
-function slotSeg(){return `<div class="opt"><span>Vilken utvisning i laget just nu?</span><div class="seg">${['1:a','2:a','3:e'].map((l,i)=>`<button class="${S.team}" data-slot="${i}" aria-pressed="${S.slot===i}">${l}</button>`).join('')}</div></div>`}
+function teamSeg(label){return `<div class="opt"><span>${label||'Vilket lag?'}</span><div class="seg"><button type="button" class="h" data-team="h" aria-pressed="${S.team==='h'}">Hemma</button><button type="button" class="a" data-team="a" aria-pressed="${S.team==='a'}">Borta</button></div></div>`}
+function slotSeg(){return `<div class="opt"><span>Vilken utvisning i laget just nu?</span><div class="seg">${['1:a','2:a','3:e'].map((l,i)=>`<button type="button" class="${S.team}" data-slot="${i}" aria-pressed="${S.slot===i}">${l}</button>`).join('')}</div></div>`}
 
 function scenario(id){
   const s=SC.find(x=>x.id===id);if(!s)return home();
   const cs=s.clock(),is=s.ibis();
   const showC=S.role!=='ibis',showI=S.role!=='clock';
-  app.innerHTML=`<button class="back" data-go="">← Alla situationer</button>
+  app.innerHTML=`<button type="button" class="back" data-go="">← Alla situationer</button>
   <div class="sc-head"><div style="flex:1 1 300px"><h1 tabindex="-1">${S.role==='ibis'&&s.ibisTitle||s.title}</h1><p>${esc(S.role==='ibis'&&s.ibisLead||s.lead)}</p></div></div>
   ${showC&&(s.team||s.slot||s.nr)?`<div class="opts${s.slot?'':' tight'}">${s.team?teamSeg(s.teamLabel):''}${s.slot?slotSeg():''}${s.nr?`<div class="opt"><label for="nr">Spelarens nummer</label><input id="nr" class="num ${S.team}" inputmode="numeric" maxlength="2" value="${esc(S.nr)}" placeholder="–" autocomplete="off"></div>`:''}</div>`:''}
   <div class="cols${showC&&showI?'':' one'}">
    ${showC?`<section class="card" id="clockCard"><h2>Klockan <small>Tryck på ett steg nedan för att se knappen</small></h2>${pad(cs,S.focus)}${stepList(cs,S.focus,1)}</section>`:''}
    ${showI?`<section class="card"><h2>IBIS <small>Onlinerapportering</small></h2>${stepList(is,-1,0)}${s.ibisNote?`<div class="note red">${esc(s.ibisNote)}</div>`:''}</section>`:''}
   </div>${(s.links||[]).map(([q,id,l])=>`<div class="note">${esc(q)} <a href="#${id}">${esc(l)}&nbsp;›</a></div>`).join('')}${s.tip?`<div class="note">${esc(s.tip)}</div>`:''}${s.note&&!(s.clockNote&&!showC)?`<div class="note${s.red?' red':''}">${esc(s.note)}${s.noteLink?` <a href="#${s.noteLink[0]}">${esc(s.noteLink[1])}&nbsp;›</a>`:''}</div>`:''}${s.extra?`<section class="card extra"><h2>${esc(s.extra.h)}</h2><ul>${s.extra.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`:''}
-  <p style="margin-top:22px"><button class="back" data-go="">← Alla situationer</button></p>`;
+  <p style="margin-top:22px"><button type="button" class="back" data-go="">← Alla situationer</button></p>`;
 }
 
 function info(){
-  app.innerHTML=`<button class="back" data-go="">← Alla situationer</button>
+  app.innerHTML=`<button type="button" class="back" data-go="">← Alla situationer</button>
   <div class="sc-head"><div><h1 tabindex="-1">Bra att veta innan matchstart</h1><p>Gäller vald matchform: <b>${F().label}</b>. <a href="#matchform">Byt matchform&nbsp;›</a></p></div><h2 class="refh">Domarens tecken</h2><div class="refs"><div class="ref"><img src="${IMG.goal}" alt="Domarens tecken för mål"><span>Mål<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.pen}" alt="Domarens tecken för utvisning"><span>Utvisning<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.avv}" alt="Domarens tecken för avvaktande utvisning"><span>Avvaktande utvisning<small>Vänta och stoppa tiden först vid avblåsning.</small></span></div><div class="ref"><img src="${IMG.straff}" alt="Domarens tecken för straff"><span>Straff<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.stop}" alt="Domarens tecken för stopp av tid"><span>Stopp av tid / time out<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.fri}" alt="Domarens tecken för frislag"><span>Frislag<small>${F().eff==='all'?'Stoppa tiden direkt.':'Stoppa tiden direkt endast vid effektiv speltid (sista 3 min).'}</small></span></div></div></div>
   <div class="facts">
    <div class="fact"><b>3 × ${F().min} min</b>Speltid. ${F().pause} min paus startar automatiskt efter varje period.</div>
@@ -186,7 +186,7 @@ function info(){
    <div class="fact"><b>Osäker?</b>Fråga domaren direkt, till exempel om målskytt, assist eller utvisning.</div>
   </div>
   ${S.role==='ibis'?'':`<section class="card"><h2>Knappkarta <small>Tryck på en funktion nedan för att se knappen</small></h2>${pad([{k:[S.focus>=0?KEYINFO[S.focus][0]:18]}],0,1)}
-   <div class="keylist">${KEYINFO.map(([k,t],i)=>`<button data-key="${i}" class="${(S.focus<0?KEYINFO.findIndex(x=>x[0]===18):S.focus)===i?'on':''}"><span class="k">${k===0?'0–9':k==='on'?'<svg viewBox="0 0 24 24" width="15" height="15" role="img" aria-label="Startknapp"><path d="M12 3v8M7.1 6.3a7.5 7.5 0 1 0 9.8 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>':k}</span>${t}</button>`).join('')}</div></section>`}`;
+   <div class="keylist">${KEYINFO.map(([k,t],i)=>`<button type="button" data-key="${i}" class="${(S.focus<0?KEYINFO.findIndex(x=>x[0]===18):S.focus)===i?'on':''}"><span class="k">${k===0?'0–9':k==='on'?'<svg viewBox="0 0 24 24" width="15" height="15" role="img" aria-label="Startknapp"><path d="M12 3v8M7.1 6.3a7.5 7.5 0 1 0 9.8 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>':k}</span>${t}</button>`).join('')}</div></section>`}`;
   if(S.role!=='ibis'&&S.focus>=0&&KEYINFO[S.focus][0]===0){/* visa alla siffror */
     const p=app.querySelector('.pad');p.outerHTML=pad([{k:[0,1,2,3,4,5,6,7,8,9]}],0,1)}
 }
