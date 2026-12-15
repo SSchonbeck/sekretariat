@@ -149,6 +149,7 @@ function tiles(ids,seq){return ids.filter(id=>!(S.role==='ibis'&&['justera'].inc
 function home(){
   app.innerHTML=`<h1 class="sr" tabindex="-1">Sekretariatet – Lomma FBC</h1><a class="know" href="#info" data-go="info"><span class="ico">${CLOCK}</span><span class="kt"><h2>Bra att veta innan matchstart!</h2>
    <span class="more">${S.role==='ibis'?'Speltid, tidsregler och domartecken':'Speltid, tidsregler, domartecken och knappkarta'}<span aria-hidden="true">&nbsp;›</span></span></span></a>
+  ${'wakeLock' in navigator?`<button type="button" class="wake" role="switch" aria-checked="${WAKE.on}"><span><b>Håll skärmen tänd</b><small>Skärmen släcks inte medan sidan är öppen</small></span><span class="sw" aria-hidden="true"></span></button>`:''}
   <div class="intro"><div><h2>Under spel</h2></div></div>
   <div class="grid sp">${tiles(PLAY,1)}</div>
   <div class="intro"><div><h2>Start, paus och slut</h2></div></div>
@@ -202,6 +203,7 @@ function rerender(){const id=CUR;const y=window.scrollY;id==='info'?info():id===
 function setRole(r){S.role=r;try{localStorage.setItem('lfbc-role',r)}catch(e){}document.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));document.querySelector('.dock .clk').hidden=r==='ibis'}
 
 document.addEventListener('click',e=>{
+  const w=e.target.closest('.wake');if(w){setWake(w.getAttribute('aria-checked')!=='true');return}
   const fm=e.target.closest('[data-form]');if(fm){setForm(fm.dataset.form);nav('');return}
   const g=e.target.closest('[data-go]');if(g){if(g.tagName==='A'&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;/* låt webbläsaren öppna länken i ny flik */e.preventDefault();nav(g.dataset.go);return}
   const r=e.target.closest('[data-role]');if(r){setRole(r.dataset.role);if(!CUR)home();else rerender();return}
@@ -230,6 +232,13 @@ matchMedia('(prefers-color-scheme: light)').addEventListener?.('change',()=>{let
 modeBtn.addEventListener('click',()=>setMode(document.documentElement.classList.contains('light')?'dark':'light'));
 function setHH(){const hd=document.querySelector('header');const st=getComputedStyle(hd).position==='sticky';document.documentElement.style.setProperty('--hh',(st?hd.offsetHeight+8:8)+'px')}
 window.addEventListener('resize',setHH);window.addEventListener('hashchange',setHH);
+/* Håll skärmen tänd (Screen Wake Lock). Släpps av webbläsaren när fliken göms, tas tillbaka när den syns igen. */
+const WAKE={on:false,lock:null};try{WAKE.on=localStorage.getItem('lfbc-wake')==='1'}catch(e){}
+async function wakeReq(){if(!WAKE.on||WAKE.lock||!('wakeLock' in navigator)||document.visibilityState!=='visible')return;
+  try{WAKE.lock=await navigator.wakeLock.request('screen');WAKE.lock.addEventListener('release',()=>{WAKE.lock=null})}catch(e){WAKE.lock=null}}
+function setWake(on){WAKE.on=on;try{localStorage.setItem('lfbc-wake',on?'1':'0')}catch(e){}
+  document.querySelectorAll('.wake').forEach(b=>b.setAttribute('aria-checked',on));if(on)wakeReq();else{WAKE.lock?.release();WAKE.lock=null}}
+document.addEventListener('visibilitychange',wakeReq);wakeReq();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 setMode(mode,!saved);setRole(S.role);updChip();if(!FORM&&location.hash.length<=1)nav('matchform');else route();setHH();
 }
