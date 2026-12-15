@@ -142,9 +142,6 @@ function stepList(steps,focus,clickable){
   return `<ol class="steps">${steps.map((s,i)=>{if(s.h)return `<li class="grp"><h3>${esc(s.h)}</h3></li>`;if(s.pre)return `<li class="pre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Tiden ska redan vara stoppad</b> – Annars tryck 18.</span></li>`;const c=clickable&&s.k&&s.k.length;return `<li>${clickable&&s.ctl?inlCtl(s.ctl):''}<div class="row ${s.kind||''}${i===focus?' on':''}" ${c?`data-i="${i}" role="button" tabindex="0" aria-pressed="${i===focus}"`:''}><span class="n">${s.kind==='auto'?'–':N[i]}</span><div class="tx">${s.kind==='alt'||s.tag?`<span class="tag${s.kind==='alt'?'':' warn'}">${esc(s.tag||'Vid behov')}</span><br>`:''}${esc(s.t)}${s.sub?`<small>${esc(s.sub)}</small>`:''}${s.img?`<img src="${IMG[s.img]}" width="${IMGINFO[s.img][0]}" height="${IMGINFO[s.img][1]}" loading="lazy" decoding="async" alt="${IMGINFO[s.img][2]}">`:''}</div>${c?`<span class="go" aria-hidden="true">${i===focus?'Visas':'Visa ›'}</span>`:''}</div></li>`}).join('')}</ol>`;
 }
 
-function seqChips(seq){const chip=x=>x==='auto'?'auto':`<span class="k">${x}</span>`;let out='',sep='';
-  for(const x of seq){if(x==='+'){sep='<span>+</span>';continue}out+=sep+chip(x);sep='<span>→</span>'}return out}
-
 function tiles(ids,seq){return ids.filter(id=>!(S.role==='ibis'&&['justera'].includes(id))).map(id=>SC.find(s=>s.id===id)).map(s=>`<a class="tile${s.big?' big':''}" href="#${s.id}" data-go="${s.id}"><h3>${S.role==='ibis'&&s.ibisTitle||s.tileTitle||s.title}</h3>${seq&&s.hint&&S.role!=='ibis'?`<div class="seq hint">${s.hint}</div>`:''}</a>`).join('')}
 /* Datum från serverns Last-Modified (GitHub Pages sätter det vid publicering) – inget att uppdatera för hand */
 function updated(){const d=new Date(document.lastModified);if(isNaN(d)||Date.now()-d<1e4)return '';
