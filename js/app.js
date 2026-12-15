@@ -100,7 +100,7 @@ let FORM=null;try{FORM=localStorage.getItem('lfbc-form')}catch(e){}
 if(!FORMS[FORM])FORM=null;
 const F=()=>FORMS[FORM||'r15'];
 function setForm(f){FORM=f;try{localStorage.setItem('lfbc-form',f)}catch(e){}updChip()}
-function updChip(){const c=document.getElementById('fchip');if(c)c.innerHTML=`<span class="sr">Matchform: </span>${FORM?F().label:'Välj matchform'}<span aria-hidden="true"> ▾</span>`}
+function updChip(){const c=document.getElementById('fchip');if(c)c.innerHTML=`<span class="sr">Speltid: </span>${FORM?F().label:'Välj speltid'}<span class="car" aria-hidden="true">▾</span>`}
 function formView(){
   app.innerHTML=`${FORM?'<a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a>':''}
   <div class="sc-head"><div><h1 tabindex="-1">Vilken match ska spelas?</h1><p>Valet styr speltid, pauser och när tiden ska stoppas. Du kan byta när som helst via knappen i headern.</p></div></div>
