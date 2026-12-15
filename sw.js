@@ -1,6 +1,6 @@
 /* Service worker: gör sidan användbar offline i hallen.
    Höj VERSION när filer ändras så att gamla cachen rensas. */
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = 'sekretariat-' + VERSION;
 const FILES = [
   './',
@@ -9,7 +9,7 @@ const FILES = [
   'js/app.js',
   'manifest.webmanifest',
   'img/apple-touch-icon.png', 'img/icon-192.png', 'img/icon-512.png',
-  'img/logo.png',
+  'img/logo.webp', 'img/logo@3x.webp',
   'img/pad.webp',
   'img/avv.jpg', 'img/fri.jpg', 'img/goal.jpg', 'img/pen.jpg', 'img/stop.jpg', 'img/straff.jpg',
   'img/ibis1.jpg', 'img/ibis2.jpg', 'img/ibis3.jpg',
