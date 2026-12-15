@@ -4,7 +4,7 @@ const IBIS_URL="https://mittibis.innebandy.se/Account/Login?ReturnUrl=%2F";
 document.getElementById('ibisLink').href=IBIS_URL;
 
 /* Knapparnas mittpunkt i fotot (px av 1892×995) och storlek */
-const KEY={0:[310,350,'s'],1:[392,333,'s'],2:[462,336,'s'],3:[534,336,'s'],4:[603,337,'s'],5:[684,338,'s'],6:[755,337,'s'],7:[825,336,'s'],8:[893,328,'s'],9:[959,316,'s'],
+const KEY={0:[322,316,'s'],1:[392,333,'s'],2:[462,336,'s'],3:[534,336,'s'],4:[603,337,'s'],5:[684,338,'s'],6:[755,337,'s'],7:[825,336,'s'],8:[893,328,'s'],9:[959,316,'s'],
 10:[190,568],12:[305,583],13:[364,460],14:[420,590],16:[538,597],17:[596,474],18:[645,600],20:[750,597],22:[865,590],23:[923,463],24:[980,580],26:[1098,568],28:[1040,186],27:[248,185],15:[478,472],on:[167,72,'s']};
 const KEYINFO=[['on','Grön knapp – Starta panelen'],[27,'PROG – Välj sport (före match)'],[15,'RESET – Med 16: Ny match med samma program'],[18,'Starta / stoppa tiden'],[28,'Hoppa över nedräkning · redo för ny period'],[10,'Mål hemmalag (blå 1, vänster)'],[26,'Mål bortalag (blå 1, höger)'],[16,'C – Håll in för att backa / häva · −1 sek vid tidsjustering'],[20,'+1 sek vid tidsjustering'],[17,'Time out (T) → Sedan 10 eller 26'],[13,'Utvisning hemma – 1:a'],[12,'Utvisning hemma – 2:a samtidigt'],[14,'Utvisning hemma – 3:e samtidigt'],[23,'Utvisning borta – 1:a'],[24,'Utvisning borta – 2:a samtidigt'],[22,'Utvisning borta – 3:e samtidigt'],[0,'Små knappar 0–9: spelarnummer']];
 const PEN={h:[13,12,14],a:[23,24,22]};
