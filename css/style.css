@@ -152,7 +152,8 @@ h1[tabindex]:focus{outline:none}
 .tile,.back{color:var(--ink)}
 .tile,.know,.back{text-decoration:none}
 /* Håll skärmen tänd – knapp i dockan, markerad när den är på */
-.mode.wake[aria-checked=true]{background:var(--pri);color:var(--priInk);border-color:var(--pri)}
+.mode.wake[aria-pressed=true]{background:var(--pri);color:var(--priInk);border-color:var(--pri);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--accLine)}
+.mode.wake .scr{transition:fill .15s}.mode.wake[aria-pressed=true] .scr{fill:currentColor;fill-opacity:.35}
 /* Sidfot: hemskärmstips och datum */
 footer .tip{padding:14px 16px;border:2px dashed var(--accLine);border-radius:12px;margin-bottom:12px;background:var(--stepOn);color:var(--ink);font-size:16px;line-height:1.45}
 footer .tip b{color:var(--acc);font-weight:700}footer .tip .sub{display:block;margin-top:6px;color:var(--markInk)}
