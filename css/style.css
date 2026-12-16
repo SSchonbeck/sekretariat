@@ -153,7 +153,7 @@ h1[tabindex]:focus{outline:none}
 .tile,.know,.back{text-decoration:none}
 /* Håll skärmen tänd – knapp i dockan, markerad när den är på */
 .mode.wake[aria-pressed=true]{background:var(--pri);color:var(--priInk);border-color:var(--pri);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--accLine)}
-.mode.wake svg{width:22px;height:22px}.mode.wake .scr{transition:fill .15s}.mode.wake .rays{opacity:0;transition:opacity .15s}.mode.wake[aria-pressed=true] .rays{opacity:1}
+.mode.wake svg{width:22px;height:22px}.mode.wake .scr{transition:fill .15s}
 .toast{position:fixed;left:50%;bottom:90px;z-index:11;transform:translate(-50%,8px);width:max-content;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}.mode.wake[aria-pressed=true] .scr{fill:currentColor;fill-opacity:.35}
 /* Sidfot: hemskärmstips och datum */
