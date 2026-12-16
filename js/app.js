@@ -230,7 +230,7 @@ const sysMode=()=>matchMedia('(prefers-color-scheme: light)').matches?'light':'d
 let saved=null;try{saved=localStorage.getItem('lfbc-mode')}catch(e){}
 let mode=saved||sysMode();
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change',()=>{let s=null;try{s=localStorage.getItem('lfbc-mode')}catch(e){}if(!s)setMode(sysMode(),true)});
-modeBtn.addEventListener('click',()=>setMode(document.documentElement.classList.contains('light')?'dark':'light'));
+modeBtn.addEventListener('click',()=>{const m=document.documentElement.classList.contains('light')?'dark':'light';setMode(m);toast(m==='light'?'Guiden visas i ljust läge':'Guiden visas i mörkt läge')});
 function setHH(){const hd=document.querySelector('header');const st=getComputedStyle(hd).position==='sticky';document.documentElement.style.setProperty('--hh',(st?hd.offsetHeight+8:8)+'px')}
 window.addEventListener('resize',setHH);window.addEventListener('hashchange',setHH);
 /* Håll skärmen tänd (Screen Wake Lock). Släpps av webbläsaren när fliken göms, tas tillbaka när den syns igen. */
