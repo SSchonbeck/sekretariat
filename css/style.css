@@ -158,8 +158,9 @@ h1[tabindex]:focus{outline:none}
 footer .tip{padding:14px 16px;border:2px dashed var(--accLine);border-radius:12px;margin-bottom:12px;background:var(--stepOn);color:var(--ink);font-size:16px;line-height:1.45}
 footer .tip b{color:var(--acc);font-weight:700}footer .tip .sub{display:block;margin-top:6px;color:var(--markInk)}
 
-/* Smal mobil: låt "Starta / stoppa tiden" bryta på två rader så dockans knappar får plats */
-@media(max-width:600px){.dock .clk{white-space:normal;line-height:1.15}.dock .clk>div{max-width:9.5em}}
+/* Smal mobil: kortare text i dockan, på en rad, och mer luft mellan knapparna */
+.dock .clk .sm{display:none}
+@media(max-width:600px){.dock .clk .lg{display:none}.dock .clk .sm{display:inline}.dock .wrap{gap:10px}.dock .rt{gap:8px}}
 /* Undertext och matchformsknappen centrerade under rubriken */
 /* Sidhuvud: rubrik i våg med loggan till vänster; Speltid och Jag sköter till höger */
 .hd .t{align-items:center;text-align:center;flex:0 1 auto}
