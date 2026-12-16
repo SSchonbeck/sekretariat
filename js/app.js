@@ -202,7 +202,7 @@ function rerender(){const id=CUR;const y=window.scrollY;id==='info'?info():id===
 function setRole(r){S.role=r;try{localStorage.setItem('lfbc-role',r)}catch(e){}document.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));document.querySelector('.dock .clk').hidden=r==='ibis'}
 
 document.addEventListener('click',e=>{
-  const w=e.target.closest('.wake');if(w){setWake(w.getAttribute('aria-pressed')!=='true');return}
+  const w=e.target.closest('.wake');if(w){const on=w.getAttribute('aria-pressed')!=='true';setWake(on);toast(on?'Skärmen släcks inte medan guiden är öppen':'Skärmen släcks som vanligt igen');return}
   const fm=e.target.closest('[data-form]');if(fm){setForm(fm.dataset.form);nav('');return}
   /* Speltidsknappen fungerar som en rullista: ett andra klick när valet redan är öppet stänger det (till startsidan) */
   if(e.target.closest('#fchip')&&CUR==='matchform'&&FORM){nav('');return}
@@ -237,6 +237,8 @@ window.addEventListener('resize',setHH);window.addEventListener('hashchange',set
 const WAKE={on:false,lock:null};try{WAKE.on=localStorage.getItem('lfbc-wake')==='1'}catch(e){}
 async function wakeReq(){if(!WAKE.on||WAKE.lock||!('wakeLock' in navigator)||document.visibilityState!=='visible')return;
   try{WAKE.lock=await navigator.wakeLock.request('screen');WAKE.lock.addEventListener('release',()=>{WAKE.lock=null})}catch(e){WAKE.lock=null}}
+/* Kort besked ovanför bottenfältet */
+let toastT;function toast(msg){const t=document.getElementById('toast');t.style.bottom=(document.querySelector('.dock').offsetHeight+12)+'px';t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3000)}
 function setWake(on){WAKE.on=on;try{localStorage.setItem('lfbc-wake',on?'1':'0')}catch(e){}
   document.querySelectorAll('.wake').forEach(b=>b.setAttribute('aria-pressed',on));if(on)wakeReq();else{WAKE.lock?.release();WAKE.lock=null}}
 document.addEventListener('visibilitychange',wakeReq);wakeReq();

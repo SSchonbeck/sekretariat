@@ -44,8 +44,10 @@
 
 <aside class="dock" aria-label="Snabbhjälp"><div class="wrap">
   <div class="clk"><span class="k">18</span><div><span class="lg">Starta / stoppa tiden</span><span class="sm">Start / stopp</span><small>Den gula urtavlan längst ner i mitten</small></div></div>
-  <div class="rt"><button type="button" class="mode wake" aria-pressed="false" aria-label="Håll skärmen tänd" title="Håll skärmen tänd" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="scr" x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><b>Håll skärmen tänd</b></button><button class="mode" id="mode" type="button"></button><a class="ib" id="ibisLink" href="#" target="_blank" rel="noopener">Mitt IBIS <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span></a></div>
+  <div class="rt"><button type="button" class="mode wake" aria-pressed="false" aria-label="Håll skärmen tänd" title="Håll skärmen tänd" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="scr" x="7.5" y="2.5" width="9" height="19" rx="2"/><path d="M10.5 18.5h3"/><path class="rays" d="M4.5 8.5 2.5 7.5M4.5 12H2M4.5 15.5l-2 1M19.5 8.5l2-1M19.5 12H22M19.5 15.5l2 1"/></svg><b>Håll skärmen tänd</b></button><button class="mode" id="mode" type="button"></button><a class="ib" id="ibisLink" href="#" target="_blank" rel="noopener">Mitt IBIS <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span></a></div>
 </div></aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/app.js"></script>
 </body>
