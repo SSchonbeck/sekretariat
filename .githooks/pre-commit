@@ -1,0 +1,25 @@
+#!/bin/sh
+# Höjer VERSION i sw.js när en fil som service workern cachar ändras,
+# så att besökare får den nya versionen i stället för den gamla cachen.
+# Slå på en gång per klon:  git config core.hooksPath .githooks
+
+changed=$(git diff --cached --name-only)
+echo "$changed" | grep -qE '^(index\.html|manifest\.webmanifest|css/|js/|img/|fonts/)' || exit 0
+
+# Redan höjd för hand i den här commiten
+git diff --cached -U0 -- sw.js | grep -q "^+const VERSION" && exit 0
+
+if ! git diff --quiet -- sw.js; then
+  echo "pre-commit: sw.js har ändringar som inte är med i commiten. Lägg till dem eller höj VERSION själv." >&2
+  exit 1
+fi
+
+cur=$(sed -n "s/^const VERSION = 'v\([0-9]*\)';.*/\1/p" sw.js)
+if [ -z "$cur" ]; then
+  echo "pre-commit: hittar inte VERSION i sw.js" >&2
+  exit 1
+fi
+next=$((cur + 1))
+sed -i.bak "s/^const VERSION = 'v$cur';/const VERSION = 'v$next';/" sw.js && rm -f sw.js.bak
+git add sw.js
+echo "pre-commit: sw.js VERSION v$cur -> v$next"
