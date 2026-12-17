@@ -68,7 +68,7 @@ const SC=[
   ibis:()=>[{t:'Registrera målet som vanligt',sub:'Lägg till matchhändelse → mål.'}]},
  {id:'angra',ibisLead:'Om ett mål blev fel i IBIS.',title:'Backa ett mål',seq:['16','+','10 / 26'],team:1,lead:'Om målet blev fel på tavlan.',
   clock:()=>[{t:`Håll in 16 (C) och tryck samtidigt på ${S.team==='h'?10:26}`,sub:`Tar bort ett mål för ${teamName(S.team)}.`,k:[16,S.team==='h'?10:26]}],
-  ibis:()=>[{t:'Rätta händelsen i IBIS',sub:'Går så länge matchprotokollet inte är godkänt.'}]},
+  ibis:()=>ibisFix()},
  {id:'justera',title:'Justera matchtid',seq:['16','+','18','± tid'],lead:'När klockan visar fel tid och behöver rättas.',
   clock:()=>[{t:'Tryck 18 – Stoppa matchtiden',k:[18]},
              {t:'Håll in 16 (C) och tryck samtidigt på 18 – Tiden börjar blinka',k:[16,18]},
@@ -85,7 +85,7 @@ const SC=[
   clock:()=>{const key=PEN[S.team][S.slot];return[
    {t:`Håll in 16 (C) och dubbelklicka samtidigt på ${key}`,sub:`Tar bort ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.`,k:[16,key],ctl:'slot'},
    {t:'Knappa in utvisningen på nytt om det behövs',sub:'Se Utvisning (2 min).'}]},
-  ibis:()=>[{t:'Rätta händelsen i IBIS',sub:'Går så länge matchprotokollet inte är godkänt.'}]},
+  ibis:()=>ibisFix()},
  {id:'slut',ibisLead:'Kontrollera alla händelser och godkänn matchprotokollet.',title:'Matchslut',seq:['16','+','15'],lead:'Återställ klockan inför nästa match och godkänn matchprotokollet i IBIS.',
   clock:()=>[{t:'Håll in 16 (C) och tryck samtidigt på 15 (RESET)',sub:'Klockan återställs till samma program inför nästa match.',k:[16,15]}],
   ibis:()=>[{t:'Välj Avsluta match'},{t:'Dubbelkolla att alla händelser stämmer',sub:'Mål, assist, utvisningar, straff och time out.'},
@@ -124,6 +124,9 @@ function penSteps(long){const key=PEN[S.team][S.slot];const digs=S.nr?[...S.nr].
       sub:S.len==='22'?'De resterande 2 minuterna börjar när de första är slut. Eftersom tiden då går kan de inte knappas in exakt – Håll koll på dem manuellt. Gör motståndarlaget mål innan dess stoppas tiden – Knappa då in de resterande 2 minuterna som en ny utvisning.'
         :'Matchklockan hanterar bara de första två minuterna. De 10 personliga minuterna börjar räknas först när de första 2 minuterna är slut, eller om motståndarlaget gör mål innan 2 minuter har gått. De 10 personliga minuterna påverkar inte antal spelare på plan och kan aldrig hävas. När de 10 minuterna är slut får spelaren inte gå in på planen förrän domaren säger till, eftersom laget redan har max antal utespelare på plan.'});
   return st}
+function ibisFix(){return[{t:'Tryck på de tre prickarna längst till höger på händelsen',sub:'Går så länge matchprotokollet inte är godkänt.'},
+  {t:'Välj Redigera och ändra det som blivit fel'},
+  {t:'Ska händelsen bort? Välj Ta bort – Lägg vid behov in en ny',kind:'alt',tag:'Alternativ'}]}
 function penIbis(){return[{t:'Välj Lägg till matchhändelse',img:'ibis3'},
   {t:'Utvisning: lag, tidpunkt, spelare och orsak',sub:'Välj orsak så visas rätt utvisningstid automatiskt. Uppgifterna får du av domarna.'}]}
 function inlCtl(c){
