@@ -30,7 +30,7 @@ const SC=[
              {t:'Tryck 18 – Starta nedräkning',sub:'Starta 10 min före matchstart. Klockan ljuder när nedräkningen är klar och är sedan redo för matchstart.',k:[18]},
              {t:'Tryck 28 – Hoppa över nedräkningen',sub:'Klockan går direkt till läget för matchstart.',k:[28],kind:'alt',tag:'Alternativ'}],
   ibis:()=>[{t:'Öppna matchen i Mitt IBIS',sub:'Saknar du inloggning? Be tränarna om länken till just den här matchen.'},
-            {t:'Kontrollera båda lagens laguppställningar',sub:'K = lagkapten, M = målvakt och rätt tröjnummer. Säg till domaren om något är fel – uppställningen låses vid matchstart.'},
+            {t:'Kontrollera båda lagens laguppställningar',sub:'K = lagkapten, M = målvakt och rätt tröjnummer. Säg till domaren om något är fel – Uppställningen låses vid matchstart.'},
             {t:'Välj Liverapportera matchen',img:'ibis1'}]},
  {id:'start',ibisLead:'Starta perioden i IBIS när domaren blåser igång.',title:'Match-/\u200Bperiodstart',seq:['18'],lead:'Starta när domaren blåser igång.',
   clock:()=>[{t:'Tryck 18 vid domarens signal – Tiden startar',k:[18]}],
@@ -43,7 +43,7 @@ const SC=[
             {t:'Mål: lag, tidpunkt, målskytt och assist',sub:'Nummer får du av domarna. Tidpunkten står på den stoppade klockan.'}]},
  {id:'utvisning',tileTitle:'Utvisning',hint:'2 min',ibisHint:'Lag, tidpunkt, spelare och orsak',ibisTitle:'Utvisning',ibisLead:'Registrera utvisningen när domarna har gett dig spelare och orsak.',title:'Utvisning (2 min)',seq:['Nr','13 / 23'],big:1,team:1,nr:1,ref:'pen',refText:'Domaren visar utvisning – Tiden stoppas.',lead:'Knappa in spelarens nummer och tryck lagets utvisningsknapp.',
   clock:()=>penSteps(false),
-  links:[{clock:1,q:'Utvisning på båda lagen samtidigt?',t:'Får båda lagen utvisning i samma avbrott kvittas de. Lagen spelar lika många och ett mål häver inte utvisningarna. Registrera dem som vanligt – båda spelarna sitter av sin tid.'},['Blev det mål i powerplay?','powerplay','Se Mål i powerplay'],['Blev det fel?','backautv','Se Backa en utvisning']],
+  links:[{clock:1,q:'Utvisning på båda lagen samtidigt?',t:'Får båda lagen utvisning i samma avbrott kvittas de. Lagen spelar lika många och ett mål häver inte utvisningarna. Registrera dem som vanligt – Båda spelarna sitter av sin tid.'},['Blev det mål i powerplay?','powerplay','Se Mål i powerplay'],['Blev det fel?','backautv','Se Backa en utvisning']],
   ibis:()=>penIbis()},
  {id:'langutv',ibisLead:'Registrera utvisningen när domarna har gett dig spelare och orsak.',hint:'2\u00a0+\u00a02\u00a0min och 2\u00a0+\u00a010\u00a0min',title:'Längre utvisning',seq:['Nr','13 / 23'],team:1,nr:1,ref:'pen',refText:'Domaren visar utvisning – Tiden stoppas.',lead:'Gäller 2 + 2 min och 2 + 10 min. Matchklockan hanterar de första 2 minuterna – Resten håller du oftast koll på manuellt.',
   clock:()=>penSteps(true),
@@ -83,7 +83,7 @@ const SC=[
   ibis:()=>[{t:'Välj Lägg till matchhändelse',img:'ibis3'},
             {t:'Blev det mål: Välj Straffmål',sub:'Fyll i tidpunkt och spelare.',kind:'alt',tag:'Alternativ'},
             {t:'Blev det miss: Välj Straffmiss',sub:'Fyll i tidpunkt och spelare.',kind:'alt',tag:'Alternativ',or:1}]},
- {id:'backautv',ibisLead:'Om en utvisning blev fel i IBIS.',title:'Backa en utvisning',seq:['16','+','2 × 13 / 23'],team:1,lead:'Om utvisningen blev fel – fel spelare, fel lag eller fel knapp. Görs på samma sätt som när en utvisning hävs efter mål.',
+ {id:'backautv',ibisLead:'Om en utvisning blev fel i IBIS.',title:'Backa en utvisning',seq:['16','+','2 × 13 / 23'],team:1,lead:'Om utvisningen blev fel – Fel spelare, fel lag eller fel knapp. Görs på samma sätt som när en utvisning hävs efter mål.',
   clock:()=>{const key=PEN[S.team][S.slot];return[
    {t:`Håll in 16 (C) och dubbelklicka samtidigt på ${key}`,sub:`Tar bort ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.`,k:[16,key],ctl:'slot'},
    {t:'Knappa in utvisningen på nytt om det behövs',sub:'Se Utvisning (2 min).'}]},
@@ -119,7 +119,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function penSteps(long){const key=PEN[S.team][S.slot];const digs=S.nr?[...S.nr].map(Number):[];
   const st=[{pre:1},
     {t:S.nr?`Knappa in ${[...S.nr].join(', ')} och tryck direkt på ${key}`:`Knappa in spelarens nummer och tryck direkt på ${key}`,tag:'Snabbt i följd',
-     sub:long?`Tryck numret och utvisningsknappen utan paus emellan – Annars registreras inte utvisningen. ${key} = ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.${S.nr?'':' Skriv numret i rutan ovan så lyser rätt siffror.'}`:`Utan paus emellan – annars registreras inte utvisningen. ${key} = ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.`,
+     sub:long?`Tryck numret och utvisningsknappen utan paus emellan – Annars registreras inte utvisningen. ${key} = ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.${S.nr?'':' Skriv numret i rutan ovan så lyser rätt siffror.'}`:`Utan paus emellan – Annars registreras inte utvisningen. ${key} = ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.${S.nr?'':' Skriv numret i rutan ovan så lyser rätt siffror.'}`,
      k:[...new Set(digs),key],ctl:'slot'},
     {t:'Tryck 18 vid domarens signal – Tiden startar',k:[18]}];
   if(long)st.push({t:S.len==='22'?`Anteckna ${S.nr?'nr '+S.nr:'spelarens nummer'} och tiden`:'Resterande 10 min håller du koll på manuellt',ctl:'len',
@@ -198,7 +198,7 @@ function info(){const ibis=S.role==='ibis';
    <div class="fact"><b>3 × ${F().min} min</b>${ibis?`Speltid, med ${F().pause} min paus mellan perioderna.`:`Speltid. ${F().pause} min paus startar automatiskt efter varje period.`}</div>
    ${ibis?'':F().eff==='all'?`<div class="fact"><b>Effektiv tid</b>Stoppa tiden vid varje avblåsning/spelavbrott, starta när spelet sätts igång på nytt.</div>`:`<div class="fact"><b>Tiden stoppas</b>bara vid mål, utvisning, time out, straff eller när domaren visar tecken för stopp.</div>
    <div class="fact"><b>Sista 3 min</b>av period 3 = Effektiv tid! Stoppa tiden vid varje avblåsning/spelavbrott, starta när spelet sätts igång på nytt.</div>`}
-   ${ibis?'':`<div class="fact"><b>Domaren styr tiden</b>Stoppa och starta bara på domarens signal – aldrig för att spelare, ledare eller publik ropar.</div>`}
+   ${ibis?'':`<div class="fact"><b>Domaren styr tiden</b>Stoppa och starta bara på domarens signal – Aldrig för att spelare, ledare eller publik ropar.</div>`}
    <div class="fact"><b>Opartiska</b>Sekretariatet ska vara opartiskt och stötta domarna. Prata därför inte med spelare, ledare eller publik om domslut.</div>
    <div class="fact"><b>Osäker?</b>Fråga domaren direkt, till exempel om målskytt, assist eller utvisning.</div>
   </div>
