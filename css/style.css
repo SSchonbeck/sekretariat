@@ -90,6 +90,8 @@ ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .steps .row .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--pri);color:var(--priInk);font:700 22px "Barlow Condensed"}
 .steps .tag{display:inline-block;margin:0 0 4px;padding:1px 9px;border:1.5px solid var(--mute);border-radius:999px;font-size:12.5px;font-weight:700;color:var(--mute);letter-spacing:.01em}.steps .tag.warn{border-color:var(--noteLine);background:var(--noteBg);color:var(--noteInk)}
 .steps .row.auto .n{background:none;border:2px dashed var(--mute);color:var(--mute)}
+/* Alternativ-steg: ingen siffra, texten i linje med de numrerade stegen */
+.steps .row.opt .n{visibility:hidden}
 .inl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 2px 68px;font-size:14px;color:var(--mute);font-weight:600}.inl .seg button{padding:7px 14px;font-size:15px;min-height:40px}
 .inl.pre{margin:4px 0 8px 2px}
 .opts.tight{flex-wrap:nowrap;align-items:flex-end}

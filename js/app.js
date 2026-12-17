@@ -82,7 +82,7 @@ const SC=[
              {t:'Blev det mål? Registrera målet som vanligt'}],
   ibis:()=>[{t:'Välj Lägg till matchhändelse',img:'ibis3'},
             {t:'Blev det mål: Välj Straffmål',sub:'Fyll i tidpunkt och spelare.',kind:'alt',tag:'Alternativ'},
-            {t:'Blev det miss: Välj Straffmiss',sub:'Fyll i tidpunkt och spelare.',kind:'alt',tag:'Alternativ',or:1}]},
+            {t:'Blev det miss: Välj Straffmiss',sub:'Fyll i tidpunkt och spelare.',kind:'alt',tag:'Alternativ'}]},
  {id:'backautv',ibisLead:'Om en utvisning blev fel i IBIS.',title:'Backa en utvisning',seq:['16','+','2 × 13 / 23'],team:1,lead:'Om utvisningen blev fel – Fel spelare, fel lag eller fel knapp. Görs på samma sätt som när en utvisning hävs efter mål.',
   clock:()=>{const key=PEN[S.team][S.slot];return[
    {t:`Håll in 16 (C) och dubbelklicka samtidigt på ${key}`,sub:`Tar bort ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.`,k:[16,key],ctl:'slot'},
@@ -135,18 +135,20 @@ function inlCtl(c){
   if(c==='slot')return `<div class="inl pre"><span>Är det lagets 1:a, 2:a eller 3:e utvisning just nu?</span><div class="seg">${['1:a','2:a','3:e'].map((l,i)=>`<button type="button" class="${S.team}" data-slot="${i}" aria-pressed="${S.slot===i}">${l}</button>`).join('')}</div></div>`;
   if(c==='len')return `<div class="inl pre"><span>Vilken typ av utvisning?</span><div class="seg">${[['22','2 + 2 min'],['210','2 + 10 min']].map(([v,l])=>`<button type="button" class="${S.team}" data-len="${v}" aria-pressed="${S.len===v}">${l}</button>`).join('')}</div></div>`;
   return ''}
-/* or: alternativ till steget före – får samma nummer */
-function nos(steps){let n=0;return steps.map(s=>(s.h||s.pre||s.kind==='auto')?null:s.or?n:++n)}
+/* Alternativ-steg får inget eget nummer, bara etiketten */
+const isOpt=s=>s.tag==='Alternativ';
+function nos(steps){let n=0;return steps.map(s=>(s.h||s.pre||s.kind==='auto'||isOpt(s))?null:++n)}
 function pad(steps,focus,nob){
-  const rings=[],N=nos(steps),fn=focus>=0?N[focus]:-1;
-  steps.forEach((s,i)=>(s.k||[]).forEach(k=>{const r=rings.find(x=>x.k===k);if(r)r.n.push(N[i]);else rings.push({k,n:[N[i]]})}));
+  const rings=[],N=nos(steps);
+  steps.forEach((s,i)=>(s.k||[]).forEach(k=>{const r=rings.find(x=>x.k===k);if(r)r.i.push(i);else rings.push({k,i:[i]})}));
+  const lbl=ix=>ix.map(i=>N[i]).filter(n=>n!=null).join('+');
   const nm=k=>k==='on'?'grön startknapp':k;
-  return `<div class="pad${rings.length?' has':''}${focus>=0?' focus':''}${nob?' nob':''}"><img src="${IMG.pad}" width="1289" height="674" alt="Matchklockans panel${rings.length?', markerade knappar: '+(focus>=0?rings.filter(r=>r.n.includes(fn)):rings).map(r=>nm(r.k)).join(', '):''}">${rings.map(r=>{const[x,y,s]=KEY[r.k];const w=s?6.8:10.2;
-    const on=focus>=0&&r.n.includes(fn);return `<span class="ring${on?' on':''}" style="left:${x/12.89}%;top:${y/6.74}%;width:${w}%"><i>${on?fn:r.n.join('+')}</i></span>`}).join('')}</div>`;
+  return `<div class="pad${rings.length?' has':''}${focus>=0?' focus':''}${nob?' nob':''}"><img src="${IMG.pad}" width="1289" height="674" alt="Matchklockans panel${rings.length?', markerade knappar: '+(focus>=0?rings.filter(r=>r.i.includes(focus)):rings).map(r=>nm(r.k)).join(', '):''}">${rings.map(r=>{const[x,y,s]=KEY[r.k];const w=s?6.8:10.2;
+    const on=focus>=0&&r.i.includes(focus),t=on?lbl([focus]):lbl(r.i);return `<span class="ring${on?' on':''}" style="left:${x/12.89}%;top:${y/6.74}%;width:${w}%">${t?`<i>${t}</i>`:''}</span>`}).join('')}</div>`;
 }
 function stepList(steps,focus,clickable){
   const N=nos(steps);
-  return `<ol class="steps">${steps.map((s,i)=>{if(s.h)return `<li class="grp"><h3>${esc(s.h)}</h3></li>`;if(s.pre)return `<li class="pre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Tiden ska redan vara stoppad</b> – Annars tryck 18.</span></li>`;const c=clickable&&s.k&&s.k.length;return `<li>${clickable&&s.ctl?inlCtl(s.ctl):''}<div class="row ${s.kind||''}${i===focus?' on':''}" ${c?`data-i="${i}" role="button" tabindex="0" aria-pressed="${i===focus}"`:''}><span class="n">${s.kind==='auto'?'–':N[i]}</span><div class="tx">${s.kind==='alt'||s.tag?`<span class="tag${s.kind==='alt'?'':' warn'}">${esc(s.tag||'Vid behov')}</span><br>`:''}${esc(s.t)}${s.sub?`<small>${esc(s.sub)}</small>`:''}${s.img?`<img src="${IMG[s.img]}" width="${IMGINFO[s.img][0]}" height="${IMGINFO[s.img][1]}" loading="lazy" decoding="async" alt="${IMGINFO[s.img][2]}">`:''}</div>${c?`<span class="go" aria-hidden="true">${i===focus?'Visas':'Visa ›'}</span>`:''}</div></li>`}).join('')}</ol>`;
+  return `<ol class="steps">${steps.map((s,i)=>{if(s.h)return `<li class="grp"><h3>${esc(s.h)}</h3></li>`;if(s.pre)return `<li class="pre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Tiden ska redan vara stoppad</b> – Annars tryck 18.</span></li>`;const c=clickable&&s.k&&s.k.length;return `<li>${clickable&&s.ctl?inlCtl(s.ctl):''}<div class="row ${s.kind||''}${isOpt(s)?' opt':''}${i===focus?' on':''}" ${c?`data-i="${i}" role="button" tabindex="0" aria-pressed="${i===focus}"`:''}><span class="n"${N[i]==null&&s.kind!=='auto'?' aria-hidden="true"':''}>${s.kind==='auto'?'–':N[i]??''}</span><div class="tx">${s.kind==='alt'||s.tag?`<span class="tag${s.kind==='alt'?'':' warn'}">${esc(s.tag||'Vid behov')}</span><br>`:''}${esc(s.t)}${s.sub?`<small>${esc(s.sub)}</small>`:''}${s.img?`<img src="${IMG[s.img]}" width="${IMGINFO[s.img][0]}" height="${IMGINFO[s.img][1]}" loading="lazy" decoding="async" alt="${IMGINFO[s.img][2]}">`:''}</div>${c?`<span class="go" aria-hidden="true">${i===focus?'Visas':'Visa ›'}</span>`:''}</div></li>`}).join('')}</ol>`;
 }
 
 function tiles(ids,seq){return ids.filter(id=>!(S.role==='ibis'&&['justera','langutv'].includes(id))).map(id=>SC.find(s=>s.id===id)).map(s=>`<a class="tile${s.big?' big':''}" href="#${s.id}" data-go="${s.id}"><h3>${S.role==='ibis'&&s.ibisTitle||s.tileTitle||s.title}</h3>${seq&&(S.role==='ibis'?s.ibisHint:s.hint)?`<div class="seq hint">${S.role==='ibis'?s.ibisHint:s.hint}</div>`:''}</a>`).join('')}
