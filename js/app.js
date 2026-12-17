@@ -45,7 +45,7 @@ const SC=[
   clock:()=>penSteps(false),
   links:[{clock:1,t:'Utvisning på båda lagen samtidigt? Får båda lagen utvisning i samma avbrott kvittas de. Lagen spelar lika många och ett mål häver inte utvisningarna. Registrera dem som vanligt – båda spelarna sitter av sin tid.'},['Blev det mål i powerplay?','powerplay','Se Mål i powerplay'],['Blev det fel?','backautv','Se Backa en utvisning']],
   ibis:()=>penIbis()},
- {id:'langutv',ibisLead:'Registrera utvisningen när domarna har gett dig spelare och orsak.',hint:'2\u00a0+\u00a02\u00a0min och 2\u00a0+\u00a010\u00a0min',title:'Längre utvisning',seq:['Nr','13 / 23'],team:1,nr:1,ref:'pen',refText:'Domaren visar utvisning – Tiden stoppas.',lead:'Gäller 2 + 2 min och 2 + 10 min. Matchklockan hanterar bara de första 2 minuterna – Resten håller du koll på manuellt.',
+ {id:'langutv',ibisLead:'Registrera utvisningen när domarna har gett dig spelare och orsak.',hint:'2\u00a0+\u00a02\u00a0min och 2\u00a0+\u00a010\u00a0min',title:'Längre utvisning',seq:['Nr','13 / 23'],team:1,nr:1,ref:'pen',refText:'Domaren visar utvisning – Tiden stoppas.',lead:'Gäller 2 + 2 min och 2 + 10 min. Matchklockan hanterar de första 2 minuterna – Resten håller du oftast koll på manuellt.',
   clock:()=>penSteps(true),
   links:[['Blev det mål i powerplay?','powerplay','Se Mål i powerplay'],['Blev det fel?','backautv','Se Backa en utvisning']],
   ibis:()=>penIbis()},
@@ -119,8 +119,8 @@ function penSteps(long){const key=PEN[S.team][S.slot];const digs=S.nr?[...S.nr].
      sub:long?`Tryck numret och utvisningsknappen utan paus emellan – Annars registreras inte utvisningen. ${key} = ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.${S.nr?'':' Skriv numret i rutan ovan så lyser rätt siffror.'}`:`Utan paus emellan – annars registreras inte utvisningen. ${key} = ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.`,
      k:[...new Set(digs),key],ctl:'slot'},
     {t:'Tryck 18 vid domarens signal – Tiden startar',k:[18]}];
-  if(long)st.push({t:S.len==='22'?`Anteckna ${S.nr?'nr '+S.nr:'spelarens nummer'} – Resterande 2 min håller du koll på manuellt`:'Resterande 10 min håller du koll på manuellt',ctl:'len',
-      sub:S.len==='22'?'Matchklockan hanterar bara de första två minuterna. De resterande 2 minuterna börjar räknas först när de första 2 minuterna är slut, eller om motståndarlaget gör mål innan 2 minuter har gått. Gör motståndarlaget mål kan de resterande 2 minuterna knappas in på matchklockan som en ny utvisning.'
+  if(long)st.push({t:S.len==='22'?`Anteckna ${S.nr?'nr '+S.nr:'spelarens nummer'} och tiden`:'Resterande 10 min håller du koll på manuellt',ctl:'len',
+      sub:S.len==='22'?'De resterande 2 minuterna börjar när de första är slut. Eftersom tiden då går kan de inte knappas in exakt – Håll koll på dem manuellt. Gör motståndarlaget mål innan dess stoppas tiden – Knappa då in de resterande 2 minuterna som en ny utvisning.'
         :'Matchklockan hanterar bara de första två minuterna. De 10 personliga minuterna börjar räknas först när de första 2 minuterna är slut, eller om motståndarlaget gör mål innan 2 minuter har gått. De 10 personliga minuterna påverkar inte antal spelare på plan och kan aldrig hävas. När de 10 minuterna är slut får spelaren inte gå in på planen förrän domaren säger till, eftersom laget redan har max antal utespelare på plan.'});
   return st}
 function penIbis(){return[{t:'Välj Lägg till matchhändelse',img:'ibis3'},
