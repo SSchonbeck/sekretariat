@@ -109,6 +109,7 @@ function formView(){
 const FLOW=['fore','start','period','slut'];
 const PLAY=['mal','utvisning','langutv','powerplay','timeout','straff'];
 const FIX=['angra','backautv','justera'];
+const WARN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17" r="1.4" fill="currentColor"/></svg>';
 const CLOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9.5v4l2.6 2M9.5 2.5h5M12 2.5v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -170,8 +171,8 @@ function scenario(id){
   ${showC&&(s.team||s.slot||s.nr)?`<div class="opts${s.slot?'':' tight'}">${s.team?teamSeg(s.teamLabel):''}${s.slot?slotSeg():''}${s.nr?`<div class="opt"><label for="nr">Spelarens nummer</label><input id="nr" class="num ${S.team}" inputmode="numeric" maxlength="2" value="${esc(S.nr)}" placeholder="–" autocomplete="off"></div>`:''}</div>`:''}
   <div class="cols${showC&&showI?'':' one'}">
    ${showC?`<section class="card" id="clockCard"><h2>Klockan <small>Tryck på ett steg nedan för att se knappen</small></h2>${pad(cs,S.focus)}${stepList(cs,S.focus,1)}</section>`:''}
-   ${showI?`<section class="card"><h2>IBIS <small>Onlinerapportering</small></h2>${stepList(is,-1,0)}${s.ibisNote?`<div class="note red">${esc(s.ibisNote)}</div>`:''}</section>`:''}
-  </div>${(s.links||[]).filter(x=>!(x.clock&&!showC)).map(x=>x.t?`<div class="note">${esc(x.t)}</div>`:`<div class="note">${esc(x[0])} <a href="#${x[1]}">${esc(x[2])}<span aria-hidden="true">&nbsp;›</span></a></div>`).join('')}${s.tip?`<div class="note">${esc(s.tip)}</div>`:''}${s.note&&!(s.clockNote&&!showC)?`<div class="note${s.red?' red':''}">${esc(s.note)}${s.noteLink?` <a href="#${s.noteLink[0]}">${esc(s.noteLink[1])}<span aria-hidden="true">&nbsp;›</span></a>`:''}</div>`:''}${s.extra?`<section class="card extra"><h2>${esc(s.extra.h)}</h2><ul>${s.extra.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`:''}
+   ${showI?`<section class="card"><h2>IBIS <small>Onlinerapportering</small></h2>${stepList(is,-1,0)}${s.ibisNote?`<div class="note imp">${WARN}<span>${esc(s.ibisNote)}</span></div>`:''}</section>`:''}
+  </div>${(s.links||[]).filter(x=>!(x.clock&&!showC)).map(x=>x.t?`<div class="note">${esc(x.t)}</div>`:`<div class="note">${esc(x[0])} <a href="#${x[1]}">${esc(x[2])}<span aria-hidden="true">&nbsp;›</span></a></div>`).join('')}${s.tip?`<div class="note">${esc(s.tip)}</div>`:''}${s.note&&!(s.clockNote&&!showC)?`<div class="note">${esc(s.note)}${s.noteLink?` <a href="#${s.noteLink[0]}">${esc(s.noteLink[1])}<span aria-hidden="true">&nbsp;›</span></a>`:''}</div>`:''}${s.extra?`<section class="card extra"><h2>${esc(s.extra.h)}</h2><ul>${s.extra.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`:''}
   <p style="margin-top:22px"><a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a></p>`;
 }
 
