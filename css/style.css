@@ -101,7 +101,7 @@ ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .steps img{display:block;width:100%;height:auto;margin-top:8px;border-radius:8px;border:1px solid var(--line)}
 .extra{margin-top:16px}.extra h2{font-size:24px;margin-bottom:8px}.extra ul{margin:0;padding-left:1.2em;display:grid;gap:8px;font-size:17px}
 .note{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--noteBg);border:1px solid var(--noteLine);color:var(--noteInk);font-size:16px}
-.note a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.note a{color:inherit;font-weight:400;text-decoration:underline;text-underline-offset:3px}
 /* Viktig notis: profilens accentfärg på kant och ikon, fet text */
 .note.imp{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--accLine);border-left-width:4px;color:var(--ink);font-weight:700}.note.imp svg{flex:none;width:22px;height:22px;margin-top:1px;color:var(--acc)}
 .hint{font-size:14px;color:var(--mute);margin:0 0 10px}
