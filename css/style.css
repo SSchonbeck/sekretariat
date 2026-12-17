@@ -20,7 +20,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 a{color:var(--acc)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
-header{position:sticky;top:0;z-index:10;background:var(--hdr);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
 .hd{padding-block:14px}.hd img{width:54px;height:62px}
 .hd .t{flex:1 1 160px;line-height:1.15}
