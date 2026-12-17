@@ -35,13 +35,13 @@ const SC=[
  {id:'start',ibisLead:'Starta perioden i IBIS när domaren blåser igång.',title:'Match-/\u200Bperiodstart',seq:['18'],lead:'Starta när domaren blåser igång.',
   clock:()=>[{t:'Tryck 18 vid domarens signal – Tiden startar',k:[18]}],
   ibis:()=>[{t:'Välj Starta period 1',sub:'Inför period 2 och 3: Starta period 2 / Starta period 3.',img:'ibis2'}]},
- {id:'mal',hint:'Registrera målet först efter tekning',links:[['Blev det fel?','angra','Se Backa ett mål']],ibisLead:'Registrera målet när domarna har gett dig målskytt och assist.',title:'Mål',seq:['10 / 26'],big:1,team:1,ref:'goal',refText:'Domaren visar mål – Tiden stoppas.',lead:'Målet registreras först när spelet är igång igen efter tekningen.',
+ {id:'mal',hint:'Registrera målet först efter tekning',ibisHint:'Lag, tidpunkt, målskytt och assist',links:[['Blev det fel?','angra','Se Backa ett mål']],ibisLead:'Registrera målet när domarna har gett dig målskytt och assist.',title:'Mål',seq:['10 / 26'],big:1,team:1,ref:'goal',refText:'Domaren visar mål – Tiden stoppas.',lead:'Målet registreras först när spelet är igång igen efter tekningen.',
   clock:()=>[{pre:1},
              {t:'Tryck 18 vid domarens signal – Tiden startar',sub:'Vid tekningen.',k:[18]},
              {t:`Tryck ${S.team==='h'?10:26} – Mål för ${teamName(S.team)}`,sub:'Registrera först när spelet är igång igen.',k:[S.team==='h'?10:26]}],
   ibis:()=>[{t:'Välj Lägg till matchhändelse',img:'ibis3'},
             {t:'Mål: lag, tidpunkt, målskytt och assist',sub:'Nummer får du av domarna. Tidpunkten står på den stoppade klockan.'}]},
- {id:'utvisning',tileTitle:'Utvisning',hint:'2 min',ibisTitle:'Utvisning',ibisLead:'Registrera utvisningen när domarna har gett dig spelare och orsak.',title:'Utvisning (2 min)',seq:['Nr','13 / 23'],big:1,team:1,nr:1,ref:'pen',refText:'Domaren visar utvisning – Tiden stoppas.',lead:'Knappa in spelarens nummer och tryck lagets utvisningsknapp.',
+ {id:'utvisning',tileTitle:'Utvisning',hint:'2 min',ibisHint:'Lag, tidpunkt, spelare och orsak',ibisTitle:'Utvisning',ibisLead:'Registrera utvisningen när domarna har gett dig spelare och orsak.',title:'Utvisning (2 min)',seq:['Nr','13 / 23'],big:1,team:1,nr:1,ref:'pen',refText:'Domaren visar utvisning – Tiden stoppas.',lead:'Knappa in spelarens nummer och tryck lagets utvisningsknapp.',
   clock:()=>penSteps(false),
   links:[{clock:1,q:'Utvisning på båda lagen samtidigt?',t:'Får båda lagen utvisning i samma avbrott kvittas de. Lagen spelar lika många och ett mål häver inte utvisningarna. Registrera dem som vanligt – båda spelarna sitter av sin tid.'},['Blev det mål i powerplay?','powerplay','Se Mål i powerplay'],['Blev det fel?','backautv','Se Backa en utvisning']],
   ibis:()=>penIbis()},
@@ -49,7 +49,7 @@ const SC=[
   clock:()=>penSteps(true),
   links:[['Blev det mål i powerplay?','powerplay','Se Mål i powerplay'],['Blev det fel?','backautv','Se Backa en utvisning']],
   ibis:()=>penIbis()},
- {id:'timeout',hint:'30 sek räknas ned automatiskt',ibisLead:'Registrera vilket lag som tog time out och när.',title:'Time out',seq:['17','18'],ref:'stop',refText:'Domaren visar time out – Tiden stoppas.',lead:'Varje lag har en time out per match. Den kan begäras när som helst, utom vid straffslagsavgörande efter förlängning.',
+ {id:'timeout',hint:'30 sek räknas ned automatiskt',ibisHint:'Lag och tidpunkt',ibisLead:'Registrera vilket lag som tog time out och när.',title:'Time out',seq:['17','18'],ref:'stop',refText:'Domaren visar time out – Tiden stoppas.',lead:'Varje lag har en time out per match. Den kan begäras när som helst, utom vid straffslagsavgörande efter förlängning.',
   clock:()=>[{pre:1},{t:'Tryck 17 (T) vid domarens signal – Time out startar',sub:'När alla spelare har samlats vid sitt bås.',k:[17]},
              {t:'30 sek nedräkning startar av sig själv',sub:'Klockan ljuder när de 30 sekunderna har gått.',kind:'auto'},
              {t:'Tryck 18 vid domarens signal – Tiden startar',k:[18]}],
@@ -59,7 +59,7 @@ const SC=[
              {t:'Ska nästa period börja före pausen är slut? Tryck 18',sub:'Stoppar pausklockan.',k:[18],kind:'alt'},
              {t:'…och sedan 28 – Redo för ny period',sub:'Starta sedan perioden – Se Match-/periodstart.',k:[28],kind:'alt'}],
   ibis:()=>[{t:'Välj Avsluta period',sub:'Nästa period startas under Match-/periodstart.'}]},
- {id:'powerplay',hint:'Häv utvisningen och registrera målet',ibisLead:'Målet registreras som vanligt. Hävningen av utvisningen sköts på klockan.',title:'Mål i powerplay',seq:['16','+','2 × 13 / 23'],team:1,teamLabel:'Vilket lag har utvisningen?',lead:'Gör laget som spelar powerplay mål hävs utvisningen. Häv utvisningen och registrera därefter målet som vanligt.',
+ {id:'powerplay',hint:'Häv utvisningen och registrera målet',ibisHint:'Registrera målet som vanligt',ibisLead:'Målet registreras som vanligt. Hävningen av utvisningen sköts på klockan.',title:'Mål i powerplay',seq:['16','+','2 × 13 / 23'],team:1,teamLabel:'Vilket lag har utvisningen?',lead:'Gör laget som spelar powerplay mål hävs utvisningen. Häv utvisningen och registrera därefter målet som vanligt.',
   clock:()=>{const key=PEN[S.team][S.slot];return[
    {t:`Håll in 16 (C) och dubbelklicka samtidigt på ${key}`,sub:`Häver ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.`,k:[16,key],ctl:'slot'},
    {t:'Registrera målet som vanligt',sub:'Se Mål: Registrera målet när spelet är igång igen.'},
@@ -76,7 +76,7 @@ const SC=[
              {t:'Tryck 16 – −1 sekund',sub:'Tryck en gång per sekund.',k:[16],kind:'alt'},
              {t:'Tryck 18 – Bekräfta justeringen',k:[18]}],
   ibis:()=>[{t:'Inget att göra i IBIS',kind:'auto'}]},
- {id:'straff',hint:'Tiden är stoppad under straffen',ibisLead:'Registrera straffen som straffmål eller straffmiss.',title:'Straff',note:'Ett mål på straff häver ingen utvisning.',clockNote:1,seq:['18'],ref:'straff',refText:'Domaren visar straff – Tiden stoppas.',lead:'Tiden ska vara stoppad under hela straffen och startas först när straffen är slagen och spelet sätts igång igen.',
+ {id:'straff',hint:'Tiden är stoppad under straffen',ibisHint:'Straffmål eller straffmiss',ibisLead:'Registrera straffen som straffmål eller straffmiss.',title:'Straff',note:'Ett mål på straff häver ingen utvisning.',clockNote:1,seq:['18'],ref:'straff',refText:'Domaren visar straff – Tiden stoppas.',lead:'Tiden ska vara stoppad under hela straffen och startas först när straffen är slagen och spelet sätts igång igen.',
   clock:()=>[{pre:1},
              {t:'Tryck 18 vid domarens signal – Tiden startar',sub:'Blev det mål: vid tekningen. Blev det miss: när spelet sätts igång igen.',k:[18]},
              {t:'Blev det mål? Registrera målet som vanligt'}],
@@ -146,7 +146,7 @@ function stepList(steps,focus,clickable){
   return `<ol class="steps">${steps.map((s,i)=>{if(s.h)return `<li class="grp"><h3>${esc(s.h)}</h3></li>`;if(s.pre)return `<li class="pre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Tiden ska redan vara stoppad</b> – Annars tryck 18.</span></li>`;const c=clickable&&s.k&&s.k.length;return `<li>${clickable&&s.ctl?inlCtl(s.ctl):''}<div class="row ${s.kind||''}${i===focus?' on':''}" ${c?`data-i="${i}" role="button" tabindex="0" aria-pressed="${i===focus}"`:''}><span class="n">${s.kind==='auto'?'–':N[i]}</span><div class="tx">${s.kind==='alt'||s.tag?`<span class="tag${s.kind==='alt'?'':' warn'}">${esc(s.tag||'Vid behov')}</span><br>`:''}${esc(s.t)}${s.sub?`<small>${esc(s.sub)}</small>`:''}${s.img?`<img src="${IMG[s.img]}" width="${IMGINFO[s.img][0]}" height="${IMGINFO[s.img][1]}" loading="lazy" decoding="async" alt="${IMGINFO[s.img][2]}">`:''}</div>${c?`<span class="go" aria-hidden="true">${i===focus?'Visas':'Visa ›'}</span>`:''}</div></li>`}).join('')}</ol>`;
 }
 
-function tiles(ids,seq){return ids.filter(id=>!(S.role==='ibis'&&['justera'].includes(id))).map(id=>SC.find(s=>s.id===id)).map(s=>`<a class="tile${s.big?' big':''}" href="#${s.id}" data-go="${s.id}"><h3>${S.role==='ibis'&&s.ibisTitle||s.tileTitle||s.title}</h3>${seq&&s.hint&&S.role!=='ibis'?`<div class="seq hint">${s.hint}</div>`:''}</a>`).join('')}
+function tiles(ids,seq){return ids.filter(id=>!(S.role==='ibis'&&['justera','langutv'].includes(id))).map(id=>SC.find(s=>s.id===id)).map(s=>`<a class="tile${s.big?' big':''}" href="#${s.id}" data-go="${s.id}"><h3>${S.role==='ibis'&&s.ibisTitle||s.tileTitle||s.title}</h3>${seq&&(S.role==='ibis'?s.ibisHint:s.hint)?`<div class="seq hint">${S.role==='ibis'?s.ibisHint:s.hint}</div>`:''}</a>`).join('')}
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function installTip(){if(standalone())return '';
   return `<div class="tip"><b>Tips!</b> Spara på hemskärmen så öppnas guiden som en app och fungerar även utan nät i hallen (efter första besöket).<span class="sub">iPhone: Dela <span aria-hidden="true">→</span> Lägg till på hemskärmen</span><span class="sub">Android: Menyn <span aria-hidden="true">⋮ →</span> Lägg till på startskärmen</span></div>`}
