@@ -101,6 +101,7 @@ ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .steps li.grp{padding:12px 2px 0}.steps li.grp:first-child{padding-top:0}.steps li.grp h3{font-size:20px;color:var(--mute);font-family:Barlow,sans-serif;font-weight:700}
 .steps .tx{font-size:18px}
 .steps .tx small{display:block;color:var(--mute);font-size:15px;margin-top:3px}
+.steps a.see{color:var(--acc);font-weight:600;text-underline-offset:3px}
 .steps img{display:block;width:100%;height:auto;margin-top:8px;border-radius:8px;border:1px solid var(--line)}
 .extra{margin-top:16px}.extra h2{font-size:24px;margin-bottom:8px}.extra ul{margin:0;padding-left:1.2em;display:grid;gap:8px;font-size:17px}
 .note{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--noteBg);border:1px solid var(--noteLine);color:var(--noteInk);font-size:16px}

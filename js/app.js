@@ -136,6 +136,9 @@ function inlCtl(c){
 /* Alternativ-steg får inget eget nummer, bara etiketten */
 const isOpt=s=>s.tag==='Alternativ';
 function nos(steps){let n=0;return steps.map(s=>(s.h||s.pre||s.note||s.kind==='auto'||isOpt(s))?null:++n)}
+/* ”Se <situation>” i en stegtext blir en länk till den situationen (längsta titeln först, så ”Mål i powerplay” vinner över ”Mål”) */
+const SEE=()=>SC.map(x=>[x.id,esc(x.title.replace(/\u200B/g,''))]).sort((a,b)=>b[1].length-a[1].length);
+const seeLinks=h=>h.replace(new RegExp('Se ('+SEE().map(([,t])=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','g'),(m,t)=>{const id=SEE().find(x=>x[1]===t)[0];return `<a class="see" href="#${id}" data-go="${id}">${m}</a>`});
 /* Notis bland stegen: punktlista med fet fråga, eller viktig notis (imp) med ikon */
 const noteHtml=n=>n.items?`<b>${esc(n.q)}</b><ul>${n.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:`${WARN}<span>${esc(n.t)}</span>`;
 function pad(steps,focus,nob){
@@ -148,7 +151,7 @@ function pad(steps,focus,nob){
 }
 function stepList(steps,focus,clickable){
   const N=nos(steps);
-  return `<ol class="steps">${steps.map((s,i)=>{if(s.h)return `<li class="grp"><h3>${esc(s.h)}</h3></li>`;if(s.note)return `<li class="nli"><div class="note${s.note.imp?' imp':''}">${noteHtml(s.note)}</div></li>`;if(s.pre)return `<li class="pre">${WARN}<span><b>Tiden ska redan vara stoppad</b> – Annars tryck 18.</span></li>`;const c=clickable&&s.k&&s.k.length;return `<li>${clickable&&s.ctl?inlCtl(s.ctl):''}<div class="row ${s.kind||''}${isOpt(s)?' opt':''}${i===focus?' on':''}" ${c?`data-i="${i}" role="button" tabindex="0" aria-pressed="${i===focus}"`:''}><span class="n"${N[i]==null&&s.kind!=='auto'?' aria-hidden="true"':''}>${s.kind==='auto'?'–':N[i]??''}</span><div class="tx">${s.kind==='alt'||s.tag?`<span class="tag${s.kind==='alt'?'':' warn'}">${esc(s.tag||'Vid behov')}</span><br>`:''}${esc(s.t)}${s.sub?`<small>${esc(s.sub)}</small>`:''}${s.img?`<img src="${IMG[s.img]}" width="${IMGINFO[s.img][0]}" height="${IMGINFO[s.img][1]}" loading="lazy" decoding="async" alt="${IMGINFO[s.img][2]}">`:''}</div>${c?`<span class="go" aria-hidden="true">${i===focus?'Visas':'Visa ›'}</span>`:''}</div></li>`}).join('')}</ol>`;
+  return `<ol class="steps">${steps.map((s,i)=>{if(s.h)return `<li class="grp"><h3>${esc(s.h)}</h3></li>`;if(s.note)return `<li class="nli"><div class="note${s.note.imp?' imp':''}">${noteHtml(s.note)}</div></li>`;if(s.pre)return `<li class="pre">${WARN}<span><b>Tiden ska redan vara stoppad</b> – Annars tryck 18.</span></li>`;const c=clickable&&s.k&&s.k.length;return `<li>${clickable&&s.ctl?inlCtl(s.ctl):''}<div class="row ${s.kind||''}${isOpt(s)?' opt':''}${i===focus?' on':''}" ${c?`data-i="${i}" role="button" tabindex="0" aria-pressed="${i===focus}"`:''}><span class="n"${N[i]==null&&s.kind!=='auto'?' aria-hidden="true"':''}>${s.kind==='auto'?'–':N[i]??''}</span><div class="tx">${s.kind==='alt'||s.tag?`<span class="tag${s.kind==='alt'?'':' warn'}">${esc(s.tag||'Vid behov')}</span><br>`:''}${esc(s.t)}${s.sub?`<small>${seeLinks(esc(s.sub))}</small>`:''}${s.img?`<img src="${IMG[s.img]}" width="${IMGINFO[s.img][0]}" height="${IMGINFO[s.img][1]}" loading="lazy" decoding="async" alt="${IMGINFO[s.img][2]}">`:''}</div>${c?`<span class="go" aria-hidden="true">${i===focus?'Visas':'Visa ›'}</span>`:''}</div></li>`}).join('')}</ol>`;
 }
 
 function tiles(ids,seq){return ids.filter(id=>!(S.role==='ibis'&&['justera','langutv'].includes(id))).map(id=>SC.find(s=>s.id===id)).map(s=>`<a class="tile${s.big?' big':''}" href="#${s.id}" data-go="${s.id}"><h3>${S.role==='ibis'&&s.ibisTitle||s.tileTitle||s.title}</h3>${seq&&(S.role==='ibis'?s.ibisHint:s.hint)?`<div class="seq hint">${S.role==='ibis'?s.ibisHint:s.hint}</div>`:''}</a>`).join('')}
@@ -232,7 +235,7 @@ document.addEventListener('click',e=>{
   const k=e.target.closest('[data-key]');if(k){S.focus=+k.dataset.key;rerender();return}
   const li=e.target.closest('.row[data-i]');if(li){const i=+li.dataset.i;const kb=document.activeElement===li;S.focus=S.focus===i?-1:i;rerender();if(kb)document.querySelector(`.row[data-i="${i}"]`)?.focus({preventScroll:true})}
 });
-document.addEventListener('keydown',e=>{const li=e.target.closest&&e.target.closest('.row[data-i]');if(li&&(e.key==='Enter'||e.key===' ')){e.preventDefault();li.click()}});
+document.addEventListener('keydown',e=>{const li=e.target.matches?.('.row[data-i]')&&e.target;/* bara när själva steget har fokus, inte en länk i det */if(li&&(e.key==='Enter'||e.key===' ')){e.preventDefault();li.click()}});
 /* Spelarnumret: uppdatera bara panelbilden och stegen, så fältet och skärmläsarens position lämnas i fred */
 function updClock(){const s=SC.find(x=>x.id===CUR),c=document.getElementById('clockCard');if(!s||!c)return rerender();const cs=s.clock();
   c.querySelector('.pad').outerHTML=pad(cs,S.focus);c.querySelector('.steps').outerHTML=stepList(cs,S.focus,1)}
