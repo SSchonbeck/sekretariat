@@ -152,7 +152,7 @@ function installTip(){if(standalone())return '';
   return `<div class="tip"><b>Tips!</b> Spara på hemskärmen så öppnas guiden som en app och fungerar även utan nät i hallen (efter första besöket).<span class="sub">iPhone: Dela <span aria-hidden="true">→</span> Lägg till på hemskärmen</span><span class="sub">Android: Menyn <span aria-hidden="true">⋮ →</span> Lägg till på startskärmen</span></div>`}
 function home(){
   app.innerHTML=`<h1 class="sr" tabindex="-1">Sekretariatet – Lomma FBC</h1><a class="know" href="#info" data-go="info"><span class="ico">${CLOCK}</span><span class="kt"><h2>Bra att veta innan matchstart!</h2>
-   <span class="more">${S.role==='ibis'?'Speltid, tidsregler och domartecken':'Speltid, tidsregler, domartecken och knappkarta'}<span aria-hidden="true">&nbsp;›</span></span></span></a>
+   <span class="more">${S.role==='ibis'?'Speltid och domartecken':'Speltid, tidsregler, domartecken och knappkarta'}<span aria-hidden="true">&nbsp;›</span></span></span></a>
   <div class="intro"><div><h2>Under spel</h2></div></div>
   <div class="grid sp">${tiles(PLAY,1)}</div>
   <div class="intro"><div><h2>Start, paus och slut</h2></div></div>
@@ -179,14 +179,23 @@ function scenario(id){
   <p style="margin-top:22px"><a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a></p>`;
 }
 
-function info(){
+/* Domarens tecken: [bild, namn, alt-text, vad det betyder för klockan, vad det betyder för protokollet i IBIS] */
+function signs(){const ibis=S.role==='ibis';return [
+  ['goal','Mål','mål','Stoppa tiden direkt.','Registreras som mål med målskytt och assist.'],
+  ['pen','Utvisning','utvisning','Stoppa tiden direkt.','Registreras som utvisning med spelare och orsak.'],
+  ['avv','Avvaktande utvisning','avvaktande utvisning','Vänta och stoppa tiden först vid avblåsning.','Inget att registrera än – Utvisningen registreras när domaren har blåst av.'],
+  ['straff','Straff','straff','Stoppa tiden direkt.','Registreras som straffmål eller straffmiss.'],
+  ['stop','Stopp av tid / time out','stopp av tid','Stoppa tiden direkt.','Time out registreras med lag och tidpunkt. Ett vanligt tidsstopp registreras inte.'],
+  ['fri','Frislag','frislag',F().eff==='all'?'Stoppa tiden direkt.':'Stoppa tiden direkt endast vid effektiv speltid (sista 3 min).','Registreras inte i protokollet.']
+ ].map(([img,n,alt,c,i])=>`<div class="ref"><img src="${IMG[img]}" width="192" height="240" loading="lazy" decoding="async" alt="Domarens tecken för ${alt}"><span>${n}<small>${ibis?i:c}</small></span></div>`).join('')}
+function info(){const ibis=S.role==='ibis';
   app.innerHTML=`<a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a>
-  <div class="sc-head"><div><h1 tabindex="-1">Bra att veta innan matchstart</h1><p>Gäller vald matchform: <b>${F().label}</b>. <a href="#matchform">Byt matchform<span aria-hidden="true">&nbsp;›</span></a></p></div><h2 class="refh">Domarens tecken</h2><div class="refs"><div class="ref"><img src="${IMG.goal}" width="192" height="240" loading="lazy" decoding="async" alt="Domarens tecken för mål"><span>Mål<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.pen}" width="192" height="240" loading="lazy" decoding="async" alt="Domarens tecken för utvisning"><span>Utvisning<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.avv}" width="192" height="240" loading="lazy" decoding="async" alt="Domarens tecken för avvaktande utvisning"><span>Avvaktande utvisning<small>Vänta och stoppa tiden först vid avblåsning.</small></span></div><div class="ref"><img src="${IMG.straff}" width="192" height="240" loading="lazy" decoding="async" alt="Domarens tecken för straff"><span>Straff<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.stop}" width="192" height="240" loading="lazy" decoding="async" alt="Domarens tecken för stopp av tid"><span>Stopp av tid / time out<small>Stoppa tiden direkt.</small></span></div><div class="ref"><img src="${IMG.fri}" width="192" height="240" loading="lazy" decoding="async" alt="Domarens tecken för frislag"><span>Frislag<small>${F().eff==='all'?'Stoppa tiden direkt.':'Stoppa tiden direkt endast vid effektiv speltid (sista 3 min).'}</small></span></div></div></div>
+  <div class="sc-head"><div><h1 tabindex="-1">Bra att veta innan matchstart</h1><p>Gäller vald matchform: <b>${F().label}</b>. <a href="#matchform">Byt matchform<span aria-hidden="true">&nbsp;›</span></a></p></div><h2 class="refh">Domarens tecken</h2><div class="refs">${signs()}</div></div>
   <div class="facts">
-   <div class="fact"><b>3 × ${F().min} min</b>Speltid. ${F().pause} min paus startar automatiskt efter varje period.</div>
-   ${F().eff==='all'?`<div class="fact"><b>Effektiv tid</b>Stoppa tiden vid varje avblåsning/spelavbrott, starta när spelet sätts igång på nytt.</div>`:`<div class="fact"><b>Tiden stoppas</b>bara vid mål, utvisning, time out, straff eller när domaren visar tecken för stopp.</div>
+   <div class="fact"><b>3 × ${F().min} min</b>${ibis?`Speltid, med ${F().pause} min paus mellan perioderna.`:`Speltid. ${F().pause} min paus startar automatiskt efter varje period.`}</div>
+   ${ibis?'':F().eff==='all'?`<div class="fact"><b>Effektiv tid</b>Stoppa tiden vid varje avblåsning/spelavbrott, starta när spelet sätts igång på nytt.</div>`:`<div class="fact"><b>Tiden stoppas</b>bara vid mål, utvisning, time out, straff eller när domaren visar tecken för stopp.</div>
    <div class="fact"><b>Sista 3 min</b>av period 3 = Effektiv tid! Stoppa tiden vid varje avblåsning/spelavbrott, starta när spelet sätts igång på nytt.</div>`}
-   <div class="fact"><b>Domaren styr tiden</b>Stoppa och starta bara på domarens signal – aldrig för att spelare, ledare eller publik ropar.</div>
+   ${ibis?'':`<div class="fact"><b>Domaren styr tiden</b>Stoppa och starta bara på domarens signal – aldrig för att spelare, ledare eller publik ropar.</div>`}
    <div class="fact"><b>Opartiska</b>Sekretariatet ska vara opartiskt och stötta domarna. Prata därför inte med spelare, ledare eller publik om domslut.</div>
    <div class="fact"><b>Osäker?</b>Fråga domaren direkt, till exempel om målskytt, assist eller utvisning.</div>
   </div>
