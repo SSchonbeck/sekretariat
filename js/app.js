@@ -80,9 +80,7 @@ const SC=[
   clock:()=>[{pre:1},
              {t:'Tryck 18 vid domarens signal – Tiden startar',sub:'Blev det mål: vid tekningen. Blev det miss: när spelet sätts igång igen.',k:[18]},
              {t:'Blev det mål? Registrera målet som vanligt'}],
-  ibis:()=>[{t:'Välj Lägg till matchhändelse',img:'ibis3'},
-            {t:'Blev det mål: Välj Straffmål',sub:'Fyll i tidpunkt och spelare.',kind:'alt',tag:'Alternativ'},
-            {t:'Blev det miss: Välj Straffmiss',sub:'Fyll i tidpunkt och spelare.',kind:'alt',tag:'Alternativ'}]},
+  ibis:()=>[{t:'Välj Lägg till matchhändelse',img:'ibis3'},{t:'Välj Straffmål eller Straffmiss',sub:'Fyll i tidpunkt och spelare.'}]},
  {id:'backautv',ibisLead:'Om en utvisning blev fel i IBIS.',title:'Backa en utvisning',seq:['16','+','2 × 13 / 23'],team:1,lead:'Om utvisningen blev fel – Fel spelare, fel lag eller fel knapp. Görs på samma sätt som när en utvisning hävs efter mål.',
   clock:()=>{const key=PEN[S.team][S.slot];return[
    {t:`Håll in 16 (C) och dubbelklicka samtidigt på ${key}`,sub:`Tar bort ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.`,k:[16,key],ctl:'slot'},
