@@ -128,9 +128,10 @@ function penSteps(long){const key=PEN[S.team][S.slot];const digs=S.nr?[...S.nr].
      sub:`Tryck numret och utvisningsknappen utan paus emellan – Annars registreras inte utvisningen. ${key} = ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.${S.nr?'':' Skriv numret i rutan ovan så lyser rätt siffror.'}`,
      k:[...new Set(digs),key]},
     {t:'Tryck 18 vid domarens signal – Tiden startar',k:[18]}];
-  if(long)st.push({note:{v:'warn',q:S.len==='22'?`Anteckna ${S.nr?'nr '+S.nr:'spelarens nummer'} och tiden`:'Resterande 10 min håller du koll på manuellt',
-      t:S.len==='22'?'De resterande 2 minuterna börjar när de första är slut. Eftersom tiden då går kan de inte knappas in exakt – Håll koll på dem manuellt. Gör motståndarlaget mål innan dess stoppas tiden – Knappa då in de resterande 2 minuterna som en ny utvisning.'
-        :'Matchklockan hanterar bara de första två minuterna. De 10 personliga minuterna börjar räknas först när de första 2 minuterna är slut, eller om motståndarlaget gör mål innan 2 minuter har gått. De 10 personliga minuterna påverkar inte antal spelare på plan och kan aldrig hävas. När de 10 minuterna är slut får spelaren inte gå in på planen förrän domaren säger till, eftersom laget redan har max antal utespelare på plan.'}});
+  if(long)st.push(S.len==='22'?{t:`Anteckna ${S.nr?'nr '+S.nr:'spelarens nummer'} och tiden`,
+      sub:'De resterande 2 minuterna börjar när de första är slut. Eftersom tiden då går kan de inte knappas in exakt – Håll koll på dem manuellt. Gör motståndarlaget mål innan dess stoppas tiden – Knappa då in de resterande 2 minuterna som en ny utvisning.'}
+    :{note:{v:'warn',q:'Resterande 10 min håller du koll på manuellt',
+      t:'Matchklockan hanterar bara de första två minuterna. De 10 personliga minuterna börjar räknas först när de första 2 minuterna är slut, eller om motståndarlaget gör mål innan 2 minuter har gått. De 10 personliga minuterna påverkar inte antal spelare på plan och kan aldrig hävas. När de 10 minuterna är slut får spelaren inte gå in på planen förrän domaren säger till, eftersom laget redan har max antal utespelare på plan.'}});
   return st}
 function ibisFix(){return[{t:'Tryck på de tre prickarna längst till höger på händelsen',sub:'Går så länge matchprotokollet inte är godkänt.'},
   {t:'Välj Redigera och ändra det som blivit fel'},
