@@ -62,7 +62,7 @@ const SC=[
   ibis:()=>[{t:'Välj Avsluta period',sub:'Nästa period startas under Match-/periodstart.'}]},
  {id:'powerplay',hint:'Häv utvisningen och registrera målet',ibisHint:'Registrera målet som vanligt',ibisLead:'Målet registreras som vanligt. Hävningen av utvisningen sköts på klockan.',title:'Mål i powerplay',seq:['16','+','2 × 13 / 23'],team:1,teamLabel:'Vilket lag har utvisningen?',lead:'Gör laget som spelar powerplay mål hävs normalt den utvisning som har kortast tid kvar. Häv den och registrera därefter målet som vanligt.',
   clock:()=>{const key=PEN[S.team][S.slot];return[
-   {note:{q:'När hävs en utvisning?',items:['Sitter flera spelare utvisade i samma lag hävs bara den med kortast tid kvar.','Ingen utvisning hävs om målet görs på straff eller om lagen är lika många på plan.','Kvittade utvisningar (båda lagen fick utvisning i samma avbrott) hävs aldrig av ett mål.','Ett personligt 10-minutersstraff kan aldrig hävas.']}},
+   {note:{v:'warn',q:'När hävs en utvisning?',items:['Sitter flera spelare utvisade i samma lag hävs bara den med kortast tid kvar.','Ingen utvisning hävs om målet görs på straff eller om lagen är lika många på plan.','Kvittade utvisningar (båda lagen fick utvisning i samma avbrott) hävs aldrig av ett mål.','Ett personligt 10-minutersstraff kan aldrig hävas.']}},
    {t:`Håll in 16 (C) och tryck samtidigt snabbt två gånger på ${key}`,sub:`Häver ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.`,k:[16,key],ctl:'slot'},
    {t:'Registrera målet som vanligt',sub:'Se Mål: Registrera målet när spelet är igång igen.'},
    {t:'Hade spelaren 2 + 2 min? Knappa in de resterande 2 min som en ny utvisning',sub:'Se Utvisning (2 min). Ett personligt 10-minutersstraff håller du koll på manuellt.',kind:'alt'}]},
@@ -91,7 +91,7 @@ const SC=[
  {id:'slut',ibisLead:'Kontrollera alla händelser och godkänn matchprotokollet.',title:'Matchslut',seq:['16','+','15'],lead:'Återställ klockan inför nästa match.',
   clock:()=>[{t:'Håll in 16 (C) och tryck samtidigt på 15 (RESET)',sub:'Klockan återställs till samma program inför nästa match.',k:[16,15]}],
   ibis:()=>[{t:'Välj Avsluta match'},{t:'Dubbelkolla att alla händelser stämmer',sub:'Mål, assist, utvisningar, straff och time out. Blev något fel? Tryck på de tre prickarna vid händelsen → Redigera.'},
-            {note:{imp:1,t:'När matchprotokollet är godkänt går det inte längre att rätta något!'}},
+            {note:{v:'crit',q:'När matchprotokollet är godkänt går det inte längre att rätta något!'}},
             {t:'Välj Godkänn matchprotokoll',sub:'Längst ner på sidan. Därefter godkänner domarna i sin egen app.'}]},
 ];
 
@@ -113,7 +113,11 @@ function formView(){
 const FLOW=['fore','start','period','slut'];
 const PLAY=['mal','utvisning','langutv','powerplay','timeout','straff'];
 const FIX=['angra','backautv','justera'];
-const WARN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17" r="1.4" fill="currentColor"/></svg>';
+/* Funktionella notisfärger: info = grågrön (i), warn = ockragul (triangel), crit = tegelröd (utropstecken i cirkel) */
+const ICO={info:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.4" r="1.4" fill="currentColor"/></svg>',
+ warn:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.6 19.8h18.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.6v4.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.1" r="1.3" fill="currentColor"/></svg>',
+ crit:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17" r="1.4" fill="currentColor"/></svg>'};
+const noteBox=(v,inner,cls='')=>`<div class="note ${v}${cls}">${ICO[v]}<div class="nb">${inner}</div></div>`;
 const CLOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9.5v4l2.6 2M9.5 2.5h5M12 2.5v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -124,9 +128,9 @@ function penSteps(long){const key=PEN[S.team][S.slot];const digs=S.nr?[...S.nr].
      sub:`Tryck numret och utvisningsknappen utan paus emellan – Annars registreras inte utvisningen. ${key} = ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.${S.nr?'':' Skriv numret i rutan ovan så lyser rätt siffror.'}`,
      k:[...new Set(digs),key]},
     {t:'Tryck 18 vid domarens signal – Tiden startar',k:[18]}];
-  if(long)st.push({t:S.len==='22'?`Anteckna ${S.nr?'nr '+S.nr:'spelarens nummer'} och tiden`:'Resterande 10 min håller du koll på manuellt',
-      sub:S.len==='22'?'De resterande 2 minuterna börjar när de första är slut. Eftersom tiden då går kan de inte knappas in exakt – Håll koll på dem manuellt. Gör motståndarlaget mål innan dess stoppas tiden – Knappa då in de resterande 2 minuterna som en ny utvisning.'
-        :'Matchklockan hanterar bara de första två minuterna. De 10 personliga minuterna börjar räknas först när de första 2 minuterna är slut, eller om motståndarlaget gör mål innan 2 minuter har gått. De 10 personliga minuterna påverkar inte antal spelare på plan och kan aldrig hävas. När de 10 minuterna är slut får spelaren inte gå in på planen förrän domaren säger till, eftersom laget redan har max antal utespelare på plan.'});
+  if(long)st.push({note:{v:'warn',q:S.len==='22'?`Anteckna ${S.nr?'nr '+S.nr:'spelarens nummer'} och tiden`:'Resterande 10 min håller du koll på manuellt',
+      t:S.len==='22'?'De resterande 2 minuterna börjar när de första är slut. Eftersom tiden då går kan de inte knappas in exakt – Håll koll på dem manuellt. Gör motståndarlaget mål innan dess stoppas tiden – Knappa då in de resterande 2 minuterna som en ny utvisning.'
+        :'Matchklockan hanterar bara de första två minuterna. De 10 personliga minuterna börjar räknas först när de första 2 minuterna är slut, eller om motståndarlaget gör mål innan 2 minuter har gått. De 10 personliga minuterna påverkar inte antal spelare på plan och kan aldrig hävas. När de 10 minuterna är slut får spelaren inte gå in på planen förrän domaren säger till, eftersom laget redan har max antal utespelare på plan.'}});
   return st}
 function ibisFix(){return[{t:'Tryck på de tre prickarna längst till höger på händelsen',sub:'Går så länge matchprotokollet inte är godkänt.'},
   {t:'Välj Redigera och ändra det som blivit fel'},
@@ -143,7 +147,7 @@ function nos(steps){let n=0;return steps.map(s=>(s.h||s.pre||s.note||s.kind==='a
 const SEE=()=>SC.map(x=>[x.id,esc(x.title.replace(/\u200B/g,''))]).sort((a,b)=>b[1].length-a[1].length);
 const seeLinks=h=>h.replace(new RegExp('Se ('+SEE().map(([,t])=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','g'),(m,t)=>{const id=SEE().find(x=>x[1]===t)[0];return `<a class="see" href="#${id}" data-go="${id}">${m}</a>`});
 /* Notis bland stegen: punktlista med fet fråga, eller viktig notis (imp) med ikon */
-const noteHtml=n=>n.items?`<b>${esc(n.q)}</b><ul>${n.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:`${WARN}<span>${esc(n.t)}</span>`;
+const noteHtml=n=>`${n.q?`<b>${esc(n.q)}</b>`:''}${n.items?`<ul>${n.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${n.t?`<span class="sub">${esc(n.t)}</span>`:''}`;
 function pad(steps,focus,nob){
   const rings=[],N=nos(steps);
   steps.forEach((s,i)=>(s.k||[]).forEach(k=>{const r=rings.find(x=>x.k===k);if(r)r.i.push(i);else rings.push({k,i:[i]})}));
@@ -154,13 +158,13 @@ function pad(steps,focus,nob){
 }
 function stepList(steps,focus,clickable){
   const N=nos(steps);
-  return `<ol class="steps">${steps.map((s,i)=>{if(s.h)return `<li class="grp"><h3>${esc(s.h)}</h3></li>`;if(s.note)return `<li class="nli"><div class="note${s.note.imp?' imp':''}">${noteHtml(s.note)}</div></li>`;if(s.pre)return `<li class="pre">${WARN}<span><b>Tiden ska redan vara stoppad</b> – Annars tryck 18.</span></li>`;const c=clickable&&s.k&&s.k.length;return `<li>${clickable&&s.ctl?inlCtl(s.ctl):''}<div class="row ${s.kind||''}${isOpt(s)?' opt':''}${i===focus?' on':''}" ${c?`data-i="${i}" role="button" tabindex="0" aria-pressed="${i===focus}"`:''}><span class="n"${N[i]==null&&s.kind!=='auto'?' aria-hidden="true"':''}>${s.kind==='auto'?'–':N[i]??''}</span><div class="tx">${s.kind==='alt'||s.tag?`<span class="tag${s.kind==='alt'?'':' warn'}">${esc(s.tag||'Vid behov')}</span><br>`:''}${esc(s.t)}${s.sub?`<small>${seeLinks(esc(s.sub))}</small>`:''}${s.img?`<img src="${IMG[s.img]}" width="${IMGINFO[s.img][0]}" height="${IMGINFO[s.img][1]}" loading="lazy" decoding="async" alt="${IMGINFO[s.img][2]}">`:''}</div>${c?`<span class="go" aria-hidden="true">${i===focus?'Visas':'Visa knappar'}</span>`:''}</div></li>`}).join('')}</ol>`;
+  return `<ol class="steps">${steps.map((s,i)=>{if(s.h)return `<li class="grp"><h3>${esc(s.h)}</h3></li>`;if(s.note)return `<li class="nli">${noteBox(s.note.v||'info',noteHtml(s.note))}</li>`;if(s.pre)return `<li class="nli">${noteBox('warn','<b>Kontrollera att matchtiden är stoppad.</b><span class="sub">Om tiden fortfarande går, tryck på knapp 18.</span>')}</li>`;const c=clickable&&s.k&&s.k.length;return `<li>${clickable&&s.ctl?inlCtl(s.ctl):''}<div class="row ${s.kind||''}${isOpt(s)?' opt':''}${i===focus?' on':''}" ${c?`data-i="${i}" role="button" tabindex="0" aria-pressed="${i===focus}"`:''}><span class="n"${N[i]==null&&s.kind!=='auto'?' aria-hidden="true"':''}>${s.kind==='auto'?'–':N[i]??''}</span><div class="tx">${s.kind==='alt'||s.tag?`<span class="tag${s.kind==='alt'?'':' warn'}">${esc(s.tag||'Vid behov')}</span><br>`:''}${esc(s.t)}${s.sub?`<small>${seeLinks(esc(s.sub))}</small>`:''}${s.img?`<img src="${IMG[s.img]}" width="${IMGINFO[s.img][0]}" height="${IMGINFO[s.img][1]}" loading="lazy" decoding="async" alt="${IMGINFO[s.img][2]}">`:''}</div>${c?`<span class="go" aria-hidden="true">${i===focus?'Visas':'Visa knappar'}</span>`:''}</div></li>`}).join('')}</ol>`;
 }
 
 function tiles(ids,seq){return ids.filter(id=>!(S.role==='ibis'&&['justera','langutv'].includes(id))).map(id=>SC.find(s=>s.id===id)).map(s=>`<a class="tile${s.big?' big':''}" href="#${s.id}" data-go="${s.id}"><h3>${S.role==='ibis'&&s.ibisTitle||s.tileTitle||s.title}</h3>${seq&&(S.role==='ibis'?s.ibisHint:s.hint)?`<div class="seq hint">${S.role==='ibis'?s.ibisHint:s.hint}</div>`:''}</a>`).join('')}
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function installTip(){if(standalone())return '';
-  return `<div class="tip"><b>Tips!</b> Spara på hemskärmen så öppnas guiden som en app och fungerar även utan nät i hallen (efter första besöket).<span class="sub">iPhone: Dela <span aria-hidden="true">→</span> Lägg till på hemskärmen</span><span class="sub">Android: Menyn <span aria-hidden="true">⋮ →</span> Lägg till på startskärmen</span></div>`}
+  return noteBox('info',`<b>Tips!</b> Spara på hemskärmen så öppnas guiden som en app och fungerar även utan nät i hallen (efter första besöket).<span class="sub">iPhone: Dela <span aria-hidden="true">→</span> Lägg till på hemskärmen</span><span class="sub">Android: Menyn <span aria-hidden="true">⋮ →</span> Lägg till på startskärmen</span>`,' tip')}
 function home(){
   app.innerHTML=`<h1 class="sr" tabindex="-1">Sekretariatet – Lomma FBC</h1><a class="know" href="#info" data-go="info"><span class="ico">${CLOCK}</span><span class="kt"><h2>Bra att veta innan matchstart!</h2>
    <span class="more">${S.role==='ibis'?'Speltid och domartecken':'Speltid, tidsregler, domartecken och knappkarta'}<span aria-hidden="true">&nbsp;›</span></span></span></a>
@@ -187,7 +191,7 @@ function scenario(id){
   <div class="cols${showC&&showI?'':' one'}">
    ${showC?`<section class="card" id="clockCard"><h2>Klockan <small>Tryck på ett steg nedan för att se knappen</small></h2>${pad(cs,S.focus)}${stepList(cs,S.focus,1)}</section>`:''}
    ${showI?`<section class="card"><h2>IBIS <small>Onlinerapportering</small></h2>${stepList(is,-1,0)}</section>`:''}
-  </div>${(s.links||[]).filter(x=>!(x.clock&&!showC)).map(x=>x.t?`<div class="note"><b>${esc(x.q)}</b> ${esc(x.t)}</div>`:`<div class="note"><b>${esc(x[0])}</b> <a href="#${x[1]}">${esc(x[2])}<span aria-hidden="true">&nbsp;›</span></a></div>`).join('')}${s.tip?`<div class="note">${esc(s.tip)}</div>`:''}${s.note&&!(s.clockNote&&!showC)?`<div class="note">${s.note.items?`<b>${esc(s.note.q)}</b><ul>${s.note.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:esc(s.note)}</div>`:''}${s.extra?`<section class="card extra"><h2>${esc(s.extra.h)}</h2><ul>${s.extra.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`:''}
+  </div>${(s.links||[]).filter(x=>!(x.clock&&!showC)).map(x=>x.t?noteBox('info',`<b>${esc(x.q)}</b> ${esc(x.t)}`):noteBox('info',`<b>${esc(x[0])}</b> <a href="#${x[1]}">${esc(x[2])}<span aria-hidden="true">&nbsp;›</span></a>`)).join('')}${s.tip?noteBox('info',esc(s.tip)):''}${s.note&&!(s.clockNote&&!showC)?noteBox('info',s.note.items?`<b>${esc(s.note.q)}</b><ul>${s.note.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:esc(s.note)):''}${s.extra?`<section class="card extra"><h2>${esc(s.extra.h)}</h2><ul>${s.extra.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`:''}
   <p style="margin-top:22px"><a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a></p>`;
 }
 

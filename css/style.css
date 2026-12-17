@@ -10,8 +10,12 @@
 @font-face{font-family:Barlow;font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/barlow-700.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/barlow-condensed-600.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/barlow-condensed-700.woff2) format("woff2")}
-:root{color-scheme:dark;--bg:#151B17;--panel:#202922;--line:#3B4A3F;--ink:#F1F4ED;--mute:#B6C2B5;--sig:#9be65a;--pri:#B6C9AA;--priInk:#19271D;--markInk:#E7F0E2;--hdr:rgba(21,27,23,.95);--step:#263029;--stepOn:#2D4032;--field:#151B17;--soft:#1b231d;--big1:#2D4032;--bigline:#4a5e4f;--altn:#3B4A3F;--effA:#2D4032;--effB:#202922;--effLine:#4a5e4f;--effInk:#E7F0E2;--noteBg:#242B26;--noteLine:#3E4A42;--noteInk:#DCE3D9;--acc:#BECEA9;--accLine:#BECEA9}
-html.light{color-scheme:light;--bg:#F5F6F1;--panel:#FFFFFF;--line:#D3DBD0;--ink:#202B23;--mute:#546258;--pri:#294935;--priInk:#FFFFFF;--markInk:#263D2D;--hdr:rgba(245,246,241,.95);--step:#F3F5EF;--stepOn:#E5EDE1;--field:#FFFFFF;--soft:#F8F9F5;--big1:#E5EDE1;--bigline:#B9CBB2;--altn:#DCE3D8;--effA:#E5EDE1;--effB:#F5F6F1;--effLine:#B9CBB2;--effInk:#263D2D;--noteBg:#EEF2EB;--noteLine:#CBD5C6;--noteInk:#33403A;--acc:#315D42;--accLine:#315D42}
+:root{color-scheme:dark;--bg:#151B17;--panel:#202922;--line:#3B4A3F;--ink:#F1F4ED;--mute:#B6C2B5;--sig:#9be65a;--pri:#B6C9AA;--priInk:#19271D;--markInk:#E7F0E2;--hdr:rgba(21,27,23,.95);--step:#263029;--stepOn:#2D4032;--field:#151B17;--soft:#1b231d;--big1:#2D4032;--bigline:#4a5e4f;--altn:#3B4A3F;--effA:#2D4032;--effB:#202922;--effLine:#4a5e4f;--effInk:#E7F0E2;--noteBg:#242B26;--noteLine:#3E4A42;--noteInk:#DCE3D9;--acc:#BECEA9;--accLine:#BECEA9;
+  /* Funktionella färger – mörkt läge */
+  --okBg:#2D4032;--okInk:#E7F0E2;--okLine:#B6C9AA;--infoBg:#29332C;--infoInk:#D6DED1;--infoLine:#829587;--warnBg:#3B3222;--warnInk:#E8D0A0;--warnLine:#B99A58;--critBg:#3B2927;--critInk:#F0C0B7;--critLine:#C78277}
+html.light{color-scheme:light;--bg:#F5F6F1;--panel:#FFFFFF;--line:#D3DBD0;--ink:#202B23;--mute:#546258;--pri:#294935;--priInk:#FFFFFF;--markInk:#263D2D;--hdr:rgba(245,246,241,.95);--step:#F3F5EF;--stepOn:#E5EDE1;--field:#FFFFFF;--soft:#F8F9F5;--big1:#E5EDE1;--bigline:#B9CBB2;--altn:#DCE3D8;--effA:#E5EDE1;--effB:#F5F6F1;--effLine:#B9CBB2;--effInk:#263D2D;--noteBg:#EEF2EB;--noteLine:#CBD5C6;--noteInk:#33403A;--acc:#315D42;--accLine:#315D42;
+  /* Funktionella färger – ljust läge */
+  --okBg:#E5EDE1;--okInk:#294935;--okLine:#315D42;--infoBg:#EEF0EB;--infoInk:#46554B;--infoLine:#7D8B80;--warnBg:#F8EED7;--warnInk:#765018;--warnLine:#A4772A;--critBg:#F8E9E5;--critInk:#8C3532;--critLine:#A8574E}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;scroll-padding-bottom:var(--dh,72px)}/* --dh = bottenfältets höjd, sätts i app.js */
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -88,7 +92,7 @@ ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .steps .row.on .go{color:var(--priInk);background:var(--pri);border-color:var(--pri)}
 .steps .row.on{border-color:var(--accLine);background:var(--stepOn);color:var(--markInk)}
 .steps .row .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--pri);color:var(--priInk);font:700 22px "Barlow Condensed"}
-.steps .tag{display:inline-block;margin:0 0 4px;padding:1px 9px;border:1.5px solid var(--mute);border-radius:999px;font-size:12.5px;font-weight:700;color:var(--mute);letter-spacing:.01em}.steps .tag.warn{border-color:var(--noteLine);background:var(--noteBg);color:var(--noteInk)}
+.steps .tag{display:inline-block;margin:0 0 4px;padding:1px 9px;border:1.5px solid var(--mute);border-radius:999px;font-size:12.5px;font-weight:700;color:var(--mute);letter-spacing:.01em}.steps .tag.warn{border-color:var(--warnLine);background:var(--warnBg);color:var(--warnInk)}
 .steps .row.auto .n{background:none;border:2px dashed var(--mute);color:var(--mute)}
 /* Alternativ-steg: ingen siffra, texten i linje med de numrerade stegen */
 .steps .row.opt .n{visibility:hidden}
@@ -107,8 +111,6 @@ ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .note{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--noteBg);border:1px solid var(--noteLine);color:var(--noteInk);font-size:16px}
 .note ul{margin:6px 0 0;padding-left:1.2em;display:grid;gap:4px}
 .note a{color:inherit;font-weight:400;text-decoration:underline;text-underline-offset:3px}
-/* Viktig notis: profilens accentfärg på kant och ikon, fet text */
-.note.imp{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--accLine);border-left-width:4px;color:var(--ink);font-weight:700}.note.imp svg{flex:none;width:22px;height:22px;margin-top:1px;color:var(--acc)}
 .hint{font-size:14px;color:var(--mute);margin:0 0 10px}
 .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-bottom:16px}
 /* Exakt 4 rutor (rullande tid): högst 2 per rad, så det blir 2 + 2 i stället för 3 + 1 */
@@ -162,9 +164,8 @@ h1[tabindex]:focus{outline:none}
 .toast{position:fixed;left:50%;bottom:90px;z-index:11;transform:translate(-50%,8px);width:max-content;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}.mode.wake[aria-pressed=true] .scr{fill:currentColor;fill-opacity:.35}
 /* Sidfot: hemskärmstips och datum */
-footer .tip{padding:14px 16px;border:2px dashed var(--accLine);border-radius:12px;margin-bottom:12px;background:var(--stepOn);color:var(--ink);font-size:16px;line-height:1.45}
 footer .meta{margin:0;font-size:13.5px;line-height:1.4}
-footer .tip b{color:var(--acc);font-weight:700}footer .tip .sub{display:block;margin-top:6px;color:var(--markInk)}
+
 
 /* Smal mobil: kortare text i dockan, på en rad, och mer luft mellan knapparna */
 .dock .clk .sm{display:none}
@@ -199,3 +200,17 @@ footer .tip b{color:var(--acc);font-weight:700}footer .tip .sub{display:block;ma
   .facts{gap:11px;margin-bottom:14px}.fact{padding:14px 16px}
   .refs{gap:9px}.extra{margin-top:14px}footer{margin-top:30px}
 }
+
+/* ===== Funktionellt färgsystem (gren fargsystem) =====
+   Grön = bekräftelse/aktiva val (som tidigare), grågrön .info = information/tips,
+   ockragul .warn = observera/kontrollera, tegelröd .crit = kritiskt, kan inte ångras.
+   Färgen bärs alltid av ikon + text, aldrig av färg ensam. Panelringarna (--sig) påverkas inte. */
+.note.info,.note.warn,.note.crit{display:flex;gap:10px;align-items:flex-start;border:0;border-left:4px solid}
+.note.info{background:var(--infoBg);color:var(--infoInk);border-left-color:var(--infoLine)}
+.note.warn{background:var(--warnBg);color:var(--warnInk);border-left-color:var(--warnLine)}
+.note.crit{background:var(--critBg);color:var(--critInk);border-left-color:var(--critLine)}
+.note>svg{flex:none;width:22px;height:22px;margin-top:1px}
+.note .nb{flex:1}.note .nb>b:first-child{font-weight:700}
+.note .sub{display:block;margin-top:4px}
+.note.crit .nb>b{font-weight:700}
+footer .note.tip{margin:0 0 12px;line-height:1.45}
