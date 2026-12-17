@@ -222,7 +222,7 @@ function route(force){const id=typeof force==='string'?force:location.hash.slice
 const SITE='Sekretariatet – Lomma FBC';
 function setTitle(){const h=CUR&&app.querySelector('h1')?.textContent.trim();document.title=h?h+' – Sekretariatet':SITE}
 function rerender(){const id=CUR;const y=window.scrollY;id==='info'?info():id==='matchform'?formView():scenario(id);window.scrollTo(0,y);setTitle()}
-function setRole(r){S.role=r;try{localStorage.setItem('lfbc-role',r)}catch(e){}document.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));document.querySelector('.dock .clk').hidden=r==='ibis'}
+function setRole(r){S.role=r;try{localStorage.setItem('lfbc-role',r)}catch(e){}document.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));document.querySelector('.dock .clk').hidden=r==='ibis';setHH()}
 
 document.addEventListener('click',e=>{
   const w=e.target.closest('.wake');if(w){const on=w.getAttribute('aria-pressed')!=='true';setWake(on);toast(on?'Skärmen släcks inte medan guiden är öppen':'Skärmen släcks som vanligt igen');return}
@@ -254,7 +254,8 @@ let saved=null;try{saved=localStorage.getItem('lfbc-mode')}catch(e){}
 let mode=saved||sysMode();
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change',()=>{let s=null;try{s=localStorage.getItem('lfbc-mode')}catch(e){}if(!s)setMode(sysMode(),true)});
 modeBtn.addEventListener('click',()=>{const m=document.documentElement.classList.contains('light')?'dark':'light';setMode(m);toast(m==='light'?'Guiden visas i ljust läge':'Guiden visas i mörkt läge')});
-function setHH(){const hd=document.querySelector('header');const st=getComputedStyle(hd).position==='sticky';document.documentElement.style.setProperty('--hh',(st?hd.offsetHeight+8:8)+'px')}
+function setHH(){const hd=document.querySelector('header');const st=getComputedStyle(hd).position==='sticky';document.documentElement.style.setProperty('--hh',(st?hd.offsetHeight+8:8)+'px');
+  document.documentElement.style.setProperty('--dh',document.querySelector('.dock').offsetHeight+'px')}
 window.addEventListener('resize',setHH);window.addEventListener('hashchange',setHH);
 /* Håll skärmen tänd (Screen Wake Lock). Släpps av webbläsaren när fliken göms, tas tillbaka när den syns igen. */
 const WAKE={on:false,lock:null};try{WAKE.on=localStorage.getItem('lfbc-wake')==='1'}catch(e){}
