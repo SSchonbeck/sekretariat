@@ -64,7 +64,7 @@ const SC=[
    {t:`Håll in 16 (C) och dubbelklicka samtidigt på ${key}`,sub:`Häver ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.`,k:[16,key],ctl:'slot'},
    {t:'Registrera målet som vanligt',sub:'Se Mål: Registrera målet när spelet är igång igen.'},
    {t:'Hade spelaren 2 + 2 min? Knappa in de resterande 2 min som en ny utvisning',sub:'Se Utvisning (2 min). Ett personligt 10-minutersstraff håller du koll på manuellt.',kind:'alt'}]},
-  clockNote:1,note:'Sitter flera spelare utvisade från samma lag hävs bara en utvisning – Den med kortast kvarvarande tid. Utvisningen hävs dock inte om målet görs på straff eller om lagen är lika många spelare på plan. Det gäller även kvittade utvisningar (när båda lagen fick utvisning i samma avbrott) – De hävs aldrig av ett mål. Ett personligt 10-minutersstraff kan aldrig hävas!',
+  clockNote:1,note:{q:'Så hävs utvisningar',items:['Sitter flera spelare utvisade i samma lag hävs bara den med kortast tid kvar.','Ingen utvisning hävs om målet görs på straff eller om lagen är lika många på plan.','Kvittade utvisningar (båda lagen fick utvisning i samma avbrott) hävs aldrig av ett mål.','Ett personligt 10-minutersstraff kan aldrig hävas.']},
   ibis:()=>[{t:'Registrera målet som vanligt',sub:'Lägg till matchhändelse → mål.'}]},
  {id:'angra',ibisLead:'Om ett mål blev fel i IBIS.',title:'Backa ett mål',seq:['16','+','10 / 26'],team:1,lead:'Om målet blev fel på tavlan.',
   clock:()=>[{t:`Håll in 16 (C) och tryck samtidigt på ${S.team==='h'?10:26}`,sub:`Tar bort ett mål för ${teamName(S.team)}.`,k:[16,S.team==='h'?10:26]}],
@@ -180,7 +180,7 @@ function scenario(id){
   <div class="cols${showC&&showI?'':' one'}">
    ${showC?`<section class="card" id="clockCard"><h2>Klockan <small>Tryck på ett steg nedan för att se knappen</small></h2>${pad(cs,S.focus)}${stepList(cs,S.focus,1)}</section>`:''}
    ${showI?`<section class="card"><h2>IBIS <small>Onlinerapportering</small></h2>${stepList(is,-1,0)}${s.ibisNote?`<div class="note imp">${WARN}<span>${esc(s.ibisNote)}</span></div>`:''}</section>`:''}
-  </div>${(s.links||[]).filter(x=>!(x.clock&&!showC)).map(x=>x.t?`<div class="note"><b>${esc(x.q)}</b> ${esc(x.t)}</div>`:`<div class="note"><b>${esc(x[0])}</b> <a href="#${x[1]}">${esc(x[2])}<span aria-hidden="true">&nbsp;›</span></a></div>`).join('')}${s.tip?`<div class="note">${esc(s.tip)}</div>`:''}${s.note&&!(s.clockNote&&!showC)?`<div class="note">${esc(s.note)}</div>`:''}${s.extra?`<section class="card extra"><h2>${esc(s.extra.h)}</h2><ul>${s.extra.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`:''}
+  </div>${(s.links||[]).filter(x=>!(x.clock&&!showC)).map(x=>x.t?`<div class="note"><b>${esc(x.q)}</b> ${esc(x.t)}</div>`:`<div class="note"><b>${esc(x[0])}</b> <a href="#${x[1]}">${esc(x[2])}<span aria-hidden="true">&nbsp;›</span></a></div>`).join('')}${s.tip?`<div class="note">${esc(s.tip)}</div>`:''}${s.note&&!(s.clockNote&&!showC)?`<div class="note">${s.note.items?`<b>${esc(s.note.q)}</b><ul>${s.note.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:esc(s.note)}</div>`:''}${s.extra?`<section class="card extra"><h2>${esc(s.extra.h)}</h2><ul>${s.extra.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`:''}
   <p style="margin-top:22px"><a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a></p>`;
 }
 
