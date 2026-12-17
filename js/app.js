@@ -101,7 +101,7 @@ let FORM=null;try{FORM=localStorage.getItem('lfbc-form')}catch(e){}
 if(!FORMS[FORM])FORM=null;
 const F=()=>FORMS[FORM||'r15'];
 function setForm(f){FORM=f;try{localStorage.setItem('lfbc-form',f)}catch(e){}updChip()}
-function updChip(){const c=document.getElementById('fchip');if(c)c.innerHTML=`<span class="sr">Speltid: </span>${FORM?F().label:'Välj speltid'}<span class="car" aria-hidden="true">▾</span>`}
+function updChip(){const c=document.getElementById('fchip');if(c)c.innerHTML=`<span class="sr">Matchform: </span>${FORM?F().label:'Välj matchform'}<span class="car" aria-hidden="true">▾</span>`}
 function formView(){
   app.innerHTML=`${FORM?'<a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a>':''}
   <div class="sc-head"><div><h1 tabindex="-1">Vilken match ska spelas?</h1><p>Valet styr speltid, pauser och när tiden ska stoppas. Du kan byta när som helst via knappen i headern.</p></div></div>
@@ -226,7 +226,7 @@ function setRole(r){S.role=r;try{localStorage.setItem('lfbc-role',r)}catch(e){}d
 document.addEventListener('click',e=>{
   const w=e.target.closest('.wake');if(w){const on=w.getAttribute('aria-pressed')!=='true';setWake(on);toast(on?'Skärmen släcks inte medan guiden är öppen':'Skärmen släcks som vanligt igen');return}
   const fm=e.target.closest('[data-form]');if(fm){setForm(fm.dataset.form);nav('');return}
-  /* Speltidsknappen fungerar som en rullista: ett andra klick när valet redan är öppet stänger det (till startsidan) */
+  /* Matchformsknappen fungerar som en rullista: ett andra klick när valet redan är öppet stänger det (till startsidan) */
   if(e.target.closest('#fchip')&&CUR==='matchform'&&FORM){nav('');return}
   const g=e.target.closest('[data-go]');if(g){if(g.tagName==='A'&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;/* låt webbläsaren öppna länken i ny flik */e.preventDefault();nav(g.dataset.go);return}
   const r=e.target.closest('[data-role]');if(r){setRole(r.dataset.role);if(!CUR)home();else rerender();return}
