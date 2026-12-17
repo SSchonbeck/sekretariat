@@ -80,7 +80,9 @@ const SC=[
   clock:()=>[{pre:1},
              {t:'Tryck 18 vid domarens signal – Tiden startar',sub:'Blev det mål: vid tekningen. Blev det miss: när spelet sätts igång igen.',k:[18]},
              {t:'Blev det mål? Registrera målet som vanligt'}],
-  ibis:()=>[{t:'Välj Lägg till matchhändelse',img:'ibis3'},{t:'Blev det mål: Välj Straffmål',sub:'Fyll i tidpunkt och spelare.'},{t:'Blev det miss: Välj Straffmiss',sub:'Fyll i tidpunkt och spelare.'}]},
+  ibis:()=>[{t:'Välj Lägg till matchhändelse',img:'ibis3'},
+            {t:'Blev det mål: Välj Straffmål',sub:'Fyll i tidpunkt och spelare.',kind:'alt',tag:'Alternativ'},
+            {t:'Blev det miss: Välj Straffmiss',sub:'Fyll i tidpunkt och spelare.',kind:'alt',tag:'Alternativ',or:1}]},
  {id:'backautv',ibisLead:'Om en utvisning blev fel i IBIS.',title:'Backa en utvisning',seq:['16','+','2 × 13 / 23'],team:1,lead:'Om utvisningen blev fel – fel spelare, fel lag eller fel knapp. Görs på samma sätt som när en utvisning hävs efter mål.',
   clock:()=>{const key=PEN[S.team][S.slot];return[
    {t:`Håll in 16 (C) och dubbelklicka samtidigt på ${key}`,sub:`Tar bort ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.`,k:[16,key],ctl:'slot'},
@@ -133,7 +135,8 @@ function inlCtl(c){
   if(c==='slot')return `<div class="inl pre"><span>Är det lagets 1:a, 2:a eller 3:e utvisning just nu?</span><div class="seg">${['1:a','2:a','3:e'].map((l,i)=>`<button type="button" class="${S.team}" data-slot="${i}" aria-pressed="${S.slot===i}">${l}</button>`).join('')}</div></div>`;
   if(c==='len')return `<div class="inl pre"><span>Vilken typ av utvisning?</span><div class="seg">${[['22','2 + 2 min'],['210','2 + 10 min']].map(([v,l])=>`<button type="button" class="${S.team}" data-len="${v}" aria-pressed="${S.len===v}">${l}</button>`).join('')}</div></div>`;
   return ''}
-function nos(steps){let n=0;return steps.map(s=>(s.h||s.pre||s.kind==='auto')?null:++n)}
+/* or: alternativ till steget före – får samma nummer */
+function nos(steps){let n=0;return steps.map(s=>(s.h||s.pre||s.kind==='auto')?null:s.or?n:++n)}
 function pad(steps,focus,nob){
   const rings=[],N=nos(steps),fn=focus>=0?N[focus]:-1;
   steps.forEach((s,i)=>(s.k||[]).forEach(k=>{const r=rings.find(x=>x.k===k);if(r)r.n.push(N[i]);else rings.push({k,n:[N[i]]})}));
