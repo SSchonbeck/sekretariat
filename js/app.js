@@ -105,8 +105,10 @@ function setForm(f){FORM=f;try{localStorage.setItem('lfbc-form',f)}catch(e){}upd
 function updChip(){const c=document.getElementById('fchip');if(c)c.innerHTML=`<span class="sr">Matchform: </span>${FORM?F().label:'Välj matchform'}<span class="car" aria-hidden="true">▾</span>`}
 function formView(){
   app.innerHTML=`${FORM?'<a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a>':''}
-  <div class="sc-head"><div><h1 tabindex="-1">Vilken match ska spelas?</h1><p>Valet styr speltid, pauser och när tiden ska stoppas. Du kan byta när som helst via knappen i headern.</p></div></div>
-  <div class="forms">${Object.entries(FORMS).map(([k,f])=>`<button type="button" class="tile form" data-form="${k}" aria-pressed="${FORM===k}"><h2 class="fl">${f.label}</h2><span class="who">${f.who}</span><span class="fd">${f.desc}</span></button>`).join('')}</div>`;
+  ${FORM?'':/* Första besöket: fråga först vad man sköter, sedan matchform (valet av matchform går vidare till startsidan) */`<div class="sc-head first"><div><h1 tabindex="-1">Vad sköter du?</h1><p>Guiden visar bara det som gäller för dig.</p></div>
+   <div class="opt"><div class="seg" role="group" aria-label="Vad sköter du?"><button type="button" data-role="clock" aria-pressed="${S.role==='clock'}">Klockan</button><button type="button" data-role="ibis" aria-pressed="${S.role==='ibis'}">IBIS</button></div></div></div>`}
+  <div class="sc-head"><div>${FORM?'<h1 tabindex="-1">Vilken match ska spelas?</h1>':'<h2 class="q">Vilken match ska spelas?</h2>'}<p>Valet styr speltid, pauser och när tiden ska stoppas. Du kan byta när som helst via knappen i headern.</p></div></div>
+  <div class="forms">${Object.entries(FORMS).map(([k,f])=>`<button type="button" class="tile form" data-form="${k}" aria-pressed="${FORM===k}"><${FORM?'h2':'h3'} class="fl">${f.label}</${FORM?'h2':'h3'}><span class="who">${f.who}</span><span class="fd">${f.desc}</span></button>`).join('')}</div>`;
 }
 const FLOW=['fore','start','period','slut'];
 const PLAY=['mal','utvisning','langutv','powerplay','timeout','straff'];

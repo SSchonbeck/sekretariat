@@ -180,3 +180,5 @@ footer .tip b{color:var(--acc);font-weight:700}footer .tip .sub{display:block;ma
 @media(min-width:901px){#clockCard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:20px;align-items:start}
   #clockCard>h2{grid-column:1/-1}#clockCard>.steps{grid-column:1;grid-row:2}
   #clockCard>.pad{grid-column:2;grid-row:2;position:sticky;top:var(--hh,8px);margin-bottom:0}}
+/* Första besöket: frågan om Klockan/IBIS ovanför valet av matchform */
+.sc-head.first{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:30px}.sc-head h2.q{font-size:clamp(28px,5vw,38px)}
