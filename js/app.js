@@ -166,7 +166,7 @@ function teamSeg(label){return `<div class="opt"><span>${label||'Vilket lag?'}</
 function slotSeg(){return `<div class="opt"><span>Vilken utvisning i laget just nu?</span><div class="seg">${['1:a','2:a','3:e'].map((l,i)=>`<button type="button" class="${S.team}" data-slot="${i}" aria-pressed="${S.slot===i}">${l}</button>`).join('')}</div></div>`}
 
 function scenario(id){
-  const s=SC.find(x=>x.id===id);if(!s)return home();
+  const s=SC.find(x=>x.id===id);if(!s){CUR='';return home()}/* okänd adress: startsidan, med startsidans titel */
   const cs=s.clock(),is=s.ibis();
   const showC=S.role!=='ibis',showI=S.role!=='clock';
   app.innerHTML=`<a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a>
