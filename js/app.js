@@ -170,7 +170,7 @@ function home(){
   <div class="grid g4">${tiles(FLOW)}</div>
   <div class="intro"><div><h2>Blev det fel?</h2></div></div>
   <div class="grid">${tiles(FIX)}</div>
-  <footer>${installTip()}<p class="meta">Gäller Stramatel-panelen i ${HALL}. Regler enligt regelhandboken 2026. Senast kontrollerad: december 2026.</p></footer>`;
+  <footer>${installTip()}<p class="meta">Gäller Stramatel-panelen i ${HALL}. Regler enligt Regelhandboken 2026. Senast kontrollerad: December 2026.</p></footer>`;
 }
 
 function teamSeg(label){return `<div class="opt"><span>${label||'Vilket lag?'}</span><div class="seg"><button type="button" class="h" data-team="h" aria-pressed="${S.team==='h'}">Hemma</button><button type="button" class="a" data-team="a" aria-pressed="${S.team==='a'}">Borta</button></div></div>`}
