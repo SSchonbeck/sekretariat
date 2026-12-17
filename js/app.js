@@ -200,6 +200,21 @@ function signs(){const ibis=S.role==='ibis';return [
   ['stop','Stopp av tid / time out','stopp av tid','Stoppa tiden direkt.','Time out registreras med lag och tidpunkt. Ett vanligt tidsstopp registreras inte.'],
   ['fri','Frislag','frislag',F().eff==='all'?'Stoppa tiden direkt.':'Stoppa tiden direkt endast vid effektiv speltid (sista 3 min).','Registreras inte i protokollet.']
  ].map(([img,n,alt,c,i])=>`<div class="ref"><img src="${IMG[img]}" width="192" height="240" loading="lazy" decoding="async" alt="Domarens tecken för ${alt}"><span>${n}<small>${ibis?i:c}</small></span></div>`).join('')}
+/* Starta och stoppa tiden (från 18 i bottenfältet). Bara i Klockan-läget; texten följer vald matchform. */
+function tidView(){if(S.role==='ibis'){CUR='';return home()}
+  const roll=F().eff==='last3';
+  app.innerHTML=`<a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a>
+  <div class="sc-head"><div><h1 tabindex="-1">Starta och stoppa tiden</h1><p>Gäller vald matchform: <b>${F().label}</b>. <a href="#matchform">Byt matchform<span aria-hidden="true">&nbsp;›</span></a></p></div></div>
+  <div class="facts">
+   <div class="fact"><b><span class="k">18</span> Start / stopp</b>Samma knapp startar och stoppar tiden. Den gula urtavlan längst ner i mitten.</div>
+   ${roll?`<div class="fact"><b>Rullande tid</b>Stoppa tiden bara vid mål, utvisning, straff, time out eller när domaren visar tecken för stopp. Starta igen när spelet sätts igång.</div>
+   <div class="fact"><b>Sista 3 min</b>av period 3 = Effektiv tid! Stoppa tiden vid varje avblåsning, starta när spelet sätts igång på nytt.</div>`
+   :`<div class="fact"><b>Effektiv tid</b>Hela matchen: stoppa tiden vid varje avblåsning, starta när spelet sätts igång på nytt.</div>`}
+   <div class="fact"><b>Domaren styr tiden</b>Stoppa och starta bara på domarens signal – Aldrig för att spelare, ledare eller publik ropar.</div>
+  </div>
+  <h2 class="refh">Domarens tecken</h2><div class="refs tid">${signs()}</div>
+  <p style="margin-top:22px"><a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a></p>`;
+}
 function info(){const ibis=S.role==='ibis';
   app.innerHTML=`<a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a>
   <div class="sc-head"><div><h1 tabindex="-1">Bra att veta innan matchstart</h1><p>Gäller vald matchform: <b>${F().label}</b>. <a href="#matchform">Byt matchform<span aria-hidden="true">&nbsp;›</span></a></p></div><h2 class="refh">Domarens tecken</h2><div class="refs">${signs()}</div></div>
@@ -219,11 +234,11 @@ function info(){const ibis=S.role==='ibis';
 
 function nav(id){try{history.pushState(null,'',id?'#'+id:location.pathname+location.search)}catch(e){}route(id)}
 let CUR='';let booted=false;
-function route(force){const id=typeof force==='string'?force:location.hash.slice(1);CUR=id;S.focus=-1;S.team='h';S.slot=0;S.nr='';S.len='22';if(!id)home();else if(id==='info')info();else if(id==='matchform')formView();else scenario(id);window.scrollTo(0,0);
+function route(force){const id=typeof force==='string'?force:location.hash.slice(1);CUR=id;S.focus=-1;S.team='h';S.slot=0;S.nr='';S.len='22';if(!id)home();else if(id==='info')info();else if(id==='matchform')formView();else if(id==='tid')tidView();else scenario(id);window.scrollTo(0,0);
   setTitle();if(booted)app.querySelector('h1')?.focus({preventScroll:true});booted=true}
 const SITE='Sekretariatet – Lomma FBC';
 function setTitle(){const h=CUR&&app.querySelector('h1')?.textContent.trim();document.title=h?h+' – Sekretariatet':SITE}
-function rerender(){const id=CUR;const y=window.scrollY;id==='info'?info():id==='matchform'?formView():scenario(id);window.scrollTo(0,y);setTitle()}
+function rerender(){const id=CUR;const y=window.scrollY;id==='info'?info():id==='matchform'?formView():id==='tid'?tidView():scenario(id);window.scrollTo(0,y);setTitle()}
 function setRole(r){S.role=r;try{localStorage.setItem('lfbc-role',r)}catch(e){}document.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));document.querySelector('.dock .clk').hidden=r==='ibis';setHH()}
 
 document.addEventListener('click',e=>{

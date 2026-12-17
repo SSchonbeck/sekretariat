@@ -182,3 +182,7 @@ footer .tip b{color:var(--acc);font-weight:700}footer .tip .sub{display:block;ma
   #clockCard>.pad{grid-column:2;grid-row:2;position:sticky;top:var(--hh,8px);margin-bottom:0}}
 /* Första besöket: frågan om Klockan/IBIS ovanför valet av matchform */
 .sc-head.first{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:30px}.sc-head h2.q{font-size:clamp(28px,5vw,38px)}
+/* 18 i bottenfältet är en länk till Starta och stoppa tiden */
+.dock a.clk{color:var(--ink);text-decoration:none;min-height:44px;border-radius:999px;padding-right:6px}.dock a.clk .car{color:var(--mute);font-size:22px;line-height:1}
+.dock a.clk:hover .lg{text-decoration:underline;text-underline-offset:3px}
+.fact .k{font-size:22px;margin-right:4px;vertical-align:-2px}.refs.tid{margin-top:14px}
