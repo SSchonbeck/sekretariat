@@ -35,7 +35,7 @@ const SC=[
  {id:'start',ibisLead:'Starta perioden i IBIS när domaren blåser igång.',title:'Match-/\u200Bperiodstart',seq:['18'],lead:'Starta när domaren blåser igång.',
   clock:()=>[{t:'Tryck 18 vid domarens signal – Tiden startar',k:[18]}],
   ibis:()=>[{t:'Välj Starta period 1',sub:'Inför period 2 och 3: Starta period 2 / Starta period 3.',img:'ibis2'}]},
- {id:'mal',hint:'Registrera målet först efter tekning',note:'Blev det fel?',noteLink:['angra','Se Backa ett mål'],ibisLead:'Registrera målet när domarna har gett dig målskytt och assist.',title:'Mål',seq:['10 / 26'],big:1,team:1,ref:'goal',refText:'Domaren visar mål – Tiden stoppas.',lead:'Målet registreras först när spelet är igång igen efter tekningen.',
+ {id:'mal',hint:'Registrera målet först efter tekning',links:[['Blev det fel?','angra','Se Backa ett mål']],ibisLead:'Registrera målet när domarna har gett dig målskytt och assist.',title:'Mål',seq:['10 / 26'],big:1,team:1,ref:'goal',refText:'Domaren visar mål – Tiden stoppas.',lead:'Målet registreras först när spelet är igång igen efter tekningen.',
   clock:()=>[{pre:1},
              {t:'Tryck 18 vid domarens signal – Tiden startar',sub:'Vid tekningen.',k:[18]},
              {t:`Tryck ${S.team==='h'?10:26} – Mål för ${teamName(S.team)}`,sub:'Registrera först när spelet är igång igen.',k:[S.team==='h'?10:26]}],
@@ -43,7 +43,7 @@ const SC=[
             {t:'Mål: lag, tidpunkt, målskytt och assist',sub:'Nummer får du av domarna. Tidpunkten står på den stoppade klockan.'}]},
  {id:'utvisning',tileTitle:'Utvisning',hint:'2 min',ibisTitle:'Utvisning',ibisLead:'Registrera utvisningen när domarna har gett dig spelare och orsak.',title:'Utvisning (2 min)',seq:['Nr','13 / 23'],big:1,team:1,nr:1,ref:'pen',refText:'Domaren visar utvisning – Tiden stoppas.',lead:'Knappa in spelarens nummer och tryck lagets utvisningsknapp.',
   clock:()=>penSteps(false),
-  links:[{clock:1,t:'Utvisning på båda lagen samtidigt? Får båda lagen utvisning i samma avbrott kvittas de. Lagen spelar lika många och ett mål häver inte utvisningarna. Registrera dem som vanligt – båda spelarna sitter av sin tid.'},['Blev det mål i powerplay?','powerplay','Se Mål i powerplay'],['Blev det fel?','backautv','Se Backa en utvisning']],
+  links:[{clock:1,q:'Utvisning på båda lagen samtidigt?',t:'Får båda lagen utvisning i samma avbrott kvittas de. Lagen spelar lika många och ett mål häver inte utvisningarna. Registrera dem som vanligt – båda spelarna sitter av sin tid.'},['Blev det mål i powerplay?','powerplay','Se Mål i powerplay'],['Blev det fel?','backautv','Se Backa en utvisning']],
   ibis:()=>penIbis()},
  {id:'langutv',ibisLead:'Registrera utvisningen när domarna har gett dig spelare och orsak.',hint:'2\u00a0+\u00a02\u00a0min och 2\u00a0+\u00a010\u00a0min',title:'Längre utvisning',seq:['Nr','13 / 23'],team:1,nr:1,ref:'pen',refText:'Domaren visar utvisning – Tiden stoppas.',lead:'Gäller 2 + 2 min och 2 + 10 min. Matchklockan hanterar de första 2 minuterna – Resten håller du oftast koll på manuellt.',
   clock:()=>penSteps(true),
@@ -172,7 +172,7 @@ function scenario(id){
   <div class="cols${showC&&showI?'':' one'}">
    ${showC?`<section class="card" id="clockCard"><h2>Klockan <small>Tryck på ett steg nedan för att se knappen</small></h2>${pad(cs,S.focus)}${stepList(cs,S.focus,1)}</section>`:''}
    ${showI?`<section class="card"><h2>IBIS <small>Onlinerapportering</small></h2>${stepList(is,-1,0)}${s.ibisNote?`<div class="note imp">${WARN}<span>${esc(s.ibisNote)}</span></div>`:''}</section>`:''}
-  </div>${(s.links||[]).filter(x=>!(x.clock&&!showC)).map(x=>x.t?`<div class="note">${esc(x.t)}</div>`:`<div class="note">${esc(x[0])} <a href="#${x[1]}">${esc(x[2])}<span aria-hidden="true">&nbsp;›</span></a></div>`).join('')}${s.tip?`<div class="note">${esc(s.tip)}</div>`:''}${s.note&&!(s.clockNote&&!showC)?`<div class="note">${esc(s.note)}${s.noteLink?` <a href="#${s.noteLink[0]}">${esc(s.noteLink[1])}<span aria-hidden="true">&nbsp;›</span></a>`:''}</div>`:''}${s.extra?`<section class="card extra"><h2>${esc(s.extra.h)}</h2><ul>${s.extra.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`:''}
+  </div>${(s.links||[]).filter(x=>!(x.clock&&!showC)).map(x=>x.t?`<div class="note"><b>${esc(x.q)}</b> ${esc(x.t)}</div>`:`<div class="note"><b>${esc(x[0])}</b> <a href="#${x[1]}">${esc(x[2])}<span aria-hidden="true">&nbsp;›</span></a></div>`).join('')}${s.tip?`<div class="note">${esc(s.tip)}</div>`:''}${s.note&&!(s.clockNote&&!showC)?`<div class="note">${esc(s.note)}</div>`:''}${s.extra?`<section class="card extra"><h2>${esc(s.extra.h)}</h2><ul>${s.extra.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`:''}
   <p style="margin-top:22px"><a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a></p>`;
 }
 
