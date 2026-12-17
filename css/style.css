@@ -163,6 +163,7 @@ h1[tabindex]:focus{outline:none}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}.mode.wake[aria-pressed=true] .scr{fill:currentColor;fill-opacity:.35}
 /* Sidfot: hemskärmstips och datum */
 footer .tip{padding:14px 16px;border:2px dashed var(--accLine);border-radius:12px;margin-bottom:12px;background:var(--stepOn);color:var(--ink);font-size:16px;line-height:1.45}
+footer .meta{margin:0;font-size:13.5px;line-height:1.4}
 footer .tip b{color:var(--acc);font-weight:700}footer .tip .sub{display:block;margin-top:6px;color:var(--markInk)}
 
 /* Smal mobil: kortare text i dockan, på en rad, och mer luft mellan knapparna */

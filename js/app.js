@@ -1,6 +1,7 @@
 {
 const IMG={pad:"img/pad.webp",stop:"img/stop.jpg",pen:"img/pen.jpg",straff:"img/straff.jpg",fri:"img/fri.jpg",avv:"img/avv.jpg",goal:"img/goal.jpg",ibis1:"img/ibis1.jpg",ibis2:"img/ibis2.jpg",ibis3:"img/ibis3.jpg"};
 const IMGINFO={ibis1:[900,200,'Skärmbild från IBIS: knappen Liverapportera matchen, överst i menyn, är markerad'],ibis2:[900,157,'Skärmbild från IBIS: den gröna knappen Starta period 1 är markerad'],ibis3:[900,159,'Skärmbild från IBIS: den blå knappen Lägg till matchhändelse är markerad']};
+const HALL='[HALLNAMN]';/* Hallen där panelen sitter, visas längst ner på startsidan */
 const IBIS_URL="https://mittibis.innebandy.se/Account/Login?ReturnUrl=%2F";
 document.getElementById('ibisLink').href=IBIS_URL;
 
@@ -167,7 +168,7 @@ function home(){
   <div class="grid g4">${tiles(FLOW)}</div>
   <div class="intro"><div><h2>Blev det fel?</h2></div></div>
   <div class="grid">${tiles(FIX)}</div>
-  <footer>${installTip()}</footer>`;
+  <footer>${installTip()}<p class="meta">Gäller Stramatel-panelen i ${HALL}. Regler enligt regelhandboken 2026. Senast kontrollerad: december 2026.</p></footer>`;
 }
 
 function teamSeg(label){return `<div class="opt"><span>${label||'Vilket lag?'}</span><div class="seg"><button type="button" class="h" data-team="h" aria-pressed="${S.team==='h'}">Hemma</button><button type="button" class="a" data-team="a" aria-pressed="${S.team==='a'}">Borta</button></div></div>`}
