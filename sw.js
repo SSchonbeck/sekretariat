@@ -1,6 +1,6 @@
 /* Service worker: gör sidan användbar offline i hallen.
    Höj VERSION när filer ändras så att gamla cachen rensas. */
-const VERSION = 'v51';
+const VERSION = 'v52';
 const CACHE = 'sekretariat-' + VERSION;
 const FILES = [
   './',
