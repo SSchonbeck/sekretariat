@@ -61,10 +61,10 @@ const SC=[
   ibis:()=>[{t:'Välj Avsluta period',sub:'Nästa period startas under Match-/periodstart.'}]},
  {id:'powerplay',hint:'Häv utvisningen och registrera målet',ibisHint:'Registrera målet som vanligt',ibisLead:'Målet registreras som vanligt. Hävningen av utvisningen sköts på klockan.',title:'Mål i powerplay',seq:['16','+','2 × 13 / 23'],team:1,teamLabel:'Vilket lag har utvisningen?',lead:'Gör laget som spelar powerplay mål hävs utvisningen. Häv utvisningen och registrera därefter målet som vanligt.',
   clock:()=>{const key=PEN[S.team][S.slot];return[
+   {note:{q:'Så hävs utvisningar',items:['Sitter flera spelare utvisade i samma lag hävs bara den med kortast tid kvar.','Ingen utvisning hävs om målet görs på straff eller om lagen är lika många på plan.','Kvittade utvisningar (båda lagen fick utvisning i samma avbrott) hävs aldrig av ett mål.','Ett personligt 10-minutersstraff kan aldrig hävas.']}},
    {t:`Håll in 16 (C) och dubbelklicka samtidigt på ${key}`,sub:`Häver ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.`,k:[16,key],ctl:'slot'},
    {t:'Registrera målet som vanligt',sub:'Se Mål: Registrera målet när spelet är igång igen.'},
    {t:'Hade spelaren 2 + 2 min? Knappa in de resterande 2 min som en ny utvisning',sub:'Se Utvisning (2 min). Ett personligt 10-minutersstraff håller du koll på manuellt.',kind:'alt'}]},
-  clockNote:1,note:{q:'Så hävs utvisningar',items:['Sitter flera spelare utvisade i samma lag hävs bara den med kortast tid kvar.','Ingen utvisning hävs om målet görs på straff eller om lagen är lika många på plan.','Kvittade utvisningar (båda lagen fick utvisning i samma avbrott) hävs aldrig av ett mål.','Ett personligt 10-minutersstraff kan aldrig hävas.']},
   ibis:()=>[{t:'Registrera målet som vanligt',sub:'Lägg till matchhändelse → mål.'}]},
  {id:'angra',ibisLead:'Om ett mål blev fel i IBIS.',title:'Backa ett mål',seq:['16','+','10 / 26'],team:1,lead:'Om målet blev fel på tavlan.',
   clock:()=>[{t:`Håll in 16 (C) och tryck samtidigt på ${S.team==='h'?10:26}`,sub:`Tar bort ett mål för ${teamName(S.team)}.`,k:[16,S.team==='h'?10:26]}],
@@ -135,7 +135,9 @@ function inlCtl(c){
   return ''}
 /* Alternativ-steg får inget eget nummer, bara etiketten */
 const isOpt=s=>s.tag==='Alternativ';
-function nos(steps){let n=0;return steps.map(s=>(s.h||s.pre||s.kind==='auto'||isOpt(s))?null:++n)}
+function nos(steps){let n=0;return steps.map(s=>(s.h||s.pre||s.note||s.kind==='auto'||isOpt(s))?null:++n)}
+/* Notis bland stegen: punktlista med fet fråga, eller viktig notis (imp) med ikon */
+const noteHtml=n=>n.items?`<b>${esc(n.q)}</b><ul>${n.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:`${WARN}<span>${esc(n.t)}</span>`;
 function pad(steps,focus,nob){
   const rings=[],N=nos(steps);
   steps.forEach((s,i)=>(s.k||[]).forEach(k=>{const r=rings.find(x=>x.k===k);if(r)r.i.push(i);else rings.push({k,i:[i]})}));
@@ -146,7 +148,7 @@ function pad(steps,focus,nob){
 }
 function stepList(steps,focus,clickable){
   const N=nos(steps);
-  return `<ol class="steps">${steps.map((s,i)=>{if(s.h)return `<li class="grp"><h3>${esc(s.h)}</h3></li>`;if(s.pre)return `<li class="pre">${WARN}<span><b>Tiden ska redan vara stoppad</b> – Annars tryck 18.</span></li>`;const c=clickable&&s.k&&s.k.length;return `<li>${clickable&&s.ctl?inlCtl(s.ctl):''}<div class="row ${s.kind||''}${isOpt(s)?' opt':''}${i===focus?' on':''}" ${c?`data-i="${i}" role="button" tabindex="0" aria-pressed="${i===focus}"`:''}><span class="n"${N[i]==null&&s.kind!=='auto'?' aria-hidden="true"':''}>${s.kind==='auto'?'–':N[i]??''}</span><div class="tx">${s.kind==='alt'||s.tag?`<span class="tag${s.kind==='alt'?'':' warn'}">${esc(s.tag||'Vid behov')}</span><br>`:''}${esc(s.t)}${s.sub?`<small>${esc(s.sub)}</small>`:''}${s.img?`<img src="${IMG[s.img]}" width="${IMGINFO[s.img][0]}" height="${IMGINFO[s.img][1]}" loading="lazy" decoding="async" alt="${IMGINFO[s.img][2]}">`:''}</div>${c?`<span class="go" aria-hidden="true">${i===focus?'Visas':'Visa ›'}</span>`:''}</div></li>`}).join('')}</ol>`;
+  return `<ol class="steps">${steps.map((s,i)=>{if(s.h)return `<li class="grp"><h3>${esc(s.h)}</h3></li>`;if(s.note)return `<li class="nli"><div class="note${s.note.imp?' imp':''}">${noteHtml(s.note)}</div></li>`;if(s.pre)return `<li class="pre">${WARN}<span><b>Tiden ska redan vara stoppad</b> – Annars tryck 18.</span></li>`;const c=clickable&&s.k&&s.k.length;return `<li>${clickable&&s.ctl?inlCtl(s.ctl):''}<div class="row ${s.kind||''}${isOpt(s)?' opt':''}${i===focus?' on':''}" ${c?`data-i="${i}" role="button" tabindex="0" aria-pressed="${i===focus}"`:''}><span class="n"${N[i]==null&&s.kind!=='auto'?' aria-hidden="true"':''}>${s.kind==='auto'?'–':N[i]??''}</span><div class="tx">${s.kind==='alt'||s.tag?`<span class="tag${s.kind==='alt'?'':' warn'}">${esc(s.tag||'Vid behov')}</span><br>`:''}${esc(s.t)}${s.sub?`<small>${esc(s.sub)}</small>`:''}${s.img?`<img src="${IMG[s.img]}" width="${IMGINFO[s.img][0]}" height="${IMGINFO[s.img][1]}" loading="lazy" decoding="async" alt="${IMGINFO[s.img][2]}">`:''}</div>${c?`<span class="go" aria-hidden="true">${i===focus?'Visas':'Visa ›'}</span>`:''}</div></li>`}).join('')}</ol>`;
 }
 
 function tiles(ids,seq){return ids.filter(id=>!(S.role==='ibis'&&['justera','langutv'].includes(id))).map(id=>SC.find(s=>s.id===id)).map(s=>`<a class="tile${s.big?' big':''}" href="#${s.id}" data-go="${s.id}"><h3>${S.role==='ibis'&&s.ibisTitle||s.tileTitle||s.title}</h3>${seq&&(S.role==='ibis'?s.ibisHint:s.hint)?`<div class="seq hint">${S.role==='ibis'?s.ibisHint:s.hint}</div>`:''}</a>`).join('')}
