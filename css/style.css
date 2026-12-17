@@ -170,11 +170,3 @@ footer .tip b{color:var(--acc);font-weight:700}footer .tip .sub{display:block;ma
 .hd .fchip{margin-top:0;min-height:52px;padding-inline:16px;font-size:15px}.fchip .car{margin-left:.4em}
 @media(max-width:600px){.hd{flex-wrap:wrap;row-gap:10px}.hd .t{align-items:flex-start;text-align:left}
   .hd .ctl{width:100%;margin-left:0;justify-content:space-between}.hd .role>span{display:block}.hd .role:first-child{align-items:flex-start}.hd .role:first-child>span{padding:0 0 0 6px}.hd .fchip{margin-top:0;font-size:13.5px;padding-inline:14px}}
-/* Hemskärmsappen (iOS): sidan ritas under statusfältet och iOS suddar ut det som hamnar där.
-   En solid yta i sidans bakgrundsfärg, exakt lika hög som statusfältet, gör att oskärpan inte syns.
-   html.pwa sätts av skriptet i <head> bara i app-läget, så Safari påverkas inte. */
-html.pwa{--sat:env(safe-area-inset-top);scroll-padding-top:calc(80px + var(--sat))}
-html.pwa body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--sat);background:var(--bg);z-index:30;pointer-events:none}
-html.pwa header{padding-top:var(--sat)}
-html.pwa .wrap{padding-left:max(4vw,14px,env(safe-area-inset-left));padding-right:max(4vw,14px,env(safe-area-inset-right))}
-@media(max-width:600px){html.pwa .pad{top:calc(8px + var(--sat))}}
