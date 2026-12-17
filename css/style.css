@@ -186,3 +186,16 @@ footer .tip b{color:var(--acc);font-weight:700}footer .tip .sub{display:block;ma
 .dock a.clk{color:var(--ink);text-decoration:none;min-height:44px;border-radius:999px;padding-right:6px}.dock a.clk .car{color:var(--mute);font-size:22px;line-height:1}
 .dock a.clk:hover .lg{text-decoration:underline;text-underline-offset:3px}
 .fact .k{font-size:22px;margin-right:4px;vertical-align:-2px}.refs.tid{margin-top:14px}
+/* Bred skärm: ca 12 % tätare – mindre vertikala avstånd och lägre kort. Mobil oförändrad. */
+@media(min-width:901px){
+  .hd{padding-block:12px}main.wrap{padding-top:19px}
+  .intro{margin-top:30px;margin-bottom:14px}.grid.sp,.grid.g4{margin-bottom:26px}
+  .tile{min-height:112px;padding:16px}.tile:not(:has(.seq)){min-height:74px}
+  .know{padding:17px 20px;margin-bottom:22px}
+  .sc-head{margin:14px 0 16px}.opts{margin-bottom:16px}
+  .card{padding:16px}.card>h2{margin-bottom:12px}
+  ol.steps{gap:7px}.steps .row{padding:10px 12px}.steps li.grp{padding-top:10px}
+  .note{margin-top:12px;padding:10px 14px}
+  .facts{gap:11px;margin-bottom:14px}.fact{padding:14px 16px}
+  .refs{gap:9px}.extra{margin-top:14px}footer{margin-top:30px}
+}
