@@ -60,10 +60,10 @@ const SC=[
              {t:'Ska nästa period börja före pausen är slut? Tryck 18',sub:'Stoppar pausklockan.',k:[18],kind:'alt'},
              {t:'…och sedan 28 – Redo för ny period',sub:'Starta sedan perioden – Se Match-/periodstart.',k:[28],kind:'alt'}],
   ibis:()=>[{t:'Välj Avsluta period',sub:'Nästa period startas under Match-/periodstart.'}]},
- {id:'powerplay',hint:'Häv utvisningen och registrera målet',ibisHint:'Registrera målet som vanligt',ibisLead:'Målet registreras som vanligt. Hävningen av utvisningen sköts på klockan.',title:'Mål i powerplay',seq:['16','+','2 × 13 / 23'],team:1,teamLabel:'Vilket lag har utvisningen?',lead:'Gör laget som spelar powerplay mål hävs normalt den utvisning som har kortast tid kvar. Häv den och registrera därefter målet som vanligt.',
+ {id:'powerplay',hint:'Häv utvisningen och registrera målet',ibisHint:'Registrera målet som vanligt',ibisLead:'Målet registreras som vanligt. Hävningen av utvisningen sköts på klockan.',title:'Mål i powerplay',seq:['16','+','2 × 13 / 23'],team:1,slot:1,teamLabel:'Vilket lag har utvisningen?',lead:'Gör laget som spelar powerplay mål hävs normalt den utvisning som har kortast tid kvar. Häv den och registrera därefter målet som vanligt.',
   clock:()=>{const key=PEN[S.team][S.slot];return[
    {note:{v:'warn',q:'När hävs en utvisning?',items:['Sitter flera spelare utvisade i samma lag hävs bara den med kortast tid kvar.','Ingen utvisning hävs om målet görs på straff eller om lagen är lika många på plan.','Kvittade utvisningar (båda lagen fick utvisning i samma avbrott) hävs aldrig av ett mål.','Ett personligt 10-minutersstraff kan aldrig hävas.']}},
-   {t:`Håll in 16 (C) och tryck samtidigt snabbt två gånger på ${key}`,sub:`Häver ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.`,k:[16,key],ctl:'slot'},
+   {t:`Håll in 16 (C) och tryck samtidigt snabbt två gånger på ${key}`,sub:`Häver ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.`,k:[16,key]},
    {t:'Registrera målet som vanligt',sub:'Se Mål: Registrera målet när spelet är igång igen.'},
    {t:'Hade spelaren 2 + 2 min? Knappa in de resterande 2 min som en ny utvisning',sub:'Se Utvisning (2 min). Ett personligt 10-minutersstraff håller du koll på manuellt.',kind:'alt'}]},
   ibis:()=>[{t:'Registrera målet som vanligt',sub:'Lägg till matchhändelse → mål.'}]},
@@ -175,7 +175,7 @@ function home(){
   <div class="grid g4">${tiles(FLOW)}</div>
   <div class="intro"><div><h2>Blev det fel?</h2></div></div>
   <div class="grid">${tiles(FIX)}</div>
-  <footer>${installTip()}<p class="meta">Gäller Stramatel-panelen i ${HALL}. Regler enligt Regelhandboken 2026. Senast kontrollerad: December 2026.</p></footer>`;
+  <footer>${installTip()}<p class="meta">Gäller Stramatel-panelen i ${HALL}. Regler enligt Regelhandboken 2026. Senast kontrollerad: december 2026.</p></footer>`;
 }
 
 function teamSeg(label){return `<div class="opt"><span>${label||'Vilket lag?'}</span><div class="seg"><button type="button" class="h" data-team="h" aria-pressed="${S.team==='h'}">Hemma</button><button type="button" class="a" data-team="a" aria-pressed="${S.team==='a'}">Borta</button></div></div>`}
