@@ -89,8 +89,8 @@ const SC=[
  {id:'slut',ibisLead:'Kontrollera alla händelser och godkänn matchprotokollet.',title:'Matchslut',seq:['16','+','15'],lead:'Återställ klockan inför nästa match.',
   clock:()=>[{t:'Håll in 16 (C) och tryck samtidigt på 15 (RESET)',sub:'Klockan återställs till samma program inför nästa match.',k:[16,15]}],
   ibis:()=>[{t:'Välj Avsluta match'},{t:'Dubbelkolla att alla händelser stämmer',sub:'Mål, assist, utvisningar, straff och time out. Blev något fel? Tryck på de tre prickarna vid händelsen → Redigera.'},
-            {t:'Välj Godkänn matchprotokoll',sub:'Längst ner på sidan. Därefter godkänner domarna i sin egen app.'}],
-  ibisNote:'När matchprotokollet är godkänt går det inte längre att rätta något!'},
+            {note:{imp:1,t:'När matchprotokollet är godkänt går det inte längre att rätta något!'}},
+            {t:'Välj Godkänn matchprotokoll',sub:'Längst ner på sidan. Därefter godkänner domarna i sin egen app.'}]},
 ];
 
 const FORMS={r15:{label:'3 × 15 min (rullande tid)',min:15,pause:5,eff:'last3',prog:'Junior (röd nivå) 3 × 15 min',who:'Röd nivå, B–E-klasser',desc:'Rullande tid. Effektiv tid de sista 3 minuterna av period 3. 5 min paus.'},
@@ -182,7 +182,7 @@ function scenario(id){
   ${showC&&(s.team||s.slot||s.nr||s.len)?`<div class="opts${s.slot?'':' tight'}">${s.team?teamSeg(s.teamLabel):''}${s.nr?`<div class="opt"><label for="nr">Spelarens nummer</label><input id="nr" class="num ${S.team}" inputmode="numeric" maxlength="2" value="${esc(S.nr)}" placeholder="–" autocomplete="off"></div>`:''}${s.slot?slotSeg():''}${s.len?lenSeg():''}</div>`:''}
   <div class="cols${showC&&showI?'':' one'}">
    ${showC?`<section class="card" id="clockCard"><h2>Klockan <small>Tryck på ett steg nedan för att se knappen</small></h2>${pad(cs,S.focus)}${stepList(cs,S.focus,1)}</section>`:''}
-   ${showI?`<section class="card"><h2>IBIS <small>Onlinerapportering</small></h2>${stepList(is,-1,0)}${s.ibisNote?`<div class="note imp">${WARN}<span>${esc(s.ibisNote)}</span></div>`:''}</section>`:''}
+   ${showI?`<section class="card"><h2>IBIS <small>Onlinerapportering</small></h2>${stepList(is,-1,0)}</section>`:''}
   </div>${(s.links||[]).filter(x=>!(x.clock&&!showC)).map(x=>x.t?`<div class="note"><b>${esc(x.q)}</b> ${esc(x.t)}</div>`:`<div class="note"><b>${esc(x[0])}</b> <a href="#${x[1]}">${esc(x[2])}<span aria-hidden="true">&nbsp;›</span></a></div>`).join('')}${s.tip?`<div class="note">${esc(s.tip)}</div>`:''}${s.note&&!(s.clockNote&&!showC)?`<div class="note">${s.note.items?`<b>${esc(s.note.q)}</b><ul>${s.note.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:esc(s.note)}</div>`:''}${s.extra?`<section class="card extra"><h2>${esc(s.extra.h)}</h2><ul>${s.extra.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`:''}
   <p style="margin-top:22px"><a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a></p>`;
 }
