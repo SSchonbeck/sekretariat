@@ -216,3 +216,6 @@ footer .meta{margin:0;font-size:13.5px;line-height:1.4}
 .note .sub{display:block;margin-top:4px}
 .note.crit .nb>b{font-weight:700}
 footer .note.tip{margin:0 0 12px;line-height:1.45}
+/* Knappnummer i stegrubriker som små tangenter – ljus yta och tunn kant i båda lägena */
+.steps .tx kbd{display:inline-block;min-width:1.75em;padding:0 .38em;margin:0 .06em;border-radius:6px;font:600 .9em/1.5 Barlow,sans-serif;font-variant-numeric:tabular-nums;text-align:center;vertical-align:.04em;background:#F1F4ED;color:#19271D;border:1px solid #93A497;box-shadow:0 1px 0 #93A497}
+html.light .steps .tx kbd{background:#FFFFFF;color:#202B23;border-color:#B9C4B5;box-shadow:0 1px 0 #B9C4B5}
