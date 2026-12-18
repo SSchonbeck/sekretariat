@@ -106,7 +106,7 @@ const F=()=>FORMS[FORM||'r15'];
 function setForm(f){FORM=f;try{localStorage.setItem('lfbc-form',f)}catch(e){}updChip()}
 function updChip(){const c=document.getElementById('fchip');if(c)c.innerHTML=`<span class="sr">Matchform: </span>${FORM?F().label:'Välj matchform'}<span class="car" aria-hidden="true">▾</span>`}
 function formView(){
-  app.innerHTML=`${FORM?'<a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a>':''}
+  app.innerHTML=`${FORM?backLink():''}
   ${FORM?'':/* Första besöket: fråga först vad man sköter, sedan matchform (valet av matchform går vidare till startsidan) */`<div class="sc-head first"><div><h1 tabindex="-1">Vad sköter du?</h1><p>Guiden visar bara det som gäller för dig.</p></div>
    <div class="opt"><div class="seg" role="group" aria-label="Vad sköter du?"><button type="button" data-role="clock" aria-pressed="${S.role==='clock'}">Klockan</button><button type="button" data-role="ibis" aria-pressed="${S.role==='ibis'}">IBIS</button></div></div></div>`}
   <div class="sc-head"><div>${FORM?'<h1 tabindex="-1">Vilken match ska spelas?</h1>':'<h2 class="q">Vilken match ska spelas?</h2>'}<p>Valet styr speltid, pauser och när tiden ska stoppas. Du kan byta när som helst via knappen i headern.</p></div></div>
@@ -192,14 +192,14 @@ function scenario(id){
   const s=SC.find(x=>x.id===id);if(!s){CUR='';return home()}/* okänd adress: startsidan, med startsidans titel */
   const cs=s.clock(),is=s.ibis();
   const showC=S.role!=='ibis',showI=S.role!=='clock';
-  app.innerHTML=`<a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a>
+  app.innerHTML=`${backLink()}
   <div class="sc-head"><div style="flex:1 1 300px"><h1 tabindex="-1">${S.role==='ibis'&&s.ibisTitle||s.title}</h1><p>${esc(S.role==='ibis'&&s.ibisLead||s.lead)}</p></div></div>
   ${showC&&(s.team||s.slot||s.nr||s.len)?`<div class="opts${s.slot?'':' tight'}">${s.team?teamSeg(s.teamLabel):''}${s.nr?`<div class="opt"><label for="nr">Spelarens nummer</label><input id="nr" class="num ${S.team}" inputmode="numeric" maxlength="2" value="${esc(S.nr)}" placeholder="–" autocomplete="off"></div>`:''}${s.slot?slotSeg():''}${s.len?lenSeg():''}</div>`:''}
   <div class="cols${showC&&showI?'':' one'}">
    ${showC?`<section class="card" id="clockCard"><h2>Klockan <small>Tryck på ett steg nedan för att se knappen</small></h2>${pad(cs,S.focus)}${stepList(cs,S.focus,1)}</section>`:''}
    ${showI?`<section class="card"><h2>IBIS <small>Onlinerapportering</small></h2>${stepList(is,-1,0)}</section>`:''}
-  </div>${(s.links||[]).filter(x=>!(x.clock&&!showC)).map(x=>x.t?noteBox('info',`<b>${esc(x.q)}</b> ${esc(x.t)}`):noteBox('info',`<b>${esc(x[0])}</b> <a href="#${x[1]}">${esc(x[2])}<span aria-hidden="true">&nbsp;›</span></a>`)).join('')}${s.tip?noteBox('info',esc(s.tip)):''}${s.note&&!(s.clockNote&&!showC)?noteBox('info',s.note.items?`<b>${esc(s.note.q)}</b><ul>${s.note.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:esc(s.note)):''}${s.extra?`<section class="card extra"><h2>${esc(s.extra.h)}</h2><ul>${s.extra.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`:''}
-  <p style="margin-top:22px"><a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a></p>`;
+  </div>${(s.links||[]).filter(x=>!(x.clock&&!showC)).map(x=>x.t?noteBox('info',`<b>${esc(x.q)}</b> ${esc(x.t)}`):noteBox('info',`<b>${esc(x[0])}</b> <a href="#${x[1]}" data-go="${x[1]}">${esc(x[2])}<span aria-hidden="true">&nbsp;›</span></a>`)).join('')}${s.tip?noteBox('info',esc(s.tip)):''}${s.note&&!(s.clockNote&&!showC)?noteBox('info',s.note.items?`<b>${esc(s.note.q)}</b><ul>${s.note.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:esc(s.note)):''}${s.extra?`<section class="card extra"><h2>${esc(s.extra.h)}</h2><ul>${s.extra.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`:''}
+  <p style="margin-top:22px">${backLink()}</p>`;
 }
 
 /* Domarens tecken: [bild, namn, alt-text, vad det betyder för klockan, vad det betyder för protokollet i IBIS] */
@@ -214,8 +214,8 @@ function signs(){const ibis=S.role==='ibis';return [
 /* Starta och stoppa tiden (från 18 i bottenfältet). Bara i Klockan-läget; texten följer vald matchform. */
 function tidView(){if(S.role==='ibis'){CUR='';return home()}
   const roll=F().eff==='last3';
-  app.innerHTML=`<a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a>
-  <div class="sc-head"><div><h1 tabindex="-1">Starta och stoppa tiden</h1><p>Gäller vald matchform: <b>${F().label}</b>. <a href="#matchform">Byt matchform<span aria-hidden="true">&nbsp;›</span></a></p></div></div>
+  app.innerHTML=`${backLink()}
+  <div class="sc-head"><div><h1 tabindex="-1">Starta och stoppa tiden</h1><p>Gäller vald matchform: <b>${F().label}</b>. <a href="#matchform" data-go="matchform">Byt matchform<span aria-hidden="true">&nbsp;›</span></a></p></div></div>
   <div class="facts">
    <div class="fact"><b><span class="k">18</span> Start / stopp</b>Samma knapp startar och stoppar tiden. Den gula urtavlan längst ner i mitten.</div>
    ${roll?`<div class="fact"><b>Rullande tid</b>Stoppa tiden bara vid mål, utvisning, straff, time out eller när domaren visar tecken för stopp. Starta igen när spelet sätts igång.</div>
@@ -224,11 +224,11 @@ function tidView(){if(S.role==='ibis'){CUR='';return home()}
    <div class="fact"><b>Domaren styr tiden</b>Stoppa och starta bara på domarens signal – Aldrig för att spelare, ledare eller publik ropar.</div>
   </div>
   <h2 class="refh">Domarens tecken</h2><div class="refs tid">${signs()}</div>
-  <p style="margin-top:22px"><a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a></p>`;
+  <p style="margin-top:22px">${backLink()}</p>`;
 }
 function info(){const ibis=S.role==='ibis';
-  app.innerHTML=`<a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a>
-  <div class="sc-head"><div><h1 tabindex="-1">Bra att veta innan matchstart</h1><p>Gäller vald matchform: <b>${F().label}</b>. <a href="#matchform">Byt matchform<span aria-hidden="true">&nbsp;›</span></a></p></div><h2 class="refh">Domarens tecken</h2><div class="refs">${signs()}</div></div>
+  app.innerHTML=`${backLink()}
+  <div class="sc-head"><div><h1 tabindex="-1">Bra att veta innan matchstart</h1><p>Gäller vald matchform: <b>${F().label}</b>. <a href="#matchform" data-go="matchform">Byt matchform<span aria-hidden="true">&nbsp;›</span></a></p></div><h2 class="refh">Domarens tecken</h2><div class="refs">${signs()}</div></div>
   <div class="facts">
    <div class="fact"><b>3 × ${F().min} min</b>${ibis?`Speltid, med ${F().pause} min paus mellan perioderna.`:`Speltid. ${F().pause} min paus startar automatiskt efter varje period.`}</div>
    ${ibis?'':F().eff==='all'?`<div class="fact"><b>Effektiv tid</b>Stoppa tiden vid varje avblåsning/spelavbrott, starta när spelet sätts igång på nytt.</div>`:`<div class="fact"><b>Tiden stoppas</b>bara vid mål, utvisning, time out, straff eller när domaren visar tecken för stopp.</div>
@@ -243,9 +243,19 @@ function info(){const ibis=S.role==='ibis';
     const p=app.querySelector('.pad');p.outerHTML=pad([{k:[0,1,2,3,4,5,6,7,8,9]}],0,1)}
 }
 
-function nav(id){try{history.pushState(null,'',id?'#'+id:location.pathname+location.search)}catch(e){}route(id)}
+/* Kom man till en sida från en annan (t.ex. Starta och stoppa tiden från Utvisning) sparas ursprunget i historiken,
+   och valen (lag, nummer …) sparas på ursprungssidan, så Tillbaka-knappen och webbläsarens bakåt återställer dem */
+const isPage=id=>id==='tid'||id==='info'||SC.some(x=>x.id===id);
+function pageTitle(id){const s=SC.find(x=>x.id===id);return id==='tid'?'Starta och stoppa tiden':id==='info'?'Bra att veta innan matchstart':(S.role==='ibis'&&s.ibisTitle||s.title).replace(/\u200B/g,'')}
+let FROM=null;
+function backLink(){return FROM?`<a class="back" href="#${FROM}" data-back><span aria-hidden="true">←</span> Tillbaka till ${esc(pageTitle(FROM))}</a>`:'<a class="back" href="./" data-go=""><span aria-hidden="true">←</span> Alla situationer</a>'}
+function nav(id){const from=id&&id!==CUR&&isPage(CUR)?CUR:null;
+  try{if(from)history.replaceState({...(history.state||{}),sel:{team:S.team,slot:S.slot,nr:S.nr,len:S.len}},'');
+    history.pushState(id===CUR?history.state:from?{from}:null,'',id?'#'+id:location.pathname+location.search)}catch(e){}route(id)}
 let CUR='';let booted=false;
-function route(force){const id=typeof force==='string'?force:location.hash.slice(1);CUR=id;S.focus=-1;S.team='h';S.slot=0;S.nr='';S.len='22';if(!id)home();else if(id==='info')info();else if(id==='matchform')formView();else if(id==='tid')tidView();else scenario(id);window.scrollTo(0,0);
+function route(force){const id=typeof force==='string'?force:location.hash.slice(1);CUR=id;
+  let st=null;try{st=history.state}catch(e){}const sel=st&&st.sel||{};FROM=st&&st.from!==id&&isPage(st.from)?st.from:null;
+  S.focus=-1;S.team=sel.team==='a'?'a':'h';S.slot=[0,1,2].includes(sel.slot)?sel.slot:0;S.nr=/^\d{0,2}$/.test(sel.nr||'')?sel.nr||'':'';S.len=sel.len==='210'?'210':'22';if(!id)home();else if(id==='info')info();else if(id==='matchform')formView();else if(id==='tid')tidView();else scenario(id);window.scrollTo(0,0);
   setTitle();if(booted)app.querySelector('h1')?.focus({preventScroll:true});booted=true}
 const SITE='Sekretariatet – Lomma FBC';
 function setTitle(){const h=CUR&&app.querySelector('h1')?.textContent.trim();document.title=h?h+' – Sekretariatet':SITE}
@@ -257,6 +267,7 @@ document.addEventListener('click',e=>{
   const fm=e.target.closest('[data-form]');if(fm){setForm(fm.dataset.form);nav('');return}
   /* Matchformsknappen fungerar som en rullista: ett andra klick när valet redan är öppet stänger det (till startsidan) */
   if(e.target.closest('#fchip')&&CUR==='matchform'&&FORM){nav('');return}
+  const bk=e.target.closest('[data-back]');if(bk){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();history.back();return}
   const g=e.target.closest('[data-go]');if(g){if(g.tagName==='A'&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;/* låt webbläsaren öppna länken i ny flik */e.preventDefault();nav(g.dataset.go);return}
   const r=e.target.closest('[data-role]');if(r){setRole(r.dataset.role);if(!CUR)home();else rerender();return}
   const t=e.target.closest('[data-team]');if(t){S.team=t.dataset.team;rerender();return}
