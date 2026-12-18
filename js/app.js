@@ -82,7 +82,7 @@ const SC=[
  {id:'straff',hint:'Tiden är stoppad under straffen',ibisHint:'Straffmål eller straffmiss',ibisLead:'Registrera straffen som straffmål eller straffmiss.',title:'Straff',note:'Ett mål på straff häver ingen utvisning.',clockNote:1,seq:['18'],ref:'straff',refText:'Domaren visar straff – Tiden stoppas.',lead:'Tiden ska vara stoppad under hela straffen och startas först när straffen är slagen och spelet sätts igång igen.',
   clock:()=>[{pre:1},
              {t:'Tryck {18} vid domarens signal – Tiden startar',sub:'Blev det mål: vid tekningen. Blev det miss: när spelet sätts igång igen.',k:[18]},
-             {t:'Blev det mål? Registrera målet som vanligt'}],
+             {t:'Blev det mål? Registrera målet som vanligt',sub:'Se Mål: Registrera målet när spelet är igång igen.'}],
   ibis:()=>[{t:'Välj Lägg till matchhändelse',img:'ibis3'},{t:'Välj Straffmål eller Straffmiss',sub:'Fyll i tidpunkt och spelare.'}]},
  {id:'backautv',ibisLead:'Om en utvisning blev fel i IBIS.',title:'Backa en utvisning',seq:['16','+','2 × 13 / 23'],team:1,lead:'Om utvisningen blev fel – Fel spelare, fel lag eller fel knapp. Görs på samma sätt som när en utvisning hävs efter mål.',
   clock:()=>{const key=PEN[S.team][S.slot];return[
