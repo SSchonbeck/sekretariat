@@ -132,8 +132,9 @@ function penSteps(long){const key=PEN[S.team][S.slot];const digs=S.nr?[...S.nr].
     {t:'Tryck {18} vid domarens signal – Tiden startar',k:[18]}];
   if(long)st.push(S.len==='22'?{t:`Anteckna ${S.nr?'nr '+S.nr:'spelarens nummer'} och tiden`,
       sub:'De resterande 2 minuterna börjar när de första är slut. Eftersom tiden då går kan de inte knappas in exakt – Håll koll på dem manuellt. Gör motståndarlaget mål innan dess stoppas tiden – Knappa då in de resterande 2 minuterna som en ny utvisning.'}
-    :{note:{v:'warn',q:'Resterande 10 min håller du koll på manuellt',
-      t:'Matchklockan hanterar bara de första två minuterna. De 10 personliga minuterna börjar räknas först när de första 2 minuterna är slut, eller om motståndarlaget gör mål innan 2 minuter har gått. De 10 personliga minuterna påverkar inte antal spelare på plan och kan aldrig hävas. När de 10 minuterna är slut får spelaren inte gå in på planen förrän domaren säger till, eftersom laget redan har max antal utespelare på plan.'}});
+    :{note:{v:'warn',parts:[['När börjar de 10 minuterna?','När de första 2 minuterna är slut, eller direkt om motståndarlaget gör mål.'],
+      ['Under utvisningen','Påverkar inte antal spelare på plan och kan aldrig hävas. Håll koll på tiden manuellt.'],
+      ['När får spelaren gå in?','Först när domaren säger till.']]}});
   return st}
 function ibisFix(){return[{t:'Tryck på de tre prickarna längst till höger på händelsen',sub:'Går så länge matchprotokollet inte är godkänt.'},
   {t:'Välj Redigera och ändra det som blivit fel'},
@@ -151,8 +152,8 @@ const SEE=()=>SC.map(x=>[x.id,esc(x.title.replace(/\u200B/g,''))]).sort((a,b)=>b
 const seeLinks=h=>h.replace(new RegExp('Se ('+SEE().map(([,t])=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','g'),(m,t)=>{const id=SEE().find(x=>x[1]===t)[0];return `<a class="see" href="#${id}" data-go="${id}">${m}</a>`});
 /* Knappnummer i en stegrubrik skrivs {18} och visas som en liten tangent */
 const keys=h=>h.replace(/\{(\d+)\}/g,'<kbd>$1</kbd>');
-/* Notis bland stegen: punktlista med fet fråga, eller viktig notis (imp) med ikon */
-const noteHtml=n=>`${n.q?`<b>${esc(n.q)}</b>`:''}${n.items?`<ul>${n.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${n.t?`<span class="sub">${esc(n.t)}</span>`:''}`;
+/* Notis bland stegen: punktlista med fet fråga, korta delar med fet rubrik (parts), eller viktig notis (imp) med ikon */
+const noteHtml=n=>`${n.q?`<b>${esc(n.q)}</b>`:''}${n.items?`<ul>${n.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${n.t?`<span class="sub">${esc(n.t)}</span>`:''}${n.parts?n.parts.map(([h,t])=>`<p class="part"><b>${esc(h)}</b><span class="sub">${esc(t)}</span></p>`).join(''):''}`;
 function pad(steps,focus,nob){
   const rings=[],N=nos(steps);
   steps.forEach((s,i)=>(s.k||[]).forEach(k=>{const r=rings.find(x=>x.k===k);if(r)r.i.push(i);else rings.push({k,i:[i]})}));
