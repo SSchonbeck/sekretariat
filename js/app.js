@@ -60,9 +60,10 @@ const SC=[
              {t:'Ska nästa period börja före pausen är slut? Tryck {18}',sub:'Stoppar pausklockan.',k:[18],kind:'alt'},
              {t:'…och sedan {28} – Redo för ny period',sub:'Starta sedan perioden – Se Match-/periodstart.',k:[28],kind:'alt'}],
   ibis:()=>[{t:'Välj Avsluta period',sub:'Nästa period startas under Match-/periodstart.'}]},
- {id:'powerplay',hint:'Häv utvisningen och registrera målet',ibisHint:'Registrera målet som vanligt',ibisLead:'Målet registreras som vanligt. Hävningen av utvisningen sköts på klockan.',title:'Mål i powerplay',seq:['16','+','2 × 13 / 23'],team:1,slot:1,teamLabel:'Vilket lag har utvisningen?',lead:'Gör laget som spelar powerplay mål hävs normalt den utvisning som har kortast tid kvar. Häv den och registrera därefter målet som vanligt.',
+ {id:'powerplay',hint:'Kolla om utvisningen ska hävas',ibisHint:'Registrera målet som vanligt',ibisLead:'Målet registreras som vanligt. Hävningen av utvisningen sköts på klockan.',title:'Mål i powerplay',seq:['16','+','2 × 13 / 23'],team:1,slot:1,teamLabel:'Vilket lag har utvisningen?',lead:'Gör laget som spelar powerplay mål hävs normalt den utvisning som har kortast tid kvar. Häv den och registrera därefter målet som vanligt.',
   clock:()=>{const key=PEN[S.team][S.slot];return[
-   {note:{v:'warn',q:'När hävs en utvisning?',items:['Sitter flera spelare utvisade i samma lag hävs bara den med kortast tid kvar.','Ingen utvisning hävs om målet görs på straff eller om lagen är lika många på plan.','Kvittade utvisningar (båda lagen fick utvisning i samma avbrott) hävs aldrig av ett mål.','Ett personligt 10-minutersstraff kan aldrig hävas.']}},
+   {note:{v:'ok',q:'Häv utvisningen',t:'Vid mål i powerplay hävs normalt utvisningen med kortast tid kvar.'}},
+   {note:{v:'warn',q:'Häv inte utvisningen vid',items:['Straffmål.','Lika många spelare på planen.','Kvittade utvisningar.','Personligt 10-minutersstraff.']}},
    {t:`Håll in {16} (C) och tryck samtidigt snabbt två gånger på {${key}}`,sub:`Häver ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.`,k:[16,key]},
    {t:'Registrera målet som vanligt',sub:'Se Mål: Registrera målet när spelet är igång igen.'},
    {t:'Hade spelaren 2 + 2 min? Knappa in de resterande 2 min som en ny utvisning',sub:'Se Utvisning (2 min). Ett personligt 10-minutersstraff håller du koll på manuellt.',kind:'alt'}]},
@@ -113,8 +114,9 @@ function formView(){
 const FLOW=['fore','start','period','slut'];
 const PLAY=['mal','utvisning','langutv','powerplay','timeout','straff'];
 const FIX=['angra','backautv','justera'];
-/* Funktionella notisfärger: info = grågrön (i), warn = ockragul (triangel), crit = tegelröd (utropstecken i cirkel) */
-const ICO={info:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.4" r="1.4" fill="currentColor"/></svg>',
+/* Funktionella notisfärger: ok = grön (bock), info = grågrön (i), warn = ockragul (triangel), crit = tegelröd (utropstecken i cirkel) */
+const ICO={ok:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m7.6 12.3 3 3 5.8-6.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ info:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.4" r="1.4" fill="currentColor"/></svg>',
  warn:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.6 19.8h18.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.6v4.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.1" r="1.3" fill="currentColor"/></svg>',
  crit:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17" r="1.4" fill="currentColor"/></svg>'};
 const noteBox=(v,inner,cls='')=>`<div class="note ${v}${cls}">${ICO[v]}<div class="nb">${inner}</div></div>`;

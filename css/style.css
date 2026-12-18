@@ -207,7 +207,8 @@ footer .meta{margin:0;font-size:13.5px;line-height:1.4}
    Grön = bekräftelse/aktiva val (som tidigare), grågrön .info = information/tips,
    ockragul .warn = observera/kontrollera, tegelröd .crit = kritiskt, kan inte ångras.
    Färgen bärs alltid av ikon + text, aldrig av färg ensam. Panelringarna (--sig) påverkas inte. */
-.note.info,.note.warn,.note.crit{display:flex;gap:10px;align-items:flex-start;border:0;border-left:4px solid}
+.note.ok,.note.info,.note.warn,.note.crit{display:flex;gap:10px;align-items:flex-start;border:0;border-left:4px solid}
+.note.ok{background:var(--okBg);color:var(--okInk);border-left-color:var(--okLine)}
 .note.info{background:var(--infoBg);color:var(--infoInk);border-left-color:var(--infoLine)}
 .note.warn{background:var(--warnBg);color:var(--warnInk);border-left-color:var(--warnLine)}
 .note.crit{background:var(--critBg);color:var(--critInk);border-left-color:var(--critLine)}
