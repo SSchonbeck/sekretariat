@@ -92,7 +92,7 @@ const SC=[
  {id:'slut',ibisLead:'Kontrollera alla händelser och godkänn matchprotokollet.',title:'Matchslut',seq:['16','+','15'],lead:'Återställ klockan inför nästa match.',
   clock:()=>[{t:'Kontrollera slutresultatet med den som sköter IBIS',sub:'Återställningen raderar resultatet på tavlan.'},
              {t:'Håll in {16} (C) och tryck samtidigt på {15} (RESET)',sub:'Klockan återställs till samma program inför nästa match.',k:[16,15]}],
-  ibis:()=>[{t:'Välj Avsluta match'},{t:'Dubbelkolla att alla händelser stämmer',sub:'Mål, assist, utvisningar, straff och time out. Blev något fel? Tryck på de tre prickarna vid händelsen → Redigera.'},
+  ibis:()=>[{t:'Välj Avsluta match'},{t:'Dubbelkolla att alla händelser stämmer',sub:'Mål, assist, utvisningar, straff och time out. Blev något fel? Tryck på de tre prickarna vid händelsen → Redigera. Jämför slutresultatet med tavlan innan klockan återställs.'},
             {note:{v:'crit',q:'När matchprotokollet är godkänt går det inte längre att rätta något!'}},
             {t:'Välj Godkänn matchprotokoll',sub:'Längst ner på sidan. Därefter godkänner domarna i sin egen app.'}]},
 ];
