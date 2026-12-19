@@ -60,7 +60,7 @@ const SC=[
              {t:'Ska nästa period börja före pausen är slut? Tryck {18}',sub:'Stoppar pausklockan.',k:[18],kind:'alt'},
              {t:'…och sedan {28} – Redo för ny period',sub:'Starta sedan perioden – Se Match-/periodstart.',k:[28],kind:'alt'}],
   ibis:()=>[{t:'Välj Avsluta period',sub:'Nästa period startas under Match-/periodstart.'}]},
- {id:'powerplay',hint:'Kolla om utvisningen ska hävas',ibisHint:'Registrera målet som vanligt',ibisLead:'Målet registreras som vanligt. Hävningen av utvisningen sköts på klockan.',title:'Mål i powerplay',seq:['16','+','2 × 13 / 23'],team:1,slot:1,teamLabel:'Vilket lag har utvisningen?',lead:'Gör laget som spelar powerplay mål hävs normalt den utvisning som har kortast tid kvar. Häv den och registrera därefter målet som vanligt.',
+ {id:'powerplay',hint:'Kolla om utvisningen ska hävas',ibisHint:'Registrera målet som vanligt',ibisLead:'Målet registreras som vanligt. Hävningen av utvisningen sköts på klockan.',title:'Mål i powerplay',seq:['16','+','2 × 13 / 23'],team:1,slot:1,teamLabel:'Vilket lag har utvisningen?',lead:'Kolla först om utvisningen ska hävas. Häv den och registrera sedan målet.',
   clock:()=>{const key=PEN[S.team][S.slot];return[
    {note:{v:'ok',q:'Häv utvisningen',t:'Vid mål i powerplay hävs normalt utvisningen med kortast tid kvar.'}},
    {note:{v:'warn',q:'Häv inte utvisningen vid',items:['Straffmål.','Lika många spelare på planen.','Kvittade utvisningar.','Personligt 10-minutersstraff.']}},
