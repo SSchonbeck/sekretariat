@@ -84,9 +84,9 @@ const SC=[
              {t:'Tryck {18} vid domarens signal – Tiden startar',sub:'Blev det mål: vid tekningen. Blev det miss: när spelet sätts igång igen.',k:[18]},
              {t:'Blev det mål? Registrera målet som vanligt',sub:'Se Mål: Registrera målet när spelet är igång igen.'}],
   ibis:()=>[{t:'Välj Lägg till matchhändelse',img:'ibis3'},{t:'Välj Straffmål eller Straffmiss',sub:'Fyll i tidpunkt och spelare.'}]},
- {id:'backautv',ibisLead:'Om en utvisning blev fel i IBIS.',title:'Backa en utvisning',seq:['16','+','2 × 13 / 23'],team:1,lead:'Om utvisningen blev fel – Fel spelare, fel lag eller fel knapp. Görs på samma sätt som när en utvisning hävs efter mål.',
+ {id:'backautv',ibisLead:'Om en utvisning blev fel i IBIS.',title:'Backa en utvisning',seq:['16','+','2 × 13 / 23'],team:1,slot:1,lead:'Om utvisningen blev fel – Fel spelare, fel lag eller fel knapp. Görs på samma sätt som när en utvisning hävs efter mål.',
   clock:()=>{const key=PEN[S.team][S.slot];return[
-   {t:`Håll in {16} (C) och tryck samtidigt snabbt två gånger på {${key}}`,sub:`Tar bort ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.`,k:[16,key],ctl:'slot'},
+   {t:`Håll in {16} (C) och tryck samtidigt snabbt två gånger på {${key}}`,sub:`Tar bort ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.`,k:[16,key]},
    {t:'Knappa in utvisningen på nytt om det behövs',sub:'Se Utvisning (2 min).'}]},
   ibis:()=>ibisFix()},
  {id:'slut',ibisLead:'Kontrollera alla händelser och godkänn matchprotokollet.',title:'Matchslut',seq:['16','+','15'],lead:'Återställ klockan inför nästa match.',
@@ -142,9 +142,6 @@ function ibisFix(){return[{t:'Tryck på de tre prickarna längst till höger på
   {t:'Ska händelsen bort? Välj Ta bort – Lägg vid behov in en ny',kind:'alt',tag:'Alternativ'}]}
 function penIbis(){return[{t:'Välj Lägg till matchhändelse',img:'ibis3'},
   {t:'Utvisning: lag, tidpunkt, spelare och orsak',sub:'Välj orsak så visas rätt utvisningstid automatiskt. Uppgifterna får du av domarna.'}]}
-function inlCtl(c){
-  if(c==='slot')return `<div class="inl pre"><span>Är det lagets 1:a, 2:a eller 3:e utvisning just nu?</span><div class="seg">${['1:a','2:a','3:e'].map((l,i)=>`<button type="button" class="${S.team}" data-slot="${i}" aria-pressed="${S.slot===i}">${l}</button>`).join('')}</div></div>`;
-  return ''}
 /* Alternativ-steg får inget eget nummer, bara etiketten */
 const isOpt=s=>s.tag==='Alternativ';
 function nos(steps){let n=0;return steps.map(s=>(s.h||s.pre||s.note||s.kind==='auto'||isOpt(s))?null:++n)}
@@ -165,7 +162,7 @@ function pad(steps,focus,nob){
 }
 function stepList(steps,focus,clickable){
   const N=nos(steps);
-  return `<ol class="steps">${steps.map((s,i)=>{if(s.h)return `<li class="grp"><h3>${esc(s.h)}</h3></li>`;if(s.note)return `<li class="nli">${noteBox(s.note.v||'info',noteHtml(s.note))}</li>`;if(s.pre)return `<li class="nli">${noteBox('warn','<b>Kontrollera att matchtiden är stoppad.</b><span class="sub">Om tiden fortfarande går, tryck på knapp 18.</span>')}</li>`;const c=clickable&&s.k&&s.k.length;return `<li>${clickable&&s.ctl?inlCtl(s.ctl):''}<div class="row ${s.kind||''}${isOpt(s)?' opt':''}${i===focus?' on':''}" ${c?`data-i="${i}" role="button" tabindex="0" aria-pressed="${i===focus}"`:''}><span class="n"${N[i]==null&&s.kind!=='auto'?' aria-hidden="true"':''}>${s.kind==='auto'?'–':N[i]??''}</span><div class="tx">${s.kind==='alt'||s.tag?`<span class="tag${s.kind==='alt'?'':' warn'}">${esc(s.tag||'Vid behov')}</span><br>`:''}${keys(esc(s.t))}${s.sub?`<small>${seeLinks(esc(s.sub))}</small>`:''}${s.img?`<img src="${IMG[s.img]}" width="${IMGINFO[s.img][0]}" height="${IMGINFO[s.img][1]}" loading="lazy" decoding="async" alt="${IMGINFO[s.img][2]}">`:''}</div>${c?`<span class="go" aria-hidden="true">${i===focus?'Visas':'Visa knappar'}</span>`:''}</div></li>`}).join('')}</ol>`;
+  return `<ol class="steps">${steps.map((s,i)=>{if(s.h)return `<li class="grp"><h3>${esc(s.h)}</h3></li>`;if(s.note)return `<li class="nli">${noteBox(s.note.v||'info',noteHtml(s.note))}</li>`;if(s.pre)return `<li class="nli">${noteBox('warn','<b>Kontrollera att matchtiden är stoppad.</b><span class="sub">Om tiden fortfarande går, tryck på knapp 18.</span>')}</li>`;const c=clickable&&s.k&&s.k.length;return `<li><div class="row ${s.kind||''}${isOpt(s)?' opt':''}${i===focus?' on':''}" ${c?`data-i="${i}" role="button" tabindex="0" aria-pressed="${i===focus}"`:''}><span class="n"${N[i]==null&&s.kind!=='auto'?' aria-hidden="true"':''}>${s.kind==='auto'?'–':N[i]??''}</span><div class="tx">${s.kind==='alt'||s.tag?`<span class="tag${s.kind==='alt'?'':' warn'}">${esc(s.tag||'Vid behov')}</span><br>`:''}${keys(esc(s.t))}${s.sub?`<small>${seeLinks(esc(s.sub))}</small>`:''}${s.img?`<img src="${IMG[s.img]}" width="${IMGINFO[s.img][0]}" height="${IMGINFO[s.img][1]}" loading="lazy" decoding="async" alt="${IMGINFO[s.img][2]}">`:''}</div>${c?`<span class="go" aria-hidden="true">${i===focus?'Visas':'Visa knappar'}</span>`:''}</div></li>`}).join('')}</ol>`;
 }
 
 function tiles(ids,seq){return ids.filter(id=>!(S.role==='ibis'&&['justera','langutv'].includes(id))).map(id=>SC.find(s=>s.id===id)).map(s=>`<a class="tile${s.big?' big':''}" href="#${s.id}" data-go="${s.id}"><h3>${S.role==='ibis'&&s.ibisTitle||s.tileTitle||s.title}</h3>${seq&&(S.role==='ibis'?s.ibisHint:s.hint)?`<div class="seq hint">${S.role==='ibis'?s.ibisHint:s.hint}</div>`:''}</a>`).join('')}

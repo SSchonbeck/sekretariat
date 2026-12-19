@@ -96,10 +96,8 @@ ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .steps .row.auto .n{background:none;border:2px dashed var(--mute);color:var(--mute)}
 /* Alternativ-steg: ingen siffra, texten i linje med de numrerade stegen */
 .steps .row.opt .n{visibility:hidden}
-.inl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 2px 68px;font-size:14px;color:var(--mute);font-weight:600}.inl .seg button{padding:7px 14px;font-size:15px;min-height:40px}
-.inl.pre{margin:4px 0 8px 2px}
 .opts.tight{flex-wrap:nowrap;align-items:flex-end}
-@media(max-width:600px){.inl{margin-left:8px}
+@media(max-width:600px){
   /* Smal skärm: Visa knappar under stegtexten så texten får full bredd */
   .steps .row[data-i]{grid-template-columns:44px minmax(0,1fr)}.steps .row[data-i] .go{grid-column:2;justify-self:start;align-self:start}.opts.tight .opt .seg button{padding:10px 14px}}
 .steps li.pre{display:flex;align-items:center;gap:10px;padding:4px 4px 6px;color:var(--mute);font-size:15.5px}.steps li.pre b{color:var(--ink);font-weight:600}.steps li.pre svg{flex:none;width:22px;height:22px;color:var(--acc)}
@@ -154,7 +152,7 @@ h1[tabindex]:focus{outline:none}
 /* Smalare header i mobilen */
 @media(max-width:600px){.hd{padding-block:8px}.hd img{width:36px;height:41px}.hd .t b{font-size:21px}.role>span,.hd .t>span{display:none}.hd .fchip{margin-top:3px}}
 /* Tryckytor: alla knappar och länkar minst 44 px höga (WCAG 2.5.5) */
-.seg button,.hd .seg button,.inl .seg button,.fchip{min-height:44px}
+.seg button,.hd .seg button,.fchip{min-height:44px}
 .dock a.ib{display:inline-flex;align-items:center;min-height:44px}
 .note a,.sc-head p a{display:inline-block;padding-block:11px;margin-block:-11px}
 /* Startsidans rutor och tillbaka-knappen är länkar (går att öppna i ny flik och dela) */
