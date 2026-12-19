@@ -59,7 +59,7 @@ const SC=[
   clock:()=>[{t:`Tiden stoppas, klockan ljuder och ${F().pause} min paus startar`,sub:'Du behöver inte göra något.',kind:'auto'},
              {t:'Ska nästa period börja före pausen är slut? Tryck {18}',sub:'Stoppar pausklockan.',k:[18],kind:'alt'},
              {t:'…och sedan {28} – Redo för ny period',sub:'Starta sedan perioden – Se Match-/periodstart.',k:[28],kind:'alt'}],
-  ibis:()=>[{t:'Välj Avsluta period',sub:'Nästa period startas under Match-/periodstart.'}]},
+  ibis:()=>[{t:'Välj Avsluta period',sub:'Starta sedan nästa period – Se Match-/periodstart.'}]},
  {id:'powerplay',hint:'Kolla om utvisningen ska hävas',ibisHint:'Registrera målet som vanligt',ibisLead:'Målet registreras som vanligt. Hävningen av utvisningen sköts på klockan.',title:'Mål i powerplay',seq:['16','+','2 × 13 / 23'],team:1,slot:1,teamLabel:'Vilket lag har utvisningen?',lead:'Kolla först om utvisningen ska hävas. Häv den och registrera sedan målet.',
   clock:()=>{const key=PEN[S.team][S.slot];return[
    {note:{v:'ok',q:'Häv utvisningen',t:'Vid mål i powerplay hävs normalt utvisningen med kortast tid kvar.'}},
@@ -67,7 +67,7 @@ const SC=[
    {t:`Håll in {16} (C) och tryck samtidigt snabbt två gånger på {${key}}`,sub:`Häver ${['1:a','2:a','3:e'][S.slot]} utvisningen för ${teamName(S.team)}.`,k:[16,key]},
    {t:'Registrera målet som vanligt',sub:'Se Mål: Registrera målet när spelet är igång igen.'},
    {t:'Hade spelaren 2 + 2 min? Knappa in de resterande 2 min som en ny utvisning',sub:'Se Utvisning (2 min). Ett personligt 10-minutersstraff håller du koll på manuellt.',kind:'alt'}]},
-  ibis:()=>[{t:'Registrera målet som vanligt',sub:'Lägg till matchhändelse → mål.'}]},
+  ibis:()=>[{t:'Registrera målet som vanligt',sub:'Se Mål: Lägg till matchhändelse → mål.'}]},
  {id:'angra',ibisLead:'Om ett mål blev fel i IBIS.',title:'Backa ett mål',seq:['16','+','10 / 26'],team:1,lead:'Om målet blev fel på tavlan.',
   clock:()=>[{t:`Håll in {16} (C) och tryck samtidigt på {${S.team==='h'?10:26}}`,sub:`Tar bort ett mål för ${teamName(S.team)}.`,k:[16,S.team==='h'?10:26]}],
   ibis:()=>ibisFix()},
